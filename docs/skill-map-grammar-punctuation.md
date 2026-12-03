@@ -8,11 +8,11 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 
 **Saved records today.** Saved lesson records currently key on the old tag names, in the form "category::sub-skill" (`skillKey` in js/app.js, for example `error::Subject-Verb Agreement`). This map does not change that. Migrating saved records is a separate, later run.
 
-**Foundation.** A skill is foundation if (a) at least one other skill lists it under Prerequisites, or (b) it is on the most-common-writing-errors list or in a standard core grammar sequence, even with no dependents. Foundation skills are always taught in full, and the coverage tracker flags any that are left out. Test (a) is computed from the draft prerequisite links and must be recomputed after the links are reviewed. Test (b) is provisional until checked against a real writing textbook. The "Draws on" field is not used for this. Values: yes (test a), provisional (test b only), no. The clauses (GRM-016 to GRM-018) stay yes.
+**Foundation.** A skill is foundation if (a) at least one other skill lists it under Prerequisites, or (b) it is on the most-common-writing-errors list or in a standard core grammar sequence, even with no dependents. Foundation skills are always taught in full, and the coverage tracker flags any that are left out. Test (a) is computed from the prerequisite links, recomputed Dec 3, 2026 after the link review. Test (b) is provisional until checked against a real writing textbook. The "Draws on" field is not used for this. Values: yes (test a), provisional (test b only), no. The clauses (GRM-016 to GRM-018) stay yes.
 
 **AP baseline.** The baseline is the AP Stylebook 58th edition (2026-2028) as reported by public sources. Recheck when a new edition appears; AP can change rules mid-edition online. Each skill has a "Style standard" field (AP default unless an exception is named) and an "AP status" field: confirmed from public sources, Dec 2026; partly confirmed; unconfirmed; or not AP-specific.
 
-**Foundation test-out rule (decided Dec 3, 2026).** A foundation skill is never skipped on a short check. It can be tested out only through the full mastery rule, which stops early once the evidence is clear. A tested-out skill gets an early first review. Placement results never count as a test-out. Non-foundation skills can be skipped on a short check. The full lesson always sits behind both. Warm-up answers feed the starting-level estimate but never count toward mastery.
+**Foundation test-out rule (decided Dec 2, 2026).** A foundation skill is never skipped on a short check. It can be tested out only through the full mastery rule, which stops early once the evidence is clear. A tested-out skill gets an early first review. Placement results never count as a test-out. Non-foundation skills can be skipped on a short check. The full lesson always sits behind both. Warm-up answers feed the starting-level estimate but never count toward mastery.
 
 **Starting levels (decided Dec 3, 2026).** The first-time module warm-up plus an evidence-weighted estimate sets starting levels. Placement gives a starting guess whose strength depends on how closely the old tag matches the skill; warm-up answers update it. Details will be recorded in the Decisions Log.
 
@@ -113,7 +113,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Nouns and pronouns
 - Prerequisites: none
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-002, GRM-004, GRM-006, GRM-008, GRM-009, GRM-012, GRM-013, GRM-015, GRM-036, GRM-040; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-002, GRM-004, GRM-006, GRM-008, GRM-009, GRM-012, GRM-013, GRM-015, GRM-036, GRM-040; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -130,7 +130,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Nouns and pronouns
 - Prerequisites: GRM-001
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-010, GRM-011, GRM-013, GRM-023, GRM-025; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-010, GRM-011, GRM-013, GRM-023, GRM-025; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -147,7 +147,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Verbs
 - Prerequisites: none
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-005, GRM-010, GRM-012, GRM-014, GRM-019; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-005, GRM-010, GRM-012, GRM-014, GRM-019; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -163,7 +163,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Adjectives and adverbs
 - Prerequisites: GRM-001
 - Easily confused partners: GRM-005 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-005, GRM-028, GRM-031, GRM-041, GRM-045; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-005, GRM-028, GRM-031, GRM-041, GRM-045; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -180,7 +180,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Adjectives and adverbs
 - Prerequisites: GRM-003, GRM-004
 - Easily confused partners: GRM-004 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-028, GRM-031; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-028, GRM-031; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -197,7 +197,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Prepositions and conjunctions
 - Prerequisites: GRM-001
 - Easily confused partners: GRM-007 (Dec 3, 2026 decision)
-- Foundation: yes (test a: listed as a prerequisite by GRM-016; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-016; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -214,7 +214,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Prepositions and conjunctions
 - Prerequisites: none
 - Easily confused partners: GRM-006 (Dec 3, 2026 decision)
-- Foundation: yes (test a: listed as a prerequisite by GRM-017, GRM-033, GRM-038; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-017, GRM-033, GRM-038; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -233,7 +233,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 1: Plurals
 - Prerequisites: GRM-001
 - Easily confused partners: GRM-009 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-009; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-009; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -249,7 +249,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 2: Possessives
 - Prerequisites: GRM-001, GRM-008
 - Easily confused partners: GRM-008 (added by Claude Code), GRM-011
-- Foundation: yes (test a: listed as a prerequisite by GRM-011; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-011; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Punctuation; GB: Apostrophes
 - Style standard: AP leads. Singular proper names ending in s take an apostrophe only (James' book). Singular common nouns ending in s always take 's (the witness's story); AP dropped the "next word begins with s" exception in 2017, so many college guides are out of date. Note: Chicago adds 's to names too.
 - AP status: confirmed from public sources, Dec 2026
@@ -265,7 +265,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 3: Contractions
 - Prerequisites: GRM-002 (Dec 3, 2026 decision), GRM-003
 - Easily confused partners: GRM-011
-- Foundation: yes (test a: listed as a prerequisite by GRM-011; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-011; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -282,7 +282,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 3: Contractions
 - Prerequisites: GRM-002 (Dec 3, 2026 decision), GRM-009, GRM-010
 - Easily confused partners: GRM-009, GRM-010
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Punctuation
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -302,7 +302,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-001, GRM-003
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-013, GRM-015, GRM-030, GRM-034, GRM-044; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-013, GRM-015, GRM-030, GRM-034, GRM-044; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -318,7 +318,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-001, GRM-002, GRM-012
 - Easily confused partners: GRM-014 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-014, GRM-016, GRM-021, GRM-022, GRM-023, GRM-032; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-014, GRM-016, GRM-021, GRM-022, GRM-023, GRM-032; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -334,7 +334,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Includes the named part "Verb versus predicate"
 - Prerequisites: GRM-003, GRM-013
 - Easily confused partners: GRM-013 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-016, GRM-022; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-016, GRM-022; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -351,7 +351,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-001, GRM-012
 - Easily confused partners: GRM-055 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-055; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-055; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -367,7 +367,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Phrase versus clause
 - Prerequisites: GRM-006 (Dec 3, 2026 decision), GRM-013, GRM-014
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-017, GRM-031, GRM-033, GRM-037; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-017, GRM-031, GRM-033, GRM-037; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -383,7 +383,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Independent versus dependent
 - Prerequisites: GRM-007, GRM-016
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-018, GRM-024, GRM-030, GRM-035, GRM-056, GRM-037, GRM-038, GRM-043, GRM-044, GRM-058, GRM-053; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-018, GRM-024, GRM-030, GRM-035, GRM-056, GRM-037, GRM-038, GRM-043, GRM-044, GRM-058, GRM-053; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -399,7 +399,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Restrictive versus nonrestrictive
 - Prerequisites: GRM-017
 - Easily confused partners: GRM-027, GRM-039
-- Foundation: yes (test a: listed as a prerequisite by GRM-027, GRM-039; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-027, GRM-039; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -418,7 +418,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Forms
 - Prerequisites: GRM-003
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-020, GRM-021, GRM-054; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-020, GRM-021, GRM-054; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Verb Tense Consistency
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -435,7 +435,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Consistency
 - Prerequisites: GRM-019
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Verb Tense Consistency; GB: Sequence of Tense
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -452,7 +452,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-013, GRM-019
 - Easily confused partners: GRM-025 (Dec 3, 2026 decision)
-- Foundation: yes (test a: listed as a prerequisite by GRM-025; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-025; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Subject-Verb Agreement; GB: Subject-Verb Agreement
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -468,7 +468,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-013, GRM-014
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): GB: Faulty Predication
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -484,7 +484,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: I or me
 - Prerequisites: GRM-002, GRM-013
 - Easily confused partners: GRM-024 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-024; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-024; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Pronoun Agreement & Reference; GB: Pronoun Case
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -501,7 +501,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Who or whom
 - Prerequisites: GRM-017, GRM-023
 - Easily confused partners: GRM-023 (added by Claude Code)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Pronoun Agreement & Reference; GB: Pronoun Case
 - Style standard: Teach the formal rule with a note that "who" is common in speech. Not an AP-specific rule; AP wording not found.
 - AP status: unconfirmed
@@ -519,7 +519,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Agreement
 - Prerequisites: GRM-002, GRM-021
 - Easily confused partners: GRM-021 (Dec 3, 2026 decision), GRM-026 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-026; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-026; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Pronoun Agreement & Reference
 - Style standard: EXCEPTION (singular they). Common standard: singular they is acceptable, always use a person's stated pronouns, and rewording is the first choice in formal writing. AP allows it only in limited cases (the 2017 wording is confirmed; later wording is not). Google and Microsoft guides were not directly verified.
 - AP status: partly confirmed
@@ -536,7 +536,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Reference, including ambiguous pronouns (full part)
 - Prerequisites: GRM-025
 - Easily confused partners: GRM-025 (added by Claude Code)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Pronoun Agreement & Reference; GB: Ambiguous Pronouns
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -553,7 +553,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-018
 - Easily confused partners: GRM-018, GRM-039
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Pronoun Agreement & Reference; GB: That vs. Which
 - Style standard: AP default (no known conflict)
 - AP status: confirmed from public sources, Dec 2026
@@ -570,7 +570,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Forms
 - Prerequisites: GRM-004, GRM-005
 - Easily confused partners: GRM-029 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-029; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-029; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): GB: Comparative Forms
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -587,7 +587,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Faulty comparisons
 - Prerequisites: GRM-028
 - Easily confused partners: GRM-028 (added by Claude Code)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): GB: Faulty Comparison; GB: Clarity & Structure
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -606,7 +606,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-012, GRM-017
 - Easily confused partners: GRM-035, GRM-056 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Sentence Fragments
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -622,7 +622,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Modifier placement
 - Prerequisites: GRM-004, GRM-005, GRM-016
 - Easily confused partners: GRM-032 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-032; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-032; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Modifier Placement; GB: Clarity & Structure
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -639,7 +639,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Dangling modifiers
 - Prerequisites: GRM-013 (Dec 3, 2026 decision), GRM-031; verbals (not in map yet)
 - Easily confused partners: GRM-031 (added by Claude Code)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Modifier Placement; GB: Dangling Modifiers
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -656,7 +656,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: none
 - Prerequisites: GRM-007, GRM-016
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Parallel Structure; GB: Parallel Structure
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -674,7 +674,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: End marks
 - Prerequisites: GRM-012
 - Easily confused partners: none
-- Foundation: yes (test a: listed as a prerequisite by GRM-035, GRM-056, GRM-048; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-035, GRM-056, GRM-048; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -690,7 +690,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Run-ons
 - Prerequisites: GRM-017, GRM-034
 - Easily confused partners: GRM-030, GRM-038, GRM-043, GRM-056 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Run-ons & Comma Splices
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -724,8 +724,8 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 1: Lists
 - Prerequisites: GRM-001
 - Easily confused partners: GRM-041 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-043; computed from draft links; recompute after link review)
-- Replaces placement tag(s): none (new skill)
+- Foundation: yes (test a: listed as a prerequisite by GRM-043; computed from the links reviewed Dec 3, 2026)
+- Replaces placement tag(s): Placement: Commas in Lists
 - Style standard: EXCEPTION. The serial (Oxford) comma leads. AP omits it in a simple series but uses it when an item contains "and" or the series is complex. Reason: the common standard, also required by Google and Microsoft technical-writing guides, Chicago, APA and MLA. Practice questions test only clear errors, never the Oxford comma choice itself. The lesson names AP's way.
 - AP status: confirmed from public sources, Dec 2026
 - Status: active
@@ -741,7 +741,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Prerequisites: GRM-016, GRM-017
 - Easily confused partners: GRM-038 (Dec 3, 2026 decision)
 - Foundation: provisional (test b only: on the most-common-writing-errors list, from an error study cited earlier, a secondary source; provisional until checked against a writing textbook)
-- Replaces placement tag(s): none (new skill)
+- Replaces placement tag(s): Placement: Commas After Introductory Parts
 - Style standard: AP default (no known conflict)
 - AP status: partly confirmed
 - Status: active
@@ -756,7 +756,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 3: Joining two sentences
 - Prerequisites: GRM-007, GRM-017
 - Easily confused partners: GRM-035, GRM-037 (Dec 3, 2026 decision), GRM-043, GRM-056 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Run-ons & Comma Splices
 - Style standard: AP default (no known conflict)
 - AP status: partly confirmed
@@ -772,7 +772,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Part 4: Extra information
 - Prerequisites: GRM-018
 - Easily confused partners: GRM-018, GRM-027, GRM-047 (added by Claude Code)
-- Foundation: yes (test a: listed as a prerequisite by GRM-059, GRM-047; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-059, GRM-047; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Punctuation; GB: Comma Usage
 - Style standard: AP default (no known conflict)
 - AP status: partly confirmed
@@ -788,7 +788,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Light extras
 - Prerequisites: GRM-001
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: Standard grammar; AP-specific wording not found; no known conflict.
 - AP status: unconfirmed
@@ -805,7 +805,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Light extras
 - Prerequisites: GRM-004
 - Easily confused partners: GRM-036 (added by Claude Code)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: Standard grammar; AP-specific wording not found; no known conflict.
 - AP status: unconfirmed
@@ -822,7 +822,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Semicolons
 - Prerequisites: GRM-017, GRM-036
 - Easily confused partners: GRM-035, GRM-038, GRM-044 (added by Claude Code), GRM-056 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Run-ons & Comma Splices; Placement: Punctuation; GB: Semicolons & Colons
 - Style standard: AP default (no known conflict)
 - AP status: confirmed from public sources, Dec 2026
@@ -839,7 +839,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Colons
 - Prerequisites: GRM-012, GRM-017
 - Easily confused partners: GRM-043 (added by Claude Code), GRM-059 (Dec 3, 2026 decision)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Punctuation; GB: Semicolons & Colons
 - Style standard: AP leads on capitalization after a colon (capitalize a complete sentence or proper noun; lowercase a list or fragment; headlines always capitalize). EXCEPTION on the lead-in: teach a complete sentence before a colon that introduces a list (common standard; Chicago, APA, Google). AP may tolerate a fragment (unconfirmed). Note: Google lowercases after a colon.
 - AP status: partly confirmed
@@ -856,7 +856,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Hyphens
 - Prerequisites: GRM-004
 - Easily confused partners: GRM-046, GRM-059 (added by Claude Code (revision))
-- Foundation: yes (test a: listed as a prerequisite by GRM-046; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-046; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default, including the "commonly recognized phrase" carve-out and no hyphen after "very" or -ly adverbs.
 - AP status: confirmed from public sources, Dec 2026
@@ -874,7 +874,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Dashes
 - Prerequisites: GRM-045 (added by Claude Code (revision))
 - Easily confused partners: GRM-045, GRM-059 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: EXCEPTION. Common standard leads (en dash for ranges, no spaces). AP uses no en dash and uses a hyphen for ranges (Jan. 1-4).
 - AP status: confirmed from public sources, Dec 2026
@@ -893,7 +893,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Dashes
 - Prerequisites: GRM-039 (added by Claude Code (revision))
 - Easily confused partners: GRM-044 (Dec 3, 2026 decision), GRM-045 (added by Claude Code (revision)), GRM-046 (added by Claude Code (revision)), GRM-047 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: EXCEPTION. Common standard leads (no spaces around it). AP puts a space on both sides.
 - AP status: confirmed from public sources, Dec 2026
@@ -911,7 +911,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Parentheses and brackets
 - Prerequisites: GRM-039
 - Easily confused partners: GRM-039 (added by Claude Code), GRM-059 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: Parentheses follow AP (use sparingly). Brackets: EXCEPTION, common standard leads (editorial insertions inside quotes); AP discourages brackets (secondary sources only).
 - AP status: partly confirmed
@@ -929,7 +929,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Exact words
 - Prerequisites: GRM-034
 - Easily confused partners: GRM-057 (added by Claude Code (revision))
-- Foundation: yes (test a: listed as a prerequisite by GRM-057; computed from draft links; recompute after link review)
+- Foundation: yes (test a: listed as a prerequisite by GRM-057; computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (periods and commas always inside; question marks and exclamation points inside only when part of the quote; dashes, semicolons and colons outside unless part of the quote; single quotes for a quote within a quote).
 - AP status: confirmed from public sources, Dec 2026
@@ -946,7 +946,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Part: Where other punctuation goes
 - Prerequisites: GRM-048 (added by Claude Code (revision))
 - Easily confused partners: GRM-048 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Punctuation
 - Style standard: AP default (periods and commas always inside; question marks and exclamation points inside only when part of the quote; dashes, semicolons and colons outside unless part of the quote; single quotes for a quote within a quote).
 - AP status: confirmed from public sources, Dec 2026
@@ -964,7 +964,7 @@ Category: **Grammar and Punctuation**. The seven groups below are Sections insid
 - Prerequisites: none
 - Draws on (not prerequisites): GRM-009, GRM-010, GRM-011, GRM-036, GRM-037, GRM-038, GRM-039, GRM-040, GRM-041, GRM-043, GRM-044, GRM-045, GRM-046, GRM-059, GRM-047, GRM-048, GRM-057 (added by Claude Code (revision))
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Punctuation
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -986,7 +986,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Concision
 - Prerequisites: none
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): GB: Concision
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -1002,7 +1002,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Clarity
 - Prerequisites: none
 - Easily confused partners: GRM-058 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -1020,7 +1020,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Clarity
 - Prerequisites: GRM-017 (added by Claude Code (revision))
 - Easily confused partners: GRM-051 (added by Claude Code (revision))
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -1039,7 +1039,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Formal register
 - Prerequisites: none
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): GB: Formal Register
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -1055,7 +1055,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Sentence variety
 - Prerequisites: GRM-017
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): Placement: Sentence Variety
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -1071,7 +1071,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Subjunctive mood
 - Prerequisites: GRM-019
 - Easily confused partners: none
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): GB: Subjunctive Mood
 - Style standard: AP default (no known conflict)
 - AP status: not AP-specific
@@ -1087,7 +1087,7 @@ Apostrophes in punctuation link back to Section 2 (GRM-009, GRM-010, GRM-011). N
 - Part: Capitalization part 2
 - Prerequisites: GRM-015
 - Easily confused partners: GRM-015 (added by Claude Code)
-- Foundation: no (computed from draft links; recompute after link review)
+- Foundation: no (computed from the links reviewed Dec 3, 2026)
 - Replaces placement tag(s): none (new skill)
 - Style standard: Job titles follow AP (capitalize formal titles directly before a name; lowercase alone or after a name). Headlines and headings use AP sentence case (first word after a colon capitalized in headlines). Titles of works: EXCEPTION. Title case, with italics for full-length works and quotation marks for shorter works (the common technical-writing standard: Google, Chicago; Microsoft's guide uses bold instead of italics and is the outlier). AP uses quotation marks for all titles and no italics, and since 2026 AP treats video game names the same way. AP title-case rule: capitalize principal words and any word of four or more letters; lowercase articles and words of three letters or fewer unless first or last. Capitalizing "to" in infinitives in titles is unconfirmed.
 - AP status: confirmed from public sources, Dec 2026
@@ -1125,9 +1125,9 @@ Rules for both:
 
 ## Old tags and crosswalk
 
-Tag count: 27 tag entries (9 placement plus 18 lesson bank), 25 distinct names, because Subject-Verb Agreement and Parallel Structure appear in both lists. ("GB" below means the lesson bank, GRAMMAR_BANK in js/data.js.)
+Tag count: 29 tag entries (11 placement plus 18 lesson bank), 27 distinct names, because Subject-Verb Agreement and Parallel Structure appear in both lists. ("GB" below means the lesson bank, GRAMMAR_BANK in js/data.js.)
 
-Placement pool, Grammar category: 9 tags (83 questions). Subject-Verb Agreement (11); Pronoun Agreement & Reference (9); Verb Tense Consistency (10); Parallel Structure (11); Modifier Placement (10); Run-ons & Comma Splices (9); Sentence Fragments (7); Punctuation (9); Sentence Variety (7).
+Placement pool, Grammar category: 11 tags (99 questions). Subject-Verb Agreement (11); Pronoun Agreement & Reference (9); Verb Tense Consistency (10); Parallel Structure (11); Modifier Placement (10); Run-ons & Comma Splices (9); Sentence Fragments (7); Punctuation (9); Sentence Variety (7); Commas in Lists (8); Commas After Introductory Parts (8).
 
 Lesson bank: 18 tag names (75 questions). Pronoun Case (7); Dangling Modifiers (5); Subject-Verb Agreement (3); Subjunctive Mood (5); That vs. Which (4); Parallel Structure (6); Word Usage (22: 3 Grammar, 19 Word Choice); Faulty Predication (2); Clarity & Structure (4); Sequence of Tense (2); Faulty Comparison (2); Comma Usage (4); Semicolons & Colons (4); Apostrophes (1); Comparative Forms (1); Ambiguous Pronouns (1); Concision (1); Formal Register (1).
 
@@ -1147,6 +1147,8 @@ This revision re-derived the crosswalk by reading each question under the tags t
 - Placement: Punctuation → GRM-009, GRM-011, GRM-056, GRM-039, GRM-043, GRM-044, GRM-057, GRM-060 (was GRM-009, GRM-011, GRM-036, GRM-037, GRM-039, GRM-043, GRM-044, GRM-048, GRM-049)
   - By question: ge41 its/possessive (GRM-011, GRM-009); gx30 joint possession (GRM-009); ge42 restrictive clause with no commas (GRM-039); ge43, gx20 colon that does not belong (GRM-044, GRM-060); gx21 correct colon (GRM-044); ge44 comma splice fixed by a semicolon (GRM-056, GRM-043); ge45, gx22 where marks go with quotation marks (GRM-057).
 - Placement: Sentence Variety → GRM-053
+- Placement: Commas in Lists → GRM-036
+- Placement: Commas After Introductory Parts → GRM-037
 - GB: Pronoun Case → GRM-023, GRM-024
 - GB: Dangling Modifiers → GRM-032
 - GB: Subject-Verb Agreement → GRM-021
@@ -1190,8 +1192,6 @@ This revision re-derived the crosswalk by reading each question under the tags t
 - GRM-017 · Independent versus dependent clauses
 - GRM-018 · Restrictive versus nonrestrictive clauses
 - GRM-034 · End marks
-- GRM-036 · Commas in lists
-- GRM-037 · Commas after introductory parts
 - GRM-040 · Commas in direct address
 - GRM-041 · Commas between back-to-back adjectives
 - GRM-045 · Hyphens, including hyphenated compounds like "well-known"
@@ -1207,7 +1207,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
 
 1. Add one new field to each grammar question holding the ID of the single skill it tests. Leave the old tags unchanged, so placement rotation, scoring and saved records are untouched. A skill's lesson starting level is seeded through the crosswalk from its old tag's placement reading.
 2. Per-answer logging for mixed practice and for Improper punctuation (GRM-060): which mark was involved, which rule applied and which rule the learner picked.
-3. Migrating saved lesson records that key on the old tag names is a separate, later run.
+3. Migrating saved lesson records that key on the old tag names is a separate, later run. **Resolved Dec 3, 2026:** links reviewed and merged in PR #54.
 
 ## Open placement questions (parked, not decided)
 
@@ -1229,10 +1229,10 @@ This revision re-derived the crosswalk by reading each question under the tags t
 4. Foundation test (a) is computed from those draft links, so the yes/no values will move when the links are reviewed. See the foundation counts for how many qualify. **Dec 3, 2026:** recomputed after 8 link changes.
 5. Foundation test (b) is provisional until checked against a real writing textbook. The seeds GRM-037, GRM-056 and GRM-009 come from an error study cited earlier (a secondary source). No other candidates were added. **Still open (Dec 3, 2026):** the handbook comparison has not been done. Low risk, because adding a skill later uses a new ID.
 6. Clarity boundary (GRM-051, GRM-058): where clarity stops and concision (GRM-050) and sentence variety (GRM-053) begin. To check against a textbook. **Still open (Dec 3, 2026):** the handbook comparison has not been done. Low risk, because adding a skill later uses a new ID.
-7. Renames: GRM-025 becomes "Pronoun agreement" and GRM-026 becomes "Pronoun reference, including ambiguous pronouns", to remove the overlap. Confirm the wording.
+7. Renames: GRM-025 becomes "Pronoun agreement" and GRM-026 becomes "Pronoun reference, including ambiguous pronouns", to remove the overlap. Confirm the wording. **Resolved Dec 2, 2026:** the renames are in the file.
 8. Word Usage: its 3 Grammar questions (g1-7, g2-9, g2-11) are pending skill assignment. **Resolved Dec 3, 2026:** Word Usage, including these 3 questions, moves to the later Word Choice map.
 9. Crosswalk by question content: GRAMMAR_BANK "Clarity & Structure" questions test misplaced modifiers and a faulty comparison, so the old tag maps to GRM-031 and GRM-029, not to clarity. As a result GRM-051 and GRM-058 have no old tag. Confirm. **Resolved Dec 3, 2026:** the mapping is marked PROVISIONAL, to be reviewed question by question in the later skill-ID run.
-10. Placement "Pronoun Agreement & Reference" includes ge11 (which), so it now also maps to GRM-027. Confirm.
+10. Placement "Pronoun Agreement & Reference" includes ge11 (which), so it now also maps to GRM-027. Confirm. **Resolved Dec 3, 2026:** keep ge11 mapped to GRM-027.
 11. Starting levels: plan I.1 seeds a skill's starting level through the crosswalk from its old tag's placement reading. The skills with no old tag (listed in the crosswalk) have nothing to seed from. How should they start? **Resolved Dec 3, 2026:** see "Starting levels".
 
 ## Decisions behind this draft (Dec 2, 2026)

@@ -249,7 +249,7 @@
   // counter has moved since. This is measurement-only — no correct/incorrect
   // feedback is ever shown during the test, so all adjustments happen
   // silently in the background.
-  const PLACEMENT_DRAW_COUNTS = { error:12, blank:10, vocab:8, spelling:10 }; // 40 total
+  const PLACEMENT_DRAW_COUNTS = { error:14, blank:10, vocab:8, spelling:10 }; // 42 total
   const PLACEMENT_START_DIFFICULTY = 5;
   const PLACEMENT_ACTUAL_STEP = 2;
   const PLACEMENT_DISPLAY_STEP = 1;
@@ -1592,7 +1592,7 @@
       placementBtnLabel = "Resume placement test";
       placementExtra = '<button type="button" class="btn-ghost btn-sm" data-action="restart-placement" style="margin:0 auto;">Start over instead</button>';
     } else {
-      placementSub = "40 questions · about 25–35 minutes, pause anytime.";
+      placementSub = "42 questions · about 25–35 minutes, pause anytime.";
       placementBtnLabel = "Begin placement test";
     }
     const placementCard = navCard({
@@ -1803,7 +1803,7 @@
       "</div>" +
       benchmarkHTML(avgCeiling) +
       keys.map(function(k){ return categoryCardHTML(k, r.categoryScores[k], record ? recordItems(record, k) : null); }).join("") +
-      '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 40 questions — a 1/1 or 0/1 is a hint, not a verdict.</p>';
+      '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.</p>';
   }
   // Results saved before the scoring engine existed have no categoryScores,
   // so they keep the original percentage breakdown until the test is retaken.

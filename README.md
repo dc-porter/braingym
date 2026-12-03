@@ -2,7 +2,7 @@
 
 A gentle, private, daily Writing & Grammar coach that lives on your iPhone home screen. No login, no accounts, no server — everything runs in the browser and your progress is saved on your device.
 
-- A 40-question placement test (grammar/sentence errors, word choice, vocabulary, reading comprehension) that you can pause and resume across multiple sittings.
+- A 42-question placement test (grammar/sentence errors, word choice, vocabulary, reading comprehension) that you can pause and resume across multiple sittings.
 - A single **Grammar & Punctuation** module, unlocked at the level your placement test determined.
 - Lessons sized to a duration you pick (2–60 minutes), with instant right/wrong feedback and an explanation after every question.
 - A detailed results summary after every lesson, with the option to repeat it or move on.

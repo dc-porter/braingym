@@ -493,6 +493,86 @@ const PLACEMENT_POOL = [
     options:["NO CHANGE","was taken","are taking","has taken"], correctIndex:3,
     explanation:"The subject is the gerund phrase \"Reviewing the contracts…,\" which is singular however many plural nouns follow it, so the verb is \"has taken.\" \"have taken\" and \"are taking\" agree with the nearby plurals \"offices\" and \"invoices.\" \"was taken\" is singular but passive, which leaves \"the auditors\" with no role." },
 
+  { id:"ge51", type:"error", category:"error", sub:"Commas in Lists", difficulty:2,
+    prompt:"For the picnic we packed ⟦sandwiches fruit, and lemonade⟧ in one cooler.",
+    options:["NO CHANGE","sandwiches, fruit, and lemonade","sandwiches; fruit, and lemonade","sandwiches, fruit, and, lemonade"], correctIndex:1,
+    explanation:"The three things packed are sandwiches, fruit, and lemonade, so each item needs to be separated from the next. The original runs \"sandwiches fruit\" together as if it were one item. A semicolon is too strong a break for a simple list of single words, and a comma right after \"and\" splits \"and\" from the item it introduces." },
+
+  { id:"ge52", type:"error", category:"error", sub:"Commas in Lists", difficulty:3,
+    prompt:"The new hire spent her first week ⟦reading the handbook, meeting the team, and setting up her laptop⟧.",
+    options:["NO CHANGE","reading the handbook meeting the team, and setting up her laptop","reading the handbook; meeting the team, and setting up her laptop","reading the handbook, meeting the team, and, setting up her laptop"], correctIndex:0,
+    explanation:"The sentence is correct as written: commas separate the three activities, so each one reads as its own item. Dropping the comma after \"handbook\" runs the first two activities together. A semicolon is a heavier break than a simple list needs, and a comma after \"and\" cuts \"and\" off from the item it introduces." },
+
+  { id:"ge53", type:"error", category:"error", sub:"Commas in Lists", difficulty:4,
+    prompt:"⟦The printer, the scanner, and the projector,⟧ need new cables before Monday's training.",
+    options:["NO CHANGE","The printer the scanner, and the projector","The printer, the scanner, and the projector","The printer; the scanner, and the projector"], correctIndex:2,
+    explanation:"The three machines together are the subject of \"need,\" and a comma should not separate a subject from its verb. Removing the comma after \"projector\" fixes that, while the commas between the items stay. Leaving out the comma after \"printer\" runs two items together, and a semicolon is too strong a break inside a simple list." },
+
+  { id:"ge54", type:"error", category:"error", sub:"Commas in Lists", difficulty:5,
+    prompt:"The starter kit includes⟦, a hammer, a level, and a tape measure⟧.",
+    options:["NO CHANGE","; a hammer, a level, and a tape measure",": a hammer, a level, and a tape measure","a hammer, a level, and a tape measure"], correctIndex:3,
+    explanation:"The list is what the kit \"includes,\" so it follows the verb directly with no mark in between. A comma, a semicolon or a colon after \"includes\" each wrongly split the verb from the items that complete it. The colon is tempting because colons often introduce lists, but here the words before it are not a complete sentence on their own." },
+
+  { id:"ge55", type:"error", category:"error", sub:"Commas in Lists", difficulty:5,
+    prompt:"The landlord asked tenants to ⟦clear the hallways move their bikes indoors, and label their storage bins⟧ before the inspection.",
+    options:["NO CHANGE","clear the hallways, move their bikes indoors, and label their storage bins","clear the hallways move their bikes, indoors, and label their storage bins","clear the hallways; move their bikes indoors, and label their storage bins"], correctIndex:1,
+    explanation:"The landlord asked for three separate tasks, so a comma belongs after \"hallways\" to end the first one. Without it, the first two tasks blur together. Putting a comma after \"bikes\" instead breaks the second task in the wrong place, and a semicolon is a heavier break than a simple list of tasks needs." },
+
+  { id:"ge56", type:"error", category:"error", sub:"Commas in Lists", difficulty:6,
+    prompt:"⟦Refunds for late deliveries, credits for damaged items, and replacements for lost packages⟧ are handled at the service desk.",
+    options:["NO CHANGE","Refunds for late deliveries credits for damaged items, and replacements for lost packages","Refunds for late deliveries, credits for damaged items, and replacements for lost packages,","Refunds for late deliveries; credits for damaged items, and replacements for lost packages"], correctIndex:0,
+    explanation:"The sentence is correct as written: commas separate the three kinds of request, and nothing comes between the whole list and its verb \"are handled.\" Without the comma after \"deliveries,\" the first two items run together. A comma after \"packages\" splits the subject from its verb, and a semicolon is too heavy for a simple list." },
+
+  { id:"ge57", type:"error", category:"error", sub:"Commas in Lists", difficulty:7,
+    prompt:"The survey asked staff ⟦how often they worked from home how long their commute took, and which tools they used most⟧.",
+    options:["NO CHANGE",", how often they worked from home, how long their commute took, and which tools they used most","how often they worked from home; how long their commute took, and which tools they used most","how often they worked from home, how long their commute took, and which tools they used most"], correctIndex:3,
+    explanation:"The survey asked three separate questions, and each needs to be set apart from the next, so a comma belongs after \"home.\" Without it, the first two questions run together. A comma after \"staff\" wrongly cuts the verb off from the questions it asked, and a semicolon is a heavier break than this list needs." },
+
+  { id:"ge58", type:"error", category:"error", sub:"Commas in Lists", difficulty:8,
+    prompt:"⟦The software license renewal, the two new standing desks, and the conference travel for March,⟧ were approved at Tuesday's meeting.",
+    options:["NO CHANGE","The software license renewal, the two new standing desks, and the conference travel for March","The software license renewal the two new standing desks, and the conference travel for March","The software license renewal, the two new standing desks, and, the conference travel for March"], correctIndex:1,
+    explanation:"The three approved items together are the subject of \"were approved,\" and a comma should not separate a long subject from its verb, even where a reader might pause. Removing the comma after \"March\" fixes this. Dropping the comma after \"renewal\" runs two items together, and a comma after \"and\" cuts \"and\" off from the last item." },
+
+  { id:"ge59", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:2,
+    prompt:"⟦After the storm passed the crew⟧ cleared the fallen branches from the road.",
+    options:["NO CHANGE","After the storm passed, the crew","After the storm, passed the crew","After the storm passed; the crew"], correctIndex:1,
+    explanation:"\"After the storm passed\" is an opening clause that cannot stand alone, so a comma marks where it ends and the main sentence begins with \"the crew.\" Without the comma, the two parts run together. A comma after \"storm\" splits the opener in the middle, and a semicolon wrongly treats the opener as if it were a complete sentence." },
+
+  { id:"ge60", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:3,
+    prompt:"⟦Because the client called two hours earlier than planned, we⟧ moved the review to nine o'clock.",
+    options:["NO CHANGE","Because the client called two hours earlier than planned we","Because the client, called two hours earlier than planned we","Because the client called two hours earlier than planned; we"], correctIndex:0,
+    explanation:"The sentence is correct as written: the comma after \"planned\" marks the end of the long opening \"because\" clause and the start of the main sentence. Leaving it out runs the two parts together. A comma after \"client\" splits the opener between its subject and verb, and a semicolon wrongly treats the opener as a complete sentence." },
+
+  { id:"ge61", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:4,
+    prompt:"⟦While the printer warmed up Dana⟧ sorted the handouts into folders.",
+    options:["NO CHANGE","While the printer, warmed up Dana","While the printer warmed up, Dana","While the printer warmed up; Dana"], correctIndex:2,
+    explanation:"Without a comma after \"up,\" a reader first takes the sentence to mean the printer warmed up Dana. The comma ends the opening clause and makes clear that Dana is the one sorting handouts. A comma after \"printer\" splits the opener itself, and a semicolon wrongly treats the opener as a complete sentence." },
+
+  { id:"ge62", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:5,
+    prompt:"⟦To finish the report before Friday Malik⟧ skipped lunch on Thursday.",
+    options:["NO CHANGE","To finish the report, before Friday Malik","To finish the report before Friday; Malik","To finish the report before Friday, Malik"], correctIndex:3,
+    explanation:"The opening phrase \"To finish the report before Friday\" explains why Malik skipped lunch, and a comma marks where it ends. Without it, \"Friday Malik\" reads like a single name. A comma after \"report\" cuts the opener in the wrong place, and a semicolon wrongly treats the opener as a complete sentence." },
+
+  { id:"ge63", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:5,
+    prompt:"⟦If the shipment arrives after five o'clock the warehouse staff⟧ will store it overnight.",
+    options:["NO CHANGE","If the shipment arrives after five o'clock, the warehouse staff","If the shipment, arrives after five o'clock the warehouse staff","If the shipment arrives after five o'clock; the warehouse staff"], correctIndex:1,
+    explanation:"The \"if\" clause sets a condition and cannot stand alone, so a comma after \"o'clock\" marks where the main sentence begins. Without it, the clock time and \"the warehouse staff\" run together. A comma after \"shipment\" splits the opener between its subject and verb, and a semicolon wrongly treats the opener as a complete sentence." },
+
+  { id:"ge64", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:6,
+    prompt:"⟦Although the budget was approved in March, the hiring freeze⟧ delayed the new positions until fall.",
+    options:["NO CHANGE","Although the budget was approved in March the hiring freeze","Although the budget, was approved in March the hiring freeze","Although the budget was approved in March; the hiring freeze"], correctIndex:0,
+    explanation:"The sentence is correct as written: the comma after \"March\" ends the opening \"although\" clause, which cannot stand alone. Without the comma, \"March\" and \"the hiring freeze\" run together. A comma after \"budget\" splits the opener between its subject and verb, and a semicolon wrongly treats the opener as a complete sentence." },
+
+  { id:"ge65", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:7,
+    prompt:"⟦Having reviewed every invoice from the past quarter the auditor⟧ found two duplicate payments.",
+    options:["NO CHANGE","Having reviewed, every invoice from the past quarter the auditor","Having reviewed every invoice from the past quarter, the auditor","Having reviewed every invoice from the past quarter; the auditor"], correctIndex:2,
+    explanation:"The long opening phrase tells what the auditor had done, and a comma after \"quarter\" marks where it ends and the main sentence begins. Without it, \"the past quarter the auditor\" runs together. A comma after \"reviewed\" splits the verb from what was reviewed, and a semicolon wrongly treats the opening phrase as a complete sentence." },
+
+  { id:"ge66", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:8,
+    prompt:"⟦Even though the new manager had been warned about the delays the vendors⟧ still missed the deadline.",
+    options:["NO CHANGE","Even though the new manager had been warned about the delays, the vendors","Even though the new manager, had been warned about the delays the vendors","Even though the new manager had been warned, about the delays the vendors"], correctIndex:1,
+    explanation:"The opening \"even though\" clause is long and cannot stand alone, so a comma after \"delays\" marks where the main sentence about the vendors begins. Without it, the reader may take \"the delays the vendors\" as one phrase. A comma after \"manager\" splits the opener between its subject and verb, and a comma after \"warned\" breaks the opener in the wrong place." },
+
   /* ---- Word choice (75) ---- */
   { id:"wb1", type:"blank", category:"blank", sub:"Commonly Confused Words", difficulty:4,
     prompt:"After winning the lottery, he liked to _____ his new wealth at every opportunity.",
