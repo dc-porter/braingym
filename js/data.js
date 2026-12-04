@@ -1756,7 +1756,7 @@ const PLACEMENT_POOL = [
     explanation:"\"Counsel\" (with an s) means advice or to advise; a counselor gives counsel. \"Council\" (with a c) refers to a governing group." },
 
   { id:"sp17", type:"spelling", category:"spelling", sub:"Homophones", difficulty:6,
-    prompt:"Choose the correctly spelled word that fits: \"Lawmakers gathered inside the state ______ to vote on the bill.\"",
+    prompt:"Choose the correctly spelled word that fits: \"Lawmakers gathered under the dome of the state ______ to vote on the bill.\"",
     options:["capitel","capital","capitle","capitol"], correctIndex:3,
     explanation:"\"Capitol\" (with an o) names the building where a legislature meets, echoing its rounded dome. \"Capital\" refers to a capital city, money, or an uppercase letter." },
 

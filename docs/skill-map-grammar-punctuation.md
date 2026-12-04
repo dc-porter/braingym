@@ -1255,3 +1255,11 @@ If anything here disagrees with the Decisions Log, the Decisions Log wins.
 - Pronoun agreement (GRM-025) and pronoun reference (GRM-026) stay separate, worded so they do not overlap.
 - Capitalization part 1 (GRM-015) and part 2 (GRM-055) stay separate IDs.
 - The old tag Word Usage stays out of this map.
+
+## Spelling question rule (for the later Word Choice, Vocabulary and Spelling map)
+
+- Rule: a spelling question needs a context sentence only when two or more of its options are real, correctly spelled words (sound-alikes such as "discreet" and "discrete"). In that case the sentence must point to exactly one of them. A word with no sound-alike needs no context sentence.
+- Kept pairs (six questions in three pairs): sp11 and sx7 (stationery, stationary), sp13 and sx8 (compliment, complement), sp18 and sx9 (discrete, discreet). They stay because each question in a pair tests a different meaning and each has a clue.
+- sp17 (capitol and capital) was fixed in this run: the sentence now says "under the dome of the state ______" so it points to the building.
+- sx10 (complaisant and complacent) is borderline and passes.
+- Idea for a later lesson: sound-alike words.
