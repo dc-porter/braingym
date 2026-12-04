@@ -637,10 +637,10 @@
   // sub-skill's served difficulty is blended between the two in proportion to
   // how much evidence that sub-skill actually has. SKILL_EVIDENCE_HALF is the
   // number of observations at which a sub-skill trusts itself as much as its
-  // category; PLACEMENT_PRIOR_N is how many observations the placement test's
-  // own reading of that sub-skill is treated as being worth.
+  // category. A sub-skill seeded from the placement test starts with priorN
+  // set to the number of placement questions it actually had, so its own
+  // estimate counts for exactly that much evidence.
   const SKILL_EVIDENCE_HALF = 5;
-  const PLACEMENT_PRIOR_N = 3;
 
   function skillKey(cat, sub){ return cat + "::" + sub; }
   function categorySeedLevel(cat){
@@ -654,23 +654,49 @@
     }
     return categoryState[cat];
   }
-  // Starting difficulty comes from the placement test: the category ceiling,
-  // nudged by how that specific sub-skill went where placement measured it.
+  // Starting difficulty comes from the placement test: the category level,
+  // nudged by the sub-skill's own answers where they are real evidence. A
+  // right answer at or above the category level counts +1, a miss at or
+  // below it counts -1, and anything else (a miss above the level, a right
+  // answer below it) counts nothing. The total is capped at +/-2.
   function placementReading(cat, sub){
     const cs = placementResult && placementResult.categoryScores && placementResult.categoryScores[cat];
     return (cs && cs.subSkills && cs.subSkills[sub]) || null;
   }
+  // The saved record's entries for the current result, read from storage once
+  // and reused until placementResult changes (a new finish time).
+  let seedEntriesAt = null;
+  let seedEntries = [];
+  function placementSeedEntries(){
+    const at = placementResult && typeof placementResult.completedAt === "number" ? placementResult.completedAt : null;
+    if(at === null) return [];
+    if(at !== seedEntriesAt){
+      const record = recordForResult(placementResult);
+      seedEntries = record && Array.isArray(record.entries)
+        ? record.entries.filter(function(e){ return e && PLACEMENT_BY_ID[e.id]; })
+        : [];
+      seedEntriesAt = at;
+    }
+    return seedEntries;
+  }
   function seedSkillLevel(cat, sub){
-    const measured = placementReading(cat, sub);
-    const adj = !measured ? 0 : measured.pct >= 80 ? 1 : measured.pct >= 50 ? 0 : measured.pct >= 25 ? -1 : -2;
-    return clamp(categorySeedLevel(cat) + adj, 1, 10);
+    const catLevel = categorySeedLevel(cat);
+    let net = 0;
+    placementSeedEntries().forEach(function(e){
+      if(e.category !== cat || e.sub !== sub) return;
+      const level = questionDifficulty(PLACEMENT_BY_ID[e.id]);
+      if(e.correct === true){ if(level >= catLevel) net++; }
+      else if(level <= catLevel) net--;
+    });
+    return clamp(catLevel + clamp(net, -2, 2), 1, 10);
   }
   function getSkill(cat, sub){
     const key = skillKey(cat, sub);
     if(!skillState[key]){
+      const measured = placementReading(cat, sub);
       skillState[key] = {
         level: seedSkillLevel(cat, sub),
-        priorN: placementReading(cat, sub) ? PLACEMENT_PRIOR_N : 0,
+        priorN: measured && typeof measured.total === "number" ? measured.total : 0,
         seen:0, correct:0, reps:0, missStreak:0, lastSeenAt:0, dueAt:0
       };
     }
