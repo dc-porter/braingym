@@ -1742,7 +1742,8 @@
     });
     return '<div class="chip-row">' + names.map(function(n){
       const s = subSkills[n];
-      const cls = s.pct >= 67 ? "chip-good" : s.pct >= 34 ? "chip-mid" : "chip-low";
+      // A skill with only one question behind it gets a plain outline, no color.
+      const cls = s.total === 1 ? "chip-single" : s.pct >= 67 ? "chip-good" : s.pct >= 34 ? "chip-mid" : "chip-low";
       return '<span class="chip ' + cls + '">' + esc(n) + " <b>" + s.correct + "/" + s.total + "</b></span>";
     }).join("") + "</div>";
   }
@@ -1852,6 +1853,10 @@
       const d = raw[b] - raw[a];
       return Math.abs(d) <= SNAPSHOT_TOLERANCE ? 0 : d;
     });
+    const hasSingle = keys.some(function(k){
+      const subs = r.categoryScores[k].subSkills || {};
+      return Object.keys(subs).some(function(n){ return subs[n] && subs[n].total === 1; });
+    });
     return '<div class="card stack-sm">' +
         '<h3 class="title-md">Your snapshot</h3>' +
         (record
@@ -1860,7 +1865,8 @@
         snapshotLineHTML(keys, raw, r.categoryScores) +
       "</div>" +
       keys.map(function(k){ return categoryCardHTML(k, r.categoryScores[k], record ? recordItems(record, k) : null); }).join("") +
-      '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.</p>';
+      '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.' +
+        (hasSingle ? " A chip with a plain outline has only one question behind it, so it gets no color." : "") + "</p>";
   }
   // Results saved before the scoring engine existed have no categoryScores,
   // so they keep the original percentage breakdown until the test is retaken.

@@ -546,6 +546,7 @@ button{ font-family:inherit; }
 .chip-good{ background: var(--lime-pale); color: var(--lime-deep); border-color:transparent; }
 .chip-mid{ background: var(--beige-pale); color: var(--beige-deep); border-color:transparent; }
 .chip-low{ background: var(--rose-pale); color: var(--rose-deep); border-color:transparent; }
+.chip-single{ background: transparent; color: var(--ink-soft); border:1px solid var(--ink-soft); }
 
 /* ---------- select / dropdown ---------- */
 .field{ display:flex; flex-direction:column; gap:8px; }
