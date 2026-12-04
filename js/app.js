@@ -428,7 +428,9 @@
   // by then. In simulated tests this landed closer to the true level than
   // categoryCeiling, which looks only at the later half and returns a single
   // question's level. categoryCeiling stays for scoring without a record.
-  function staircaseScore(items){
+  // staircaseRaw is the same score before rounding (clamped to 1-10), used
+  // where close scores need comparing; staircaseScore is what gets saved.
+  function staircaseRaw(items){
     if(!items.length) return PLACEMENT_START_DIFFICULTY;
     let sum = 0, weights = 0;
     items.forEach(function(i, k){
@@ -436,7 +438,11 @@
       sum += w * (i.difficulty + (i.correct ? 1 : -1));
       weights += w;
     });
-    return clamp(Math.round(sum / weights), 1, 10);
+    return clamp(sum / weights, 1, 10);
+  }
+  function staircaseScore(items){
+    if(!items.length) return PLACEMENT_START_DIFFICULTY;
+    return Math.round(staircaseRaw(items));
   }
   // A record's answers for one category, in the order shown, with each
   // question's rating looked up by ID (the record stores IDs, not ratings).
@@ -637,10 +643,10 @@
   // sub-skill's served difficulty is blended between the two in proportion to
   // how much evidence that sub-skill actually has. SKILL_EVIDENCE_HALF is the
   // number of observations at which a sub-skill trusts itself as much as its
-  // category; PLACEMENT_PRIOR_N is how many observations the placement test's
-  // own reading of that sub-skill is treated as being worth.
+  // category. A sub-skill seeded from the placement test starts with priorN
+  // set to the number of placement questions it actually had, so its own
+  // estimate counts for exactly that much evidence.
   const SKILL_EVIDENCE_HALF = 5;
-  const PLACEMENT_PRIOR_N = 3;
 
   function skillKey(cat, sub){ return cat + "::" + sub; }
   function categorySeedLevel(cat){
@@ -654,23 +660,49 @@
     }
     return categoryState[cat];
   }
-  // Starting difficulty comes from the placement test: the category ceiling,
-  // nudged by how that specific sub-skill went where placement measured it.
+  // Starting difficulty comes from the placement test: the category level,
+  // nudged by the sub-skill's own answers where they are real evidence. A
+  // right answer at or above the category level counts +1, a miss at or
+  // below it counts -1, and anything else (a miss above the level, a right
+  // answer below it) counts nothing. The total is capped at +/-2.
   function placementReading(cat, sub){
     const cs = placementResult && placementResult.categoryScores && placementResult.categoryScores[cat];
     return (cs && cs.subSkills && cs.subSkills[sub]) || null;
   }
+  // The saved record's entries for the current result, read from storage once
+  // and reused until placementResult changes (a new finish time).
+  let seedEntriesAt = null;
+  let seedEntries = [];
+  function placementSeedEntries(){
+    const at = placementResult && typeof placementResult.completedAt === "number" ? placementResult.completedAt : null;
+    if(at === null) return [];
+    if(at !== seedEntriesAt){
+      const record = recordForResult(placementResult);
+      seedEntries = record && Array.isArray(record.entries)
+        ? record.entries.filter(function(e){ return e && PLACEMENT_BY_ID[e.id]; })
+        : [];
+      seedEntriesAt = at;
+    }
+    return seedEntries;
+  }
   function seedSkillLevel(cat, sub){
-    const measured = placementReading(cat, sub);
-    const adj = !measured ? 0 : measured.pct >= 80 ? 1 : measured.pct >= 50 ? 0 : measured.pct >= 25 ? -1 : -2;
-    return clamp(categorySeedLevel(cat) + adj, 1, 10);
+    const catLevel = categorySeedLevel(cat);
+    let net = 0;
+    placementSeedEntries().forEach(function(e){
+      if(e.category !== cat || e.sub !== sub) return;
+      const level = questionDifficulty(PLACEMENT_BY_ID[e.id]);
+      if(e.correct === true){ if(level >= catLevel) net++; }
+      else if(level <= catLevel) net--;
+    });
+    return clamp(catLevel + clamp(net, -2, 2), 1, 10);
   }
   function getSkill(cat, sub){
     const key = skillKey(cat, sub);
     if(!skillState[key]){
+      const measured = placementReading(cat, sub);
       skillState[key] = {
         level: seedSkillLevel(cat, sub),
-        priorN: placementReading(cat, sub) ? PLACEMENT_PRIOR_N : 0,
+        priorN: measured && typeof measured.total === "number" ? measured.total : 0,
         seen:0, correct:0, reps:0, missStreak:0, lastSeenAt:0, dueAt:0
       };
     }
@@ -1710,7 +1742,8 @@
     });
     return '<div class="chip-row">' + names.map(function(n){
       const s = subSkills[n];
-      const cls = s.pct >= 67 ? "chip-good" : s.pct >= 34 ? "chip-mid" : "chip-low";
+      // A skill with only one question behind it gets a plain outline, no color.
+      const cls = s.total === 1 ? "chip-single" : s.pct >= 67 ? "chip-good" : s.pct >= 34 ? "chip-mid" : "chip-low";
       return '<span class="chip ' + cls + '">' + esc(n) + " <b>" + s.correct + "/" + s.total + "</b></span>";
     }).join("") + "</div>";
   }
@@ -1741,6 +1774,25 @@
         '<p class="sub" style="font-size:.8rem;">Based on ' + items.length + " question" + (items.length === 1 ? "" : "s") + " — a rough reading, not an exact score.</p>" +
       "</div>";
   }
+  // One factual line per card from the saved sub-skill counts: the skill
+  // with the most misses (2 or more), ties broken by the lower right-rate,
+  // and every skill still tied named together.
+  function missedMostHTML(subSkills){
+    const names = Object.keys(subSkills || {}).filter(function(n){
+      const s = subSkills[n];
+      return s && s.total - s.correct >= 2;
+    });
+    if(!names.length) return '<p class="sub">No single skill stood out on this test.</p>';
+    function misses(n){ return subSkills[n].total - subSkills[n].correct; }
+    function rate(n){ return subSkills[n].correct / subSkills[n].total; }
+    const most = Math.max.apply(null, names.map(misses));
+    let top = names.filter(function(n){ return misses(n) === most; });
+    const lowRate = Math.min.apply(null, top.map(rate));
+    top = top.filter(function(n){ return rate(n) === lowRate; });
+    return '<p class="sub">Missed most on this test: ' + esc(joinWithAnd(top.map(function(n){
+      return n + " (" + subSkills[n].correct + " of " + subSkills[n].total + " right)";
+    }))) + "</p>";
+  }
   function categoryCardHTML(key, c, items){
     const band = ceilingBand(c.ceiling);
     const insights = CATEGORY_INSIGHTS[key];
@@ -1753,27 +1805,68 @@
         levelMeterHTML(c.ceiling) +
         (items && items.length ? categoryBreakdownHTML(items) : "") +
         (insight ? '<p class="sub">' + esc(insight) + "</p>" : "") +
+        missedMostHTML(c.subSkills) +
         subSkillChipsHTML(c.subSkills) +
       "</div>";
   }
+  // Areas whose unrounded scores sit within this many levels of the top (or
+  // bottom) score are named together, so a near-tie never singles one out.
+  const SNAPSHOT_CLOSE_GAP = 1.0;
+  const SNAPSHOT_TOLERANCE = 0.0001;
+  function joinWithAnd(list){
+    if(list.length <= 1) return list.join("");
+    if(list.length === 2) return list[0] + " and " + list[1];
+    return list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+  }
+  function snapshotLineHTML(keys, raw, scores){
+    if(!keys.length) return "";
+    const values = keys.map(function(k){ return raw[k]; });
+    const max = Math.max.apply(null, values);
+    const min = Math.min.apply(null, values);
+    if(max - min <= SNAPSHOT_CLOSE_GAP + SNAPSHOT_TOLERANCE){
+      return '<p class="sub">Your areas are about even.</p>';
+    }
+    const strongest = keys.filter(function(k){ return max - raw[k] <= SNAPSHOT_CLOSE_GAP + SNAPSHOT_TOLERANCE; });
+    const focus = keys.filter(function(k){
+      return raw[k] - min <= SNAPSHOT_CLOSE_GAP + SNAPSHOT_TOLERANCE && strongest.indexOf(k) < 0;
+    });
+    function group(list){
+      return joinWithAnd(list.map(function(k){
+        return '<strong style="color:var(--ink)">' + esc(scores[k].name) + "</strong> (level " + scores[k].ceiling + ")";
+      })) + (list.length > 1 ? " — these are close" : "");
+    }
+    return '<p class="sub">Strongest: ' + group(strongest) +
+      (focus.length ? " · Focus next on " + group(focus) : "") + "</p>";
+  }
   function detailedResultHTML(r){
     const record = recordForResult(r);
+    // Each category's unrounded score where the record covers it, otherwise
+    // its saved level; cards are ordered by it, highest first.
+    const raw = {};
+    Object.keys(r.categoryScores).forEach(function(k){
+      const items = record ? recordItems(record, k) : [];
+      raw[k] = items.length ? staircaseRaw(items) : r.categoryScores[k].ceiling;
+    });
     const keys = Object.keys(r.categoryScores).sort(function(a, b){
       return r.categoryScores[b].ceiling - r.categoryScores[a].ceiling;
+    }).sort(function(a, b){
+      const d = raw[b] - raw[a];
+      return Math.abs(d) <= SNAPSHOT_TOLERANCE ? 0 : d;
     });
-    const cats = keys.map(function(k){ return r.categoryScores[k]; });
-    const top = cats[0];
-    const bottom = cats[cats.length - 1];
+    const hasSingle = keys.some(function(k){
+      const subs = r.categoryScores[k].subSkills || {};
+      return Object.keys(subs).some(function(n){ return subs[n] && subs[n].total === 1; });
+    });
     return '<div class="card stack-sm">' +
         '<h3 class="title-md">Your snapshot</h3>' +
         (record
           ? '<p class="sub">Each category is scored 1–10 from every answer you gave in it: the level of each question, nudged up for a right answer and down for a miss, with later questions counting more.</p>'
           : '<p class="sub">Each category is scored 1–10 by the hardest level you were still answering correctly at the end of the test — your ceiling, not your percentage.</p>') +
-        '<p class="sub">Strongest: <strong style="color:var(--ink)">' + esc(top.name) + "</strong> (level " + top.ceiling + ")" +
-          (cats.length > 1 ? ' · Focus next on <strong style="color:var(--ink)">' + esc(bottom.name) + "</strong> (level " + bottom.ceiling + ")" : "") + "</p>" +
+        snapshotLineHTML(keys, raw, r.categoryScores) +
       "</div>" +
       keys.map(function(k){ return categoryCardHTML(k, r.categoryScores[k], record ? recordItems(record, k) : null); }).join("") +
-      '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.</p>';
+      '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.' +
+        (hasSingle ? " A chip with a plain outline has only one question behind it, so it gets no color." : "") + "</p>";
   }
   // Results saved before the scoring engine existed have no categoryScores,
   // so they keep the original percentage breakdown until the test is retaken.

@@ -40,37 +40,37 @@ const CEILING_BANDS = [
   { max: 10, name: "Exceptional" }
 ];
 
-/* One short, specific reading per category per band (index matches
-   CEILING_BANDS) — what that ceiling actually means for this skill,
-   and what sits at the edge of it. */
+/* One short note per category per band (index matches CEILING_BANDS):
+   what the placement questions at those levels usually ask. It describes
+   the questions, not the learner. */
 const CATEGORY_INSIGHTS = {
   error: [
-    "You're anchoring the essentials — subject-verb agreement and complete sentences. Fragments and run-ons are the fastest wins from here.",
-    "Everyday sentences come out clean, but longer ones with interrupting phrases still pull agreement and pronoun reference off track.",
-    "Standard punctuation and agreement are dependable. Modifier placement and parallel structure in longer sentences are your live edge.",
-    "You hold up through most complex constructions — what's left is the fine print: dangling modifiers, tricky parallelism, and semicolon-level punctuation.",
-    "You're reading at editorial level, keeping agreement and structure intact through sentences built specifically to trip you up."
+    "Questions at this level usually have one plain error in a short sentence, such as a verb in the wrong tense, a pronoun that does not match its noun, or two sentences run together.",
+    "These questions tend to use everyday sentences with one error to find, often in agreement, pronouns, fragments, run-ons, or word order. Some sentences are already correct as written.",
+    "Sentences here are usually longer, with phrases between the subject and the verb. Questions often turn on punctuation, agreement, parallel lists, or where a describing phrase belongs.",
+    "These questions tend to hide the error in a long sentence: \"who\" versus \"whom,\" a verb after \"if,\" an opening phrase tied to the wrong word, or a comma between subject and verb.",
+    "Few questions sit at this level. They tend to use formal, unusual sentence patterns where the usual rules are harder to apply."
   ],
   blank: [
-    "Common mix-ups — their/there, affect/effect — are the foundation worth locking in before nuance.",
-    "You pick correctly when the options are clearly different; near-synonyms carrying different connotations still slip past.",
-    "Your everyday diction is sound. Connotation and idiom — words that are technically close but land wrong — are the next layer.",
-    "You're choosing precisely in most contexts, register included. The remaining misses are fine shades of connotation.",
-    "You're separating near-identical words on connotation and idiom alone, which is a genuinely strong editorial ear."
+    "Questions at this level usually ask for the plainest word that fits a clear sentence, such as \"its\" or \"eliminate,\" or the small word that goes with a phrase like \"prone to.\"",
+    "These questions often weigh words with close meanings but a different feel, such as \"glared\" and \"glanced,\" plus well-known mix-ups such as \"flaunt\" and \"flout.\"",
+    "Words here tend to be less common, such as \"obviate\" or \"protracted,\" and the options often differ by a fine shade of meaning or by the small word a phrase usually takes.",
+    "These questions usually turn on rare words and look-alikes, such as \"proscribe\" and \"prescribe\" or \"tortuous\" and \"torturous,\" where the sentence points to only one.",
+    "Few questions sit at this level. They tend to test a rare word together with the small word that usually goes with it."
   ],
   vocab: [
-    "Everyday working vocabulary is your base — reading more widely is the fastest lever you have here.",
-    "Common words are secure and you can often infer from context; less frequent academic vocabulary is still hit or miss.",
-    "Solid mid-range vocabulary. Words you half-recognize — where a root or prefix would settle it — are the growth zone.",
-    "You handle uncommon academic vocabulary confidently and read context well; rare and literary words are what remain.",
-    "Your range reaches rare and specialized vocabulary, including fine distinctions between very close synonyms."
+    "Questions at this level usually ask about common words, such as \"generous\" or \"enormous,\" in short, plain sentences.",
+    "These questions often use words built from familiar parts, such as \"omniscient\" or \"bibliophile,\" and ask for a meaning, a close match, or an opposite.",
+    "Words here tend to come from news and office writing, such as \"nascent,\" \"succinct,\" or \"circumvent.\" The options often include a near miss that is close but not exact.",
+    "These questions usually use less common words, such as \"intransigent\" or \"mercurial,\" where the wrong options often borrow a related idea or a nearby meaning.",
+    "Questions at this level tend to use rare words, such as \"perspicacious\" or \"tendentious,\" that seldom appear outside formal or academic writing."
   ],
   spelling: [
-    "High-frequency words and homophone pairs are the place to build from.",
-    "Common words are mostly secure; doubled letters and homophones are where your errors cluster.",
-    "You spell everyday and moderately tricky words well. Silent letters and irregular endings are the live edge.",
-    "You're accurate on words most people miss; what's left is genuinely irregular, low-frequency spelling.",
-    "You're spelling rare, irregular, and technical words accurately — unusually strong."
+    "Questions at this level usually ask for short, common words, such as \"waist\" or \"stopped,\" often with a word pronounced the same way or an added ending among the options.",
+    "These questions often use everyday words with a silent letter, a doubled letter, or a same-sounding twin, such as \"yacht,\" \"embarrassed,\" or \"stationery.\"",
+    "Words here tend to be longer, such as \"questionnaire\" or \"silhouette,\" and the options often differ by one doubled or dropped letter.",
+    "Few questions sit at this level. They tend to use uncommon words whose spelling does not match how they are spoken.",
+    "Few questions sit at this level. They tend to use rare words with unusual letter groups or a near twin with a different meaning."
   ]
 };
 // Reading Comprehension is temporarily excluded from the active placement
@@ -1756,7 +1756,7 @@ const PLACEMENT_POOL = [
     explanation:"\"Counsel\" (with an s) means advice or to advise; a counselor gives counsel. \"Council\" (with a c) refers to a governing group." },
 
   { id:"sp17", type:"spelling", category:"spelling", sub:"Homophones", difficulty:6,
-    prompt:"Choose the correctly spelled word that fits: \"Lawmakers gathered inside the state ______ to vote on the bill.\"",
+    prompt:"Choose the correctly spelled word that fits: \"Lawmakers gathered under the dome of the state ______ to vote on the bill.\"",
     options:["capitel","capital","capitle","capitol"], correctIndex:3,
     explanation:"\"Capitol\" (with an o) names the building where a legislature meets, echoing its rounded dome. \"Capital\" refers to a capital city, money, or an uppercase letter." },
 
