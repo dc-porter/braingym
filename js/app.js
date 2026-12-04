@@ -428,7 +428,9 @@
   // by then. In simulated tests this landed closer to the true level than
   // categoryCeiling, which looks only at the later half and returns a single
   // question's level. categoryCeiling stays for scoring without a record.
-  function staircaseScore(items){
+  // staircaseRaw is the same score before rounding (clamped to 1-10), used
+  // where close scores need comparing; staircaseScore is what gets saved.
+  function staircaseRaw(items){
     if(!items.length) return PLACEMENT_START_DIFFICULTY;
     let sum = 0, weights = 0;
     items.forEach(function(i, k){
@@ -436,7 +438,11 @@
       sum += w * (i.difficulty + (i.correct ? 1 : -1));
       weights += w;
     });
-    return clamp(Math.round(sum / weights), 1, 10);
+    return clamp(sum / weights, 1, 10);
+  }
+  function staircaseScore(items){
+    if(!items.length) return PLACEMENT_START_DIFFICULTY;
+    return Math.round(staircaseRaw(items));
   }
   // A record's answers for one category, in the order shown, with each
   // question's rating looked up by ID (the record stores IDs, not ratings).
@@ -1782,21 +1788,56 @@
         subSkillChipsHTML(c.subSkills) +
       "</div>";
   }
+  // Areas whose unrounded scores sit within this many levels of the top (or
+  // bottom) score are named together, so a near-tie never singles one out.
+  const SNAPSHOT_CLOSE_GAP = 1.0;
+  const SNAPSHOT_TOLERANCE = 0.0001;
+  function joinWithAnd(list){
+    if(list.length <= 1) return list.join("");
+    if(list.length === 2) return list[0] + " and " + list[1];
+    return list.slice(0, -1).join(", ") + ", and " + list[list.length - 1];
+  }
+  function snapshotLineHTML(keys, raw, scores){
+    if(!keys.length) return "";
+    const values = keys.map(function(k){ return raw[k]; });
+    const max = Math.max.apply(null, values);
+    const min = Math.min.apply(null, values);
+    if(max - min <= SNAPSHOT_CLOSE_GAP + SNAPSHOT_TOLERANCE){
+      return '<p class="sub">Your areas are about even.</p>';
+    }
+    const strongest = keys.filter(function(k){ return max - raw[k] <= SNAPSHOT_CLOSE_GAP + SNAPSHOT_TOLERANCE; });
+    const focus = keys.filter(function(k){
+      return raw[k] - min <= SNAPSHOT_CLOSE_GAP + SNAPSHOT_TOLERANCE && strongest.indexOf(k) < 0;
+    });
+    function group(list){
+      return joinWithAnd(list.map(function(k){
+        return '<strong style="color:var(--ink)">' + esc(scores[k].name) + "</strong> (level " + scores[k].ceiling + ")";
+      })) + (list.length > 1 ? " — these are close" : "");
+    }
+    return '<p class="sub">Strongest: ' + group(strongest) +
+      (focus.length ? " · Focus next on " + group(focus) : "") + "</p>";
+  }
   function detailedResultHTML(r){
     const record = recordForResult(r);
+    // Each category's unrounded score where the record covers it, otherwise
+    // its saved level; cards are ordered by it, highest first.
+    const raw = {};
+    Object.keys(r.categoryScores).forEach(function(k){
+      const items = record ? recordItems(record, k) : [];
+      raw[k] = items.length ? staircaseRaw(items) : r.categoryScores[k].ceiling;
+    });
     const keys = Object.keys(r.categoryScores).sort(function(a, b){
       return r.categoryScores[b].ceiling - r.categoryScores[a].ceiling;
+    }).sort(function(a, b){
+      const d = raw[b] - raw[a];
+      return Math.abs(d) <= SNAPSHOT_TOLERANCE ? 0 : d;
     });
-    const cats = keys.map(function(k){ return r.categoryScores[k]; });
-    const top = cats[0];
-    const bottom = cats[cats.length - 1];
     return '<div class="card stack-sm">' +
         '<h3 class="title-md">Your snapshot</h3>' +
         (record
           ? '<p class="sub">Each category is scored 1–10 from every answer you gave in it: the level of each question, nudged up for a right answer and down for a miss, with later questions counting more.</p>'
           : '<p class="sub">Each category is scored 1–10 by the hardest level you were still answering correctly at the end of the test — your ceiling, not your percentage.</p>') +
-        '<p class="sub">Strongest: <strong style="color:var(--ink)">' + esc(top.name) + "</strong> (level " + top.ceiling + ")" +
-          (cats.length > 1 ? ' · Focus next on <strong style="color:var(--ink)">' + esc(bottom.name) + "</strong> (level " + bottom.ceiling + ")" : "") + "</p>" +
+        snapshotLineHTML(keys, raw, r.categoryScores) +
       "</div>" +
       keys.map(function(k){ return categoryCardHTML(k, r.categoryScores[k], record ? recordItems(record, k) : null); }).join("") +
       '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.</p>';
