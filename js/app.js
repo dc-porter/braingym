@@ -1773,6 +1773,25 @@
         '<p class="sub" style="font-size:.8rem;">Based on ' + items.length + " question" + (items.length === 1 ? "" : "s") + " — a rough reading, not an exact score.</p>" +
       "</div>";
   }
+  // One factual line per card from the saved sub-skill counts: the skill
+  // with the most misses (2 or more), ties broken by the lower right-rate,
+  // and every skill still tied named together.
+  function missedMostHTML(subSkills){
+    const names = Object.keys(subSkills || {}).filter(function(n){
+      const s = subSkills[n];
+      return s && s.total - s.correct >= 2;
+    });
+    if(!names.length) return '<p class="sub">No single skill stood out on this test.</p>';
+    function misses(n){ return subSkills[n].total - subSkills[n].correct; }
+    function rate(n){ return subSkills[n].correct / subSkills[n].total; }
+    const most = Math.max.apply(null, names.map(misses));
+    let top = names.filter(function(n){ return misses(n) === most; });
+    const lowRate = Math.min.apply(null, top.map(rate));
+    top = top.filter(function(n){ return rate(n) === lowRate; });
+    return '<p class="sub">Missed most on this test: ' + esc(joinWithAnd(top.map(function(n){
+      return n + " (" + subSkills[n].correct + " of " + subSkills[n].total + " right)";
+    }))) + "</p>";
+  }
   function categoryCardHTML(key, c, items){
     const band = ceilingBand(c.ceiling);
     const insights = CATEGORY_INSIGHTS[key];
@@ -1785,6 +1804,7 @@
         levelMeterHTML(c.ceiling) +
         (items && items.length ? categoryBreakdownHTML(items) : "") +
         (insight ? '<p class="sub">' + esc(insight) + "</p>" : "") +
+        missedMostHTML(c.subSkills) +
         subSkillChipsHTML(c.subSkills) +
       "</div>";
   }
