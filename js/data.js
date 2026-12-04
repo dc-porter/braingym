@@ -1,6 +1,8 @@
 /* ---------------------------------------------------------------
    Bloom — content bank
-   Placement test (200-question pool, 40 drawn at random per attempt)
+   Placement test (401-question pool: 348 active questions in the four drawn
+   categories, 50 held-back Reading Comprehension questions and 3 retired
+   questions; 42 drawn at random per attempt)
    + leveled Grammar & Punctuation lessons
 ----------------------------------------------------------------*/
 
@@ -77,7 +79,7 @@ const CATEGORY_INSIGHTS = {
 
 /* =================== PLACEMENT TEST POOL =================== */
 const PLACEMENT_POOL = [
-  /* ---- Grammar & sentence structure (50) ---- */
+  /* ---- Grammar & sentence structure (99) ---- */
   { id:"ge1", type:"error", category:"error", sub:"Subject-Verb Agreement", difficulty:5,
     prompt:"Patronage, as practiced in small municipalities where budgets are tight and rivalries run deep, ⟦often determine⟧ which infrastructure projects receive funding.",
     options:["NO CHANGE","has often been determined","often determines","have often determined"], correctIndex:2,
@@ -493,7 +495,87 @@ const PLACEMENT_POOL = [
     options:["NO CHANGE","was taken","are taking","has taken"], correctIndex:3,
     explanation:"The subject is the gerund phrase \"Reviewing the contracts…,\" which is singular however many plural nouns follow it, so the verb is \"has taken.\" \"have taken\" and \"are taking\" agree with the nearby plurals \"offices\" and \"invoices.\" \"was taken\" is singular but passive, which leaves \"the auditors\" with no role." },
 
-  /* ---- Word choice (75) ---- */
+  { id:"ge51", type:"error", category:"error", sub:"Commas in Lists", difficulty:2,
+    prompt:"For the picnic we packed ⟦sandwiches fruit, and lemonade⟧ in one cooler.",
+    options:["NO CHANGE","sandwiches, fruit, and lemonade",", sandwiches, fruit, and lemonade","sandwiches; fruit; and lemonade"], correctIndex:1,
+    explanation:"The three things packed are sandwiches, fruit, and lemonade, so each item needs to be set apart from the next. The original runs \"sandwiches fruit\" together as if it were one item. A comma right after \"packed\" splits the verb from the things packed, and semicolons are a heavier break than a list of single words needs." },
+
+  { id:"ge52", type:"error", category:"error", sub:"Commas in Lists", difficulty:3,
+    prompt:"The new hire spent her first week ⟦reading the handbook, meeting the team, and setting up her laptop⟧.",
+    options:["NO CHANGE","reading the handbook meeting the team, and setting up her laptop","reading the handbook, meeting the team, and setting up, her laptop","reading, the handbook, meeting the team, and setting up her laptop"], correctIndex:0,
+    explanation:"The sentence is correct as written: commas separate the three activities, so each one reads as its own item. Dropping the comma after \"handbook\" runs the first two activities together. A comma after \"up\" splits \"setting up\" from the laptop being set up, and a comma after \"reading\" splits the verb from what was read." },
+
+  { id:"ge53", type:"error", category:"error", sub:"Commas in Lists", difficulty:4,
+    prompt:"⟦The printer, the scanner, and the projector,⟧ need new cables before Monday's training.",
+    options:["NO CHANGE","The printer the scanner, and the projector","The printer, the scanner, and the projector","The printer the scanner and the projector"], correctIndex:2,
+    explanation:"The three machines together are the subject of \"need,\" and a comma should not separate a subject from its verb. Removing the comma after \"projector\" fixes that, while the commas between the items stay in place. The other two options leave out the comma after \"printer,\" so the first two machines run together, and one of them drops the commas altogether." },
+
+  { id:"ge54", type:"error", category:"error", sub:"Commas in Lists", difficulty:5,
+    prompt:"The starter kit includes⟦, a hammer, a level, and a tape measure⟧.",
+    options:["NO CHANGE","a hammer a level, and a tape measure","a hammer; a level; and a tape measure","a hammer, a level, and a tape measure"], correctIndex:3,
+    explanation:"The items are what the kit \"includes,\" so the list follows the verb directly with no mark in between. The original puts a comma after \"includes,\" which splits the verb from the items that complete it. Leaving out the comma after \"hammer\" runs two items together, and semicolons are a heavier break than a list of simple items needs." },
+
+  { id:"ge55", type:"error", category:"error", sub:"Commas in Lists", difficulty:5,
+    prompt:"The landlord asked tenants to ⟦clear the hallways move their bikes indoors, and label their storage bins⟧ before the inspection.",
+    options:["NO CHANGE","clear the hallways, move their bikes indoors, and label their storage bins","clear the hallways move their bikes, indoors, and label their storage bins","clear the hallways, move their bikes indoors, and label, their storage bins"], correctIndex:1,
+    explanation:"The landlord asked for three separate tasks, so a comma belongs after \"hallways\" to end the first one. Without it, as in the original, the first two tasks blur together. A comma after \"bikes\" breaks the second task in the wrong place and still leaves the first two blurred, and a comma after \"label\" splits the verb from the thing being labeled." },
+
+  { id:"ge56", type:"error", category:"error", sub:"Commas in Lists", difficulty:6,
+    prompt:"⟦Refunds for late deliveries, credits for damaged items, and replacements for lost packages⟧ are handled at the service desk.",
+    options:["NO CHANGE","Refunds for late deliveries credits for damaged items, and replacements for lost packages","Refunds for late deliveries, credits for damaged items, and replacements for lost packages,","Refunds for late deliveries, credits for damaged items, and replacements, for lost packages"], correctIndex:0,
+    explanation:"The sentence is correct as written: commas separate the three kinds of request, and nothing comes between the whole list and its verb \"are handled.\" Without the comma after \"deliveries,\" the first two items run together. A comma after \"packages\" splits the subject from its verb, and a comma after \"replacements\" cuts that item off from the words that say what it covers." },
+
+  { id:"ge57", type:"error", category:"error", sub:"Commas in Lists", difficulty:7,
+    prompt:"The survey asked staff ⟦how often they worked from home how long their commute took, and which tools they used most⟧.",
+    options:["NO CHANGE",", how often they worked from home, how long their commute took, and which tools they used most","how often they worked, from home, how long their commute took, and which tools they used most","how often they worked from home, how long their commute took, and which tools they used most"], correctIndex:3,
+    explanation:"The survey asked three separate questions, and each needs to be set apart from the next, so a comma belongs after \"home.\" Without it, as in the original, the first two questions run together. A comma after \"staff\" cuts the verb off from the questions it asked, and a comma after \"worked\" splits the verb from \"from home,\" which says where." },
+
+  { id:"ge58", type:"error", category:"error", sub:"Commas in Lists", difficulty:8,
+    prompt:"⟦The software license renewal, the two new standing desks, and the conference travel for March,⟧ were approved at Tuesday's meeting.",
+    options:["NO CHANGE","The software license renewal, the two new standing desks, and the conference travel for March","The software license renewal the two new standing desks, and the conference travel for March","The software license renewal, the two new standing desks, and the conference travel, for March"], correctIndex:1,
+    explanation:"The three approved items together are the subject of \"were approved,\" and a comma should not separate a long subject from its verb, even where a reader might pause. Removing the comma after \"March\" fixes this. Dropping the comma after \"renewal\" runs two items together, and a comma after \"travel\" cuts the last item off from \"for March,\" which says which travel." },
+
+  { id:"ge59", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:2,
+    prompt:"⟦After the storm passed the crew⟧ cleared the fallen branches from the road.",
+    options:["NO CHANGE","After the storm passed, the crew","After the storm, passed the crew","After the storm passed the crew,"], correctIndex:1,
+    explanation:"\"After the storm passed\" is an opening clause that cannot stand alone, so a comma marks where it ends and the main sentence begins with \"the crew.\" Without the comma, a reader first takes it to mean the storm passed the crew. A comma after \"storm\" splits the opener in the middle, and a comma after \"crew\" splits the subject from its verb \"cleared.\"" },
+
+  { id:"ge60", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:3,
+    prompt:"⟦Because the client called two hours earlier than planned, we⟧ moved the review to nine o'clock.",
+    options:["NO CHANGE","Because the client called two hours earlier than planned we","Because the client, called two hours earlier than planned we","Because the client called two hours earlier than planned, we,"], correctIndex:0,
+    explanation:"The sentence is correct as written: the comma after \"planned\" marks the end of the long opening \"because\" clause and the start of the main sentence. Leaving it out runs the two parts together. A comma after \"client\" splits the opener between its subject and verb, and a comma after \"we\" splits the subject of the main sentence from its verb \"moved.\"" },
+
+  { id:"ge61", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:4,
+    prompt:"⟦While the printer warmed up Dana⟧ sorted the handouts into folders.",
+    options:["NO CHANGE","While the printer, warmed up Dana","While the printer warmed up, Dana","While the printer warmed up Dana,"], correctIndex:2,
+    explanation:"Without a comma after \"up,\" a reader first takes the sentence to mean the printer warmed up Dana. The comma ends the opening clause and makes clear that Dana is the one sorting handouts. A comma after \"printer\" splits the opener itself, and a comma after \"Dana\" comes too late: it keeps the confusing reading and splits Dana from \"sorted.\"" },
+
+  { id:"ge62", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:5,
+    prompt:"⟦To finish the report before Friday Malik⟧ skipped lunch on Thursday.",
+    options:["NO CHANGE","To finish the report, before Friday Malik","To finish the report before Friday Malik,","To finish the report before Friday, Malik"], correctIndex:3,
+    explanation:"The opening phrase \"To finish the report before Friday\" explains why Malik skipped lunch, and a comma marks where it ends. Without it, \"Friday Malik\" reads like a single name. A comma after \"report\" cuts the opener in the wrong place, and a comma after \"Malik\" splits him from his verb \"skipped.\"" },
+
+  { id:"ge63", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:5,
+    prompt:"⟦If the shipment arrives after five o'clock the warehouse staff⟧ will store it overnight.",
+    options:["NO CHANGE","If the shipment arrives after five o'clock, the warehouse staff","If the shipment, arrives after five o'clock the warehouse staff","If the shipment arrives after five o'clock the warehouse staff,"], correctIndex:1,
+    explanation:"The \"if\" clause sets a condition and cannot stand alone, so a comma after \"o'clock\" marks where the main sentence begins. Without it, the clock time and \"the warehouse staff\" run together. A comma after \"shipment\" splits the opener between its subject and verb, and a comma after \"staff\" splits the subject of the main sentence from its verb \"will store.\"" },
+
+  { id:"ge64", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:6,
+    prompt:"⟦Although the budget was approved in March, the hiring freeze⟧ delayed the new positions until fall.",
+    options:["NO CHANGE","Although the budget was approved in March the hiring freeze","Although the budget, was approved in March the hiring freeze","Although the budget was approved in March, the hiring freeze,"], correctIndex:0,
+    explanation:"The sentence is correct as written: the comma after \"March\" ends the opening \"although\" clause, which cannot stand alone. Without the comma, \"March\" and \"the hiring freeze\" run together. A comma after \"budget\" splits the opener between its subject and verb, and a second comma after \"freeze\" splits the subject of the main sentence from its verb \"delayed.\"" },
+
+  { id:"ge65", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:7,
+    prompt:"⟦Having reviewed every invoice from the past quarter the auditor⟧ found two duplicate payments.",
+    options:["NO CHANGE","Having reviewed, every invoice from the past quarter the auditor","Having reviewed every invoice from the past quarter, the auditor","Having reviewed every invoice, from the past quarter the auditor"], correctIndex:2,
+    explanation:"The long opening phrase tells what the auditor had done, and a comma after \"quarter\" marks where it ends and the main sentence begins. Without it, \"the past quarter the auditor\" runs together. A comma after \"reviewed\" splits the verb from what was reviewed, and a comma after \"invoice\" splits \"every invoice\" from the words that say which invoices." },
+
+  { id:"ge66", type:"error", category:"error", sub:"Commas After Introductory Parts", difficulty:8,
+    prompt:"⟦Even though the new manager had been warned about the delays the vendors⟧ still missed the deadline.",
+    options:["NO CHANGE","Even though the new manager had been warned about the delays, the vendors","Even though the new manager, had been warned about the delays the vendors","Even though the new manager had been warned, about the delays the vendors"], correctIndex:1,
+    explanation:"The opening \"even though\" clause is long and cannot stand alone, so a comma after \"delays\" marks where the main sentence about the vendors begins. Without it, the reader may take \"the delays the vendors\" as one phrase. A comma after \"manager\" splits the opener between its subject and verb, and a comma after \"warned\" breaks the opener in the wrong place." },
+
+  /* ---- Word choice (82: 79 active, 3 retired) ---- */
   { id:"wb1", type:"blank", category:"blank", sub:"Commonly Confused Words", difficulty:4,
     prompt:"After winning the lottery, he liked to _____ his new wealth at every opportunity.",
     options:["flaunt","flout","flatter","forgo"], correctIndex:0,
@@ -905,7 +987,7 @@ const PLACEMENT_POOL = [
     explanation:"\"Arrogate\" means to claim or seize something without justification, and it is usually followed by \"to oneself.\" \"Abrogate\" means to abolish or cancel, \"derogate\" means to belittle or detract from, and \"interrogate\" means to question; none of them can take \"powers\" with \"to herself.\"" },
 
 
-  /* ---- Vocabulary (50) ---- */
+  /* ---- Vocabulary (85) ---- */
   { id:"vc1", type:"vocab", category:"vocab", sub:"Word Meaning in Context", difficulty:6,
     prompt:"The gallery director described the exhibition's installations as deliberately ephemeral. As used here, \"ephemeral\" most nearly means:",
     options:["easily damaged by handling","light and almost weightless","lasting only a short time","understood only by experts"], correctIndex:2,
@@ -1592,7 +1674,7 @@ const PLACEMENT_POOL = [
     options:["resolve the dispute by declaring stewardship programs the correct approach","reframe the entire preceding disagreement as fundamentally a question about who should weigh a concentrated benefit against a diffuse cost","introduce a new argument that neither physicians nor stewardship advocates have raised","summarize the biological mechanism by which antibiotic resistance spreads"], correctIndex:1,
     explanation:"The final sentence explicitly reframes the entire disagreement in these terms. It doesn't resolve the dispute in favor of either side, and it synthesizes points already made rather than introducing a wholly new argument; the biological mechanism of resistance is explained earlier, not in this final sentence." },
 
-  /* ---- Spelling (50) ---- */
+  /* ---- Spelling (85) ---- */
   { id:"sp1", type:"spelling", category:"spelling", sub:"Commonly Misspelled Words", difficulty:2,
     prompt:"Choose the correctly spelled word that fits: \"I will ______ come to the party this weekend.\"",
     options:["definitely","definately","definitly","definetly"], correctIndex:0,
