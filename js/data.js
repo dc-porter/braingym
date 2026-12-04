@@ -431,7 +431,7 @@ const PLACEMENT_POOL = [
     explanation:"A colon must follow a grammatically complete independent clause, but \"the contractor still needed\" is incomplete without its object, so the colon here is misused; removing it lets the list serve directly as the object of \"needed.\" A semicolon carries the same independent-clause requirement and fails for the same reason, and a comma is tempting as a lighter mark but still wrongly separates the verb from its direct object." },
 
   { id:"gx21", type:"error", category:"error", sub:"Punctuation", difficulty:5,
-    prompt:"The board's decision made sense in hindsight⟦: the company's cash reserves had fallen dangerously low, and further delay risked insolvency⟧.",
+    prompt:"The board's decision made sense in hindsight⟦: The company's cash reserves had fallen dangerously low, and further delay risked insolvency⟧.",
     options:["NO CHANGE",", the company's cash reserves had fallen dangerously low, and further delay risked insolvency","; because the company's cash reserves had fallen dangerously low, and further delay risked insolvency",", the company's cash reserves having fallen dangerously low, and further delay risked insolvency"], correctIndex:0,
     explanation:"The colon introduces the explanation of why the decision made sense. A comma alone creates a comma splice; a semicolon cannot introduce a dependent \"because\" clause; and \"having fallen\" leaves the absolute phrase dangling against the independent clause that follows." },
 
@@ -507,8 +507,8 @@ const PLACEMENT_POOL = [
 
   { id:"ge53", type:"error", category:"error", sub:"Commas in Lists", difficulty:4,
     prompt:"⟦The printer, the scanner, and the projector,⟧ need new cables before Monday's training.",
-    options:["NO CHANGE","The printer the scanner, and the projector","The printer, the scanner, and the projector","The printer the scanner and the projector"], correctIndex:2,
-    explanation:"The three machines together are the subject of \"need,\" and a comma should not separate a subject from its verb. Removing the comma after \"projector\" fixes that, while the commas between the items stay in place. The other two options leave out the comma after \"printer,\" so the first two machines run together, and one of them drops the commas altogether." },
+    options:["NO CHANGE","The printer the scanner, and the projector","The printer, the scanner, and the projector","The printer the scanner, and the projector,"], correctIndex:2,
+    explanation:"The three machines together are the subject of \"need,\" and a comma should not separate a subject from its verb. Removing the comma after \"projector\" fixes that, while the commas between the items stay in place. The other two options both leave out the comma after \"printer,\" so the first two machines run together, and one of them still has the comma before the verb." },
 
   { id:"ge54", type:"error", category:"error", sub:"Commas in Lists", difficulty:5,
     prompt:"The starter kit includes⟦, a hammer, a level, and a tape measure⟧.",
@@ -2091,7 +2091,7 @@ const PLACEMENT_POOL = [
     explanation:"\"Idiosyncrasy\" ends in \"-crasy,\" not the \"-cracy\" of words like \"democracy,\" which is the usual error. The other options misspell the middle or double the s." },
 
   { id:"sx34", type:"spelling", category:"spelling", sub:"Commonly Misspelled Words", difficulty:6,
-    prompt:"The garage was crammed with old fishing rods, tackle boxes and other ______.",
+    prompt:"The garage was crammed with old fishing rods, tackle boxes, and other ______.",
     options:["paraphenalia","paraphanalia","paraphernalia","paraphernallia"], correctIndex:2,
     explanation:"\"Paraphernalia\" has an \"r\" before the \"n\": para-pher-nal-ia. Many people drop that r in speech, which leads to \"paraphenalia\"; the other options change a vowel or double the l." },
 
@@ -2239,7 +2239,7 @@ const GRAMMAR_BANK = [
     explanation:"\"Tenable\" means capable of being logically defended or maintained — exactly what's undermined when documents contradict a position. \"Prudent\" (wise) and \"candid\" (honest) describe unrelated qualities." },
   { id:"g3-3", level:3, type:"error", sub:"Semicolons & Colons",
     prompt:"The report's conclusion was unambiguous⟦, the pilot program having failed⟧ to reduce emergency room wait times in any of the four hospitals studied.",
-    options:["NO CHANGE",", the pilot program, having failed,","; the pilot program having failed",": the pilot program had failed"], correctIndex:3,
+    options:["NO CHANGE",", the pilot program, having failed,","; the pilot program having failed",": The pilot program had failed"], correctIndex:3,
     explanation:"\"The pilot program having failed\" is a participial phrase, not an independent clause, so a semicolon can't be used. A colon correctly introduces the explanation as its own complete statement." },
   { id:"g3-4", level:3, type:"error", sub:"Dangling Modifiers",
     prompt:"⟦Though originally skeptical of remote work, the pandemic forced the firm's leadership to reconsider its policies within weeks.⟧",

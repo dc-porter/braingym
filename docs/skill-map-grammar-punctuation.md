@@ -1220,6 +1220,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
 - Everyday formatting such as italics, bold and underlining (near GRM-055 Capitalization part 2). No skill exists yet.
 - Verbals are needed by GRM-032 Dangling modifiers.
 - The 2026 AP spelling and usage changes (healthcare as one word, all right, compose versus comprise) belong to the later Word Choice map, not this one.
+- Style conformity sweep (Dec 3, 2026): 12 existing questions write numbers of 10 or more as words, where AP uses figures: ge26, wb44, wx26 and sx25 on the placement test, and g1-3 (also "sixty percent"), g1-4, g2-10, g2-12, g3-14, g4-2, g5-11 and g5-15 in the lesson bank. Many explanations also use spaced dashes, while the lead standard has no spaces. Do this in the later skill-ID run, together with the numbers decision.
 
 ## Needs Dee's decision
 

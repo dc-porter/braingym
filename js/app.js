@@ -1694,17 +1694,6 @@
       "</main>";
   }
 
-  // Loose expectation baselines, used only to give the ceiling numbers some
-  // context on screen. Deliberately coarse, and labelled as an estimate
-  // where it's shown — there is no validated norming data behind this.
-  const EDUCATION_BASELINE = {
-    "High school diploma or GED": 5,
-    "Some college": 5.5,
-    "Associate degree": 6,
-    "Bachelor's degree": 6.5,
-    "Master's degree": 7,
-    "Doctoral degree": 7.5
-  };
   function ceilingBand(n){
     for(let i = 0; i < CEILING_BANDS.length; i++){ if(n <= CEILING_BANDS[i].max) return i; }
     return CEILING_BANDS.length - 1;
@@ -1724,23 +1713,6 @@
       const cls = s.pct >= 67 ? "chip-good" : s.pct >= 34 ? "chip-mid" : "chip-low";
       return '<span class="chip ' + cls + '">' + esc(n) + " <b>" + s.correct + "/" + s.total + "</b></span>";
     }).join("") + "</div>";
-  }
-  function benchmarkHTML(avgCeiling){
-    if(!profile) return "";
-    const base = EDUCATION_BASELINE[profile.education];
-    if(typeof base !== "number") return "";
-    const ageAdj = profile.age < 18 ? -1 : profile.age < 25 ? -0.5 : profile.age < 40 ? 0 : 0.5;
-    const lo = clamp(Math.round(base + ageAdj - 1), 1, 10);
-    const hi = clamp(Math.round(base + ageAdj + 1), 1, 10);
-    const where = avgCeiling > hi ? "sits above that range"
-      : avgCeiling < lo ? "sits below that range"
-      : "sits inside that range";
-    return '<div class="card-soft stack-sm">' +
-        '<span class="eyebrow">Rough context</span>' +
-        '<p class="sub">Age ' + esc(profile.age) + " · " + esc(profile.education) + " — a loose expectation would land around levels " +
-          lo + "–" + hi + ". Your average category level of " + avgCeiling + " " + where + ".</p>" +
-        '<p class="sub" style="font-size:.8rem;">A rough sketch drawn from two data points, not a validated benchmark — context, not a verdict.</p>' +
-      "</div>";
   }
   // Easy / middle / hard groups for the per-category breakdown, by rated level.
   const ANSWER_BANDS = [
@@ -1790,7 +1762,6 @@
       return r.categoryScores[b].ceiling - r.categoryScores[a].ceiling;
     });
     const cats = keys.map(function(k){ return r.categoryScores[k]; });
-    const avgCeiling = Math.round((cats.reduce(function(s, c){ return s + c.ceiling; }, 0) / cats.length) * 10) / 10;
     const top = cats[0];
     const bottom = cats[cats.length - 1];
     return '<div class="card stack-sm">' +
@@ -1801,7 +1772,6 @@
         '<p class="sub">Strongest: <strong style="color:var(--ink)">' + esc(top.name) + "</strong> (level " + top.ceiling + ")" +
           (cats.length > 1 ? ' · Focus next on <strong style="color:var(--ink)">' + esc(bottom.name) + "</strong> (level " + bottom.ceiling + ")" : "") + "</p>" +
       "</div>" +
-      benchmarkHTML(avgCeiling) +
       keys.map(function(k){ return categoryCardHTML(k, r.categoryScores[k], record ? recordItems(record, k) : null); }).join("") +
       '<p class="sub" style="font-size:.8rem;">Sub-skill counts come from a light sample across 42 questions — a 1/1 or 0/1 is a hint, not a verdict.</p>';
   }
