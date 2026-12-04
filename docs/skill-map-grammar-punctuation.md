@@ -1207,7 +1207,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
 
 1. Add one new field to each grammar question holding the ID of the single skill it tests. Leave the old tags unchanged, so placement rotation, scoring and saved records are untouched. A skill's lesson starting level is seeded through the crosswalk from its old tag's placement reading.
 2. Per-answer logging for mixed practice and for Improper punctuation (GRM-060): which mark was involved, which rule applied and which rule the learner picked.
-3. Migrating saved lesson records that key on the old tag names is a separate, later run. **Resolved Dec 3, 2026:** links reviewed and merged in PR #54.
+3. Migrating saved lesson records that key on the old tag names is a separate, later run.
 
 ## Open placement questions (parked, not decided)
 
@@ -1225,8 +1225,8 @@ This revision re-derived the crosswalk by reading each question under the tags t
 
 1. Foundation versus quick checks (conflict): foundation skills are "taught in full, never a quick check", but parts of speech were decided as quick checks. Proposed resolution, for Dee to confirm: the quick check is the skip-ahead gate, and full teaching sits behind it. **Resolved Dec 3, 2026:** see "Foundation test-out rule". A foundation skill is never skipped on a short check.
 2. AP versus common standard where they differ, apart from dashes (the only decided exception): the Oxford comma (GRM-036), headline capitalization (GRM-055) and numbers. **Resolved Dec 3, 2026:** see the "Style standard" field on each skill and "AP baseline"; numbers are parked (see Open placement questions).
-3. Prerequisite and partner links are all still drafts. Links added or changed in this revision are marked "added by Claude Code (revision)"; first-draft partner links are marked "added by Claude Code".
-4. Foundation test (a) is computed from those draft links, so the yes/no values will move when the links are reviewed. See the foundation counts for how many qualify. **Dec 3, 2026:** recomputed after 8 link changes.
+3. Prerequisite and partner links are all still drafts. Links added or changed in this revision are marked "added by Claude Code (revision)"; first-draft partner links are marked "added by Claude Code". **Resolved Dec 3, 2026:** links reviewed and merged in PR #54.
+4. Foundation test (a) is computed from the prerequisite links, so the yes/no values move when the links change. See the foundation counts for how many qualify. **Dec 3, 2026:** recomputed after 8 link changes.
 5. Foundation test (b) is provisional until checked against a real writing textbook. The seeds GRM-037, GRM-056 and GRM-009 come from an error study cited earlier (a secondary source). No other candidates were added. **Still open (Dec 3, 2026):** the handbook comparison has not been done. Low risk, because adding a skill later uses a new ID.
 6. Clarity boundary (GRM-051, GRM-058): where clarity stops and concision (GRM-050) and sentence variety (GRM-053) begin. To check against a textbook. **Still open (Dec 3, 2026):** the handbook comparison has not been done. Low risk, because adding a skill later uses a new ID.
 7. Renames: GRM-025 becomes "Pronoun agreement" and GRM-026 becomes "Pronoun reference, including ambiguous pronouns", to remove the overlap. Confirm the wording. **Resolved Dec 2, 2026:** the renames are in the file.
