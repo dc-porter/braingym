@@ -347,6 +347,7 @@ button{ font-family:inherit; }
   padding:10px 14px;
 }
 .btn-sm{ padding:10px 16px; font-size:.9rem; width:auto; }
+.btn-area{ padding:20px 22px; font-size:1.1rem; }
 .btn[disabled]{ opacity:.5; cursor:not-allowed; }
 .btn-row{ display:flex; gap:10px; }
 .btn-row .btn{ flex:1; }

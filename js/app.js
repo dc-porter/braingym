@@ -892,10 +892,16 @@
     save("skillState", skillState);
     save("categoryState", categoryState);
   }
-  function goLessonSetup(){ navigate("lesson-setup"); }
+  // Lesson setup is two pages: "lesson-area" picks an area, "lesson-setup"
+  // sets that choice up. Every way in starts at the first.
+  function goLessonSetup(){ navigate("lesson-area"); }
+  function chooseLessonArea(focusKey){
+    selectedFocus = focusKey;
+    navigate("lesson-setup");
+  }
   function openLessons(){
     if(!placementResult) return;
-    navigate("lesson-setup");
+    goLessonSetup();
   }
   function beginLesson(minutes, focusKey){
     const focus = parseFocus(focusKey);
@@ -1553,13 +1559,16 @@
   }
   function headerBar(opts){
     opts = opts || {};
+    const homeButton = '<button class="icon-btn" data-action="go-home" aria-label="Home">' + svgIcon("home") + "</button>";
     let left;
     if(opts.isHome){
       left = '<div class="brand"><div class="brand-mark">' + svgIcon("bloom") + '</div><span class="brand-name">Bloom</span></div>';
+    } else if(opts.backAction){
+      left = '<button class="btn btn-outline btn-sm" data-action="' + opts.backAction + '">Back</button>';
     } else {
-      left = '<button class="icon-btn" data-action="go-home" aria-label="Home">' + svgIcon("home") + "</button>";
+      left = homeButton;
     }
-    let right = opts.right || "";
+    let right = opts.homeRight ? homeButton : opts.right || "";
     if(opts.gear){
       right = '<button class="icon-btn" data-action="open-settings" aria-label="Settings">' + svgIcon("gear") + "</button>";
     }
@@ -1995,6 +2004,20 @@
     "</div>";
   }
 
+  const MIXED_LABEL = "Mixed, all areas";
+  function renderLessonArea(){
+    function areaButton(key, text){
+      return '<button class="btn btn-primary btn-area" data-action="choose-area" data-focus="' + esc(key) + '">' + esc(text) + "</button>";
+    }
+    return atmosphere() + headerBar({ backAction:"go-home" }) +
+      '<main id="app-main" class="app-main screen">' +
+        '<div class="stack-sm"><span class="eyebrow">Adaptive practice</span><h1 class="title-lg">What do you want to work on?</h1></div>' +
+        '<div class="stack">' +
+          areaButton("", MIXED_LABEL) +
+          Object.keys(CATEGORY_NAMES).map(function(cat){ return areaButton(categoryFocusKey(cat), CATEGORY_NAMES[cat]); }).join("") +
+        "</div>" +
+      "</main>";
+  }
   function renderLessonSetup(){
     const focus = parseFocus(selectedFocus);
     const requested = computeQuestionCount(selectedDuration);
@@ -2016,11 +2039,7 @@
     function skillOptions(cat, subs){
       return subs.map(function(n){ return option(skillKey(cat, n), n, !!focus && focus.sub === n); }).join("");
     }
-    let focusFields = selectField("focus-select", "What do you want to work on?",
-      option("", "Mixed, all areas", !focus) +
-      Object.keys(CATEGORY_NAMES).map(function(cat){
-        return option(categoryFocusKey(cat), CATEGORY_NAMES[cat], !!focus && focus.cat === cat);
-      }).join(""));
+    let focusFields = "";
     if(focus){
       const allOfCategory = option(categoryFocusKey(focus.cat), "All of " + CATEGORY_NAMES[focus.cat], focus.kind === "category");
       if(focus.cat === "error"){
@@ -2028,22 +2047,22 @@
         const group = groups.find(function(g){
           return focus.kind === "group" ? groupFocusKey(g.id) === focus.key : g.subs.indexOf(focus.sub) >= 0;
         });
-        focusFields += selectField("narrow-select", "Narrow it down (optional)", allOfCategory +
+        focusFields += selectField("narrow-select", "Choose your focus", allOfCategory +
           groups.map(function(g){ return option(groupFocusKey(g.id), g.name, g === group); }).join(""));
         if(group){
-          focusFields += selectField("skill-select", "One skill only (optional)",
+          focusFields += selectField("skill-select", "Choose one skill",
             option(groupFocusKey(group.id), "All of " + group.name, focus.kind === "group") +
             skillOptions("error", group.subs));
         }
       } else {
-        focusFields += selectField("narrow-select", "Narrow it down (optional)", allOfCategory +
+        focusFields += selectField("narrow-select", "Choose your focus", allOfCategory +
           skillOptions(focus.cat, lessonSkills().filter(function(s){ return s.cat === focus.cat; }).map(function(s){ return s.sub; })));
       }
     }
 
-    return atmosphere() + headerBar({}) +
+    return atmosphere() + headerBar({ backAction:"lesson-area", homeRight:true }) +
       '<main id="app-main" class="app-main screen">' +
-        '<div class="stack-sm"><span class="eyebrow">Adaptive practice</span><h1 class="title-lg">Set up your lesson</h1></div>' +
+        '<div class="stack-sm"><span class="eyebrow">Adaptive practice</span><h1 class="title-lg">' + esc(focus ? CATEGORY_NAMES[focus.cat] : MIXED_LABEL) + "</h1></div>" +
         '<div class="card stack">' +
           focusFields +
           '<div class="field">' +
@@ -2057,7 +2076,7 @@
               '<span class="sub">Estimated length</span><span style="font-weight:800;">~' + count + (count === 1 ? " question" : " questions") + "</span>" +
             "</div>" +
             (focus && available < requested
-              ? '<span class="sub" style="font-size:.82rem;">That\'s every question ' + esc(focus.label) + " has in the bank.</span>"
+              ? '<span class="sub" style="font-size:.82rem;">That\'s every question in ' + esc(focus.label) + ".</span>"
               : "") +
           "</div>" +
           '<button class="btn btn-primary" data-action="begin-lesson">Begin lesson</button>' +
@@ -2186,6 +2205,7 @@
       case "profile": html = renderProfile(); break;
       case "placement": html = renderPlacement(); break;
       case "placement-result": html = renderPlacementResult(); break;
+      case "lesson-area": html = renderLessonArea(); break;
       case "lesson-setup": html = renderLessonSetup(); break;
       case "lesson": html = renderLesson(); break;
       case "lesson-result": html = renderLessonResult(); break;
@@ -2223,6 +2243,8 @@
       case "reset-all": confirmResetAll(); break;
       case "dismiss-standalone-notice": dismissStandaloneNotice(); break;
       case "open-lessons": openLessons(); break;
+      case "lesson-area": goLessonSetup(); break;
+      case "choose-area": chooseLessonArea(el.getAttribute("data-focus")); break;
       case "begin-lesson": beginLesson(selectedDuration, selectedFocus); break;
       case "select-lesson": selectLessonAnswer(parseInt(index, 10)); break;
       case "next-lesson": nextLessonQuestion(); break;
