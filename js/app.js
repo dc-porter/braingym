@@ -191,7 +191,7 @@
   let view = "home";
   let viewParams = {};
   let selectedDuration = 10;
-  let selectedFocus = "";   // "" = mixed lesson; otherwise a "category::sub-skill" key
+  let selectedFocus = "";   // "" = mixed lesson; otherwise a focus key (see parseFocus)
   let showSettings = false;
 
   function navigate(v, params){
@@ -708,29 +708,40 @@
     }
     return skillState[key];
   }
-  // Read-only view of a level, for listing sub-skills without creating
-  // records as a side effect of rendering.
-  function peekSkillLevel(cat, sub){
-    const s = skillState[skillKey(cat, sub)];
-    return s ? s.level : seedSkillLevel(cat, sub);
-  }
-  // Every sub-skill the pool can draw from, with the learner's current level
-  // and how many questions back it — the menu for a focused lesson.
+  // Every sub-skill the pool can draw from — the menu for a focused lesson.
   function lessonSkills(){
     const byKey = {};
     LESSON_POOL.forEach(function(q){
       const key = skillKey(q.category, q.sub);
-      if(!byKey[key]) byKey[key] = { key:key, cat:q.category, sub:q.sub, count:0 };
-      byKey[key].count++;
+      if(!byKey[key]) byKey[key] = { key:key, cat:q.category, sub:q.sub };
     });
     const order = Object.keys(CATEGORY_NAMES);
-    return Object.keys(byKey).map(function(k){
-      byKey[k].level = peekSkillLevel(byKey[k].cat, byKey[k].sub);
-      return byKey[k];
-    }).sort(function(a, b){
+    return Object.keys(byKey).map(function(k){ return byKey[k]; }).sort(function(a, b){
       return a.cat === b.cat ? a.sub.localeCompare(b.sub) : order.indexOf(a.cat) - order.indexOf(b.cat);
     });
   }
+  // The Grammar groups with the skills the pool really has. Any Grammar skill
+  // that is in no group, and not left out on purpose, lands in "Other".
+  function grammarGroups(){
+    const inPool = lessonSkills().filter(function(s){ return s.cat === "error"; }).map(function(s){ return s.sub; });
+    const placed = GRAMMAR_SKILLS_NOT_LISTED.slice();
+    const groups = GRAMMAR_GROUPS.map(function(g){
+      const subs = g.skills.filter(function(n){ return inPool.indexOf(n) >= 0; });
+      placed.push.apply(placed, subs);
+      return { id:g.id, name:g.name, subs:subs };
+    });
+    groups.push({ id:"other", name:"Other", subs: inPool.filter(function(n){ return placed.indexOf(n) < 0; }) });
+    return groups.filter(function(g){ return g.subs.length; });
+  }
+  // What a lesson covers, as saved on its record:
+  //   ""                      mixed (parses to null)
+  //   "category::sub-skill"   one sub-skill
+  //   "category::*"           a whole category
+  //   "error::group:<id>"     one Grammar group
+  const FOCUS_ALL = "*";
+  const FOCUS_GROUP = "group:";
+  function categoryFocusKey(cat){ return skillKey(cat, FOCUS_ALL); }
+  function groupFocusKey(id){ return skillKey("error", FOCUS_GROUP + id); }
   function parseFocus(key){
     if(!key) return null;
     const i = key.indexOf("::");
@@ -738,10 +749,25 @@
     const cat = key.slice(0, i), sub = key.slice(i + 2);
     // A focus stored on an old lesson record may name a sub-skill the pool
     // no longer has; fall back to a mixed lesson rather than drawing nothing.
-    return LESSON_POOL.some(function(q){ return q.category === cat && q.sub === sub; }) ? { cat:cat, sub:sub } : null;
+    if(LESSON_POOL.some(function(q){ return q.category === cat && q.sub === sub; })){
+      return { kind:"skill", key:key, cat:cat, sub:sub, label:sub };
+    }
+    if(!CATEGORY_NAMES[cat]) return null;
+    if(cat === "error" && sub.indexOf(FOCUS_GROUP) === 0){
+      const group = grammarGroups().find(function(g){ return groupFocusKey(g.id) === key; });
+      if(group) return { kind:"group", key:key, cat:cat, subs:group.subs, label:"All of " + group.name };
+      // A group that no longer exists becomes all of Grammar, not mixed.
+    } else if(sub !== FOCUS_ALL) return null;
+    return { kind:"category", key:categoryFocusKey(cat), cat:cat, label:"All of " + CATEGORY_NAMES[cat] };
+  }
+  function inFocus(focus, cat, sub){
+    if(!focus) return true;
+    if(cat !== focus.cat) return false;
+    return focus.kind === "category" ||
+      (focus.kind === "group" ? focus.subs.indexOf(sub) >= 0 : sub === focus.sub);
   }
   function focusQuestionCount(focus){
-    return LESSON_POOL.filter(function(q){ return q.category === focus.cat && q.sub === focus.sub; }).length;
+    return LESSON_POOL.filter(function(q){ return inFocus(focus, q.category, q.sub); }).length;
   }
   // What difficulty to actually serve: the sub-skill's own estimate and its
   // category's, weighted by the sub-skill's accumulated evidence.
@@ -780,7 +806,7 @@
   function drawQuestions(count, focus){
     const usedIds = {};
     const picked = [];
-    if(focus){
+    if(focus && focus.kind === "skill"){
       // Focused lesson: every question from the one sub-skill, drawn at the
       // same adaptive level a mixed lesson would have served it at. Capped by
       // how many questions that sub-skill has rather than repeating one
@@ -793,13 +819,15 @@
         picked.push(q);
       }
     } else {
+      // Mixed, whole-category and group lessons: the same draw, limited to
+      // the sub-skills in scope.
       const seen = {};
       const skills = [];
       LESSON_POOL.forEach(function(q){
         const key = skillKey(q.category, q.sub);
         if(seen[key]) return;
         seen[key] = true;
-        skills.push({ cat:q.category, sub:q.sub });
+        if(inFocus(focus, q.category, q.sub)) skills.push({ cat:q.category, sub:q.sub });
       });
       const ranked = skills.map(function(s){
         return { cat:s.cat, sub:s.sub, score: skillPriority(getSkill(s.cat, s.sub)) };
@@ -807,7 +835,11 @@
 
       // Walk the priority order, wrapping for lessons longer than the
       // sub-skill list; a sub-skill whose questions are used up is skipped.
-      for(let i = 0; picked.length < count && i < ranked.length * 6; i++){
+      // A category or group has fewer sub-skills, so it may need more passes:
+      // each pass picks at least one question until its pool is empty, so
+      // count passes always reach the count or use up every question.
+      const passes = focus ? count : 6;
+      for(let i = 0; picked.length < count && i < ranked.length * passes; i++){
         const s = ranked[i % ranked.length];
         const q = nearestLessonQuestion(s.cat, s.sub, servedLevel(s.cat, s.sub), usedIds);
         if(!q) continue;
@@ -860,17 +892,23 @@
     save("skillState", skillState);
     save("categoryState", categoryState);
   }
-  function goLessonSetup(){ navigate("lesson-setup"); }
+  // Lesson setup is two pages: "lesson-area" picks an area, "lesson-setup"
+  // sets that choice up. Every way in starts at the first.
+  function goLessonSetup(){ navigate("lesson-area"); }
+  function chooseLessonArea(focusKey){
+    selectedFocus = focusKey;
+    navigate("lesson-setup");
+  }
   function openLessons(){
     if(!placementResult) return;
-    navigate("lesson-setup");
+    goLessonSetup();
   }
   function beginLesson(minutes, focusKey){
     const focus = parseFocus(focusKey);
     const questions = drawQuestions(computeQuestionCount(minutes), focus);
     activeLesson = {
       id: uid(), level: moduleLevel, durationMinutes: minutes,
-      focus: focus ? focusKey : "",
+      focus: focus ? focus.key : "",
       questions: questions, index: 0,
       answers: new Array(questions.length).fill(null),
       startedAt: Date.now()
@@ -1521,13 +1559,16 @@
   }
   function headerBar(opts){
     opts = opts || {};
+    const homeButton = '<button class="icon-btn" data-action="go-home" aria-label="Home">' + svgIcon("home") + "</button>";
     let left;
     if(opts.isHome){
       left = '<div class="brand"><div class="brand-mark">' + svgIcon("bloom") + '</div><span class="brand-name">Bloom</span></div>';
+    } else if(opts.backAction){
+      left = '<button class="btn btn-outline btn-sm" data-action="' + opts.backAction + '">Back</button>';
     } else {
-      left = '<button class="icon-btn" data-action="go-home" aria-label="Home">' + svgIcon("home") + "</button>";
+      left = homeButton;
     }
-    let right = opts.right || "";
+    let right = opts.homeRight ? homeButton : opts.right || "";
     if(opts.gear){
       right = '<button class="icon-btn" data-action="open-settings" aria-label="Settings">' + svgIcon("gear") + "</button>";
     }
@@ -1963,34 +2004,67 @@
     "</div>";
   }
 
+  const MIXED_LABEL = "Mixed, all areas";
+  function renderLessonArea(){
+    function areaButton(key, text){
+      return '<button class="btn btn-primary btn-area" data-action="choose-area" data-focus="' + esc(key) + '">' + esc(text) + "</button>";
+    }
+    return atmosphere() + headerBar({ backAction:"go-home" }) +
+      '<main id="app-main" class="app-main screen">' +
+        '<div class="stack-sm"><span class="eyebrow">Adaptive practice</span><h1 class="title-lg">What do you want to work on?</h1></div>' +
+        '<div class="stack">' +
+          areaButton("", MIXED_LABEL) +
+          Object.keys(CATEGORY_NAMES).map(function(cat){ return areaButton(categoryFocusKey(cat), CATEGORY_NAMES[cat]); }).join("") +
+        "</div>" +
+      "</main>";
+  }
   function renderLessonSetup(){
     const focus = parseFocus(selectedFocus);
     const requested = computeQuestionCount(selectedDuration);
     const available = focus ? focusQuestionCount(focus) : requested;
     const count = Math.min(requested, available);
 
-    const groups = {};
-    lessonSkills().forEach(function(s){ (groups[s.cat] = groups[s.cat] || []).push(s); });
-    const focusOptions = Object.keys(groups).map(function(cat){
-      return '<optgroup label="' + esc(CATEGORY_NAMES[cat] || cat) + '">' +
-        groups[cat].map(function(s){
-          return '<option value="' + esc(s.key) + '" ' + (s.key === selectedFocus ? "selected" : "") + ">" +
-            esc(s.sub) + " · level " + Math.round(s.level) + "</option>";
-        }).join("") +
-      "</optgroup>";
-    }).join("");
+    // Every option's value is a complete focus key, and each "All of" option
+    // carries the key of the choice above it, so picking anything in a higher
+    // dropdown resets the ones below.
+    function option(key, text, selected){
+      return '<option value="' + esc(key) + '" ' + (selected ? "selected" : "") + ">" + esc(text) + "</option>";
+    }
+    function selectField(id, label, options){
+      return '<div class="field">' +
+          '<label for="' + id + '">' + esc(label) + "</label>" +
+          '<select id="' + id + '" class="select" data-focus-select>' + options + "</select>" +
+        "</div>";
+    }
+    function skillOptions(cat, subs){
+      return subs.map(function(n){ return option(skillKey(cat, n), n, !!focus && focus.sub === n); }).join("");
+    }
+    let focusFields = "";
+    if(focus){
+      const allOfCategory = option(categoryFocusKey(focus.cat), "All of " + CATEGORY_NAMES[focus.cat], focus.kind === "category");
+      if(focus.cat === "error"){
+        const groups = grammarGroups();
+        const group = groups.find(function(g){
+          return focus.kind === "group" ? groupFocusKey(g.id) === focus.key : g.subs.indexOf(focus.sub) >= 0;
+        });
+        focusFields += selectField("narrow-select", "Choose your focus", allOfCategory +
+          groups.map(function(g){ return option(groupFocusKey(g.id), g.name, g === group); }).join(""));
+        if(group){
+          focusFields += selectField("skill-select", "Choose one skill",
+            option(groupFocusKey(group.id), "All of " + group.name, focus.kind === "group") +
+            skillOptions("error", group.subs));
+        }
+      } else {
+        focusFields += selectField("narrow-select", "Choose your focus", allOfCategory +
+          skillOptions(focus.cat, lessonSkills().filter(function(s){ return s.cat === focus.cat; }).map(function(s){ return s.sub; })));
+      }
+    }
 
-    return atmosphere() + headerBar({}) +
+    return atmosphere() + headerBar({ backAction:"lesson-area", homeRight:true }) +
       '<main id="app-main" class="app-main screen">' +
-        '<div class="stack-sm"><span class="eyebrow">Adaptive practice</span><h1 class="title-lg">Set up your lesson</h1></div>' +
+        '<div class="stack-sm"><span class="eyebrow">Adaptive practice</span><h1 class="title-lg">' + esc(focus ? CATEGORY_NAMES[focus.cat] : MIXED_LABEL) + "</h1></div>" +
         '<div class="card stack">' +
-          '<div class="field">' +
-            '<label for="focus-select">What do you want to work on?</label>' +
-            '<select id="focus-select" class="select">' +
-              '<option value="" ' + (focus ? "" : "selected") + ">Mixed — all sub-skills</option>" +
-              focusOptions +
-            "</select>" +
-          "</div>" +
+          focusFields +
           '<div class="field">' +
             '<label for="duration-select">How long do you want to practice?</label>' +
             '<select id="duration-select" class="select" data-action="change-duration">' +
@@ -2002,7 +2076,7 @@
               '<span class="sub">Estimated length</span><span style="font-weight:800;">~' + count + (count === 1 ? " question" : " questions") + "</span>" +
             "</div>" +
             (focus && available < requested
-              ? '<span class="sub" style="font-size:.82rem;">That\'s every question ' + esc(focus.sub) + " has in the bank.</span>"
+              ? '<span class="sub" style="font-size:.82rem;">That\'s every question in ' + esc(focus.label) + ".</span>"
               : "") +
           "</div>" +
           '<button class="btn btn-primary" data-action="begin-lesson">Begin lesson</button>' +
@@ -2131,6 +2205,7 @@
       case "profile": html = renderProfile(); break;
       case "placement": html = renderPlacement(); break;
       case "placement-result": html = renderPlacementResult(); break;
+      case "lesson-area": html = renderLessonArea(); break;
       case "lesson-setup": html = renderLessonSetup(); break;
       case "lesson": html = renderLesson(); break;
       case "lesson-result": html = renderLessonResult(); break;
@@ -2168,6 +2243,8 @@
       case "reset-all": confirmResetAll(); break;
       case "dismiss-standalone-notice": dismissStandaloneNotice(); break;
       case "open-lessons": openLessons(); break;
+      case "lesson-area": goLessonSetup(); break;
+      case "choose-area": chooseLessonArea(el.getAttribute("data-focus")); break;
       case "begin-lesson": beginLesson(selectedDuration, selectedFocus); break;
       case "select-lesson": selectLessonAnswer(parseInt(index, 10)); break;
       case "next-lesson": nextLessonQuestion(); break;
@@ -2185,7 +2262,7 @@
       selectedDuration = parseInt(e.target.value, 10);
       render();
     }
-    if(e.target && e.target.id === "focus-select"){
+    if(e.target && e.target.hasAttribute && e.target.hasAttribute("data-focus-select")){
       selectedFocus = e.target.value;
       render();
     }
