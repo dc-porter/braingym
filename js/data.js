@@ -29,6 +29,29 @@ const CATEGORY_NAMES = {
   spelling: "Spelling"
 };
 
+/* Groups of Grammar skills for the lesson menu, in the order shown. The id
+   is saved on lesson records, so never change or reuse one; the name can
+   change. A Grammar skill listed nowhere here shows under "Other". */
+const GRAMMAR_GROUPS = [
+  { id: "verbs", name: "Verbs",
+    skills: ["Subject-Verb Agreement", "Verb Tense Consistency", "Sequence of Tense", "Subjunctive Mood"] },
+  { id: "pronouns", name: "Pronouns",
+    skills: ["Pronoun Agreement & Reference", "Ambiguous Pronouns", "Pronoun Case", "That vs. Which"] },
+  { id: "sentence-structure", name: "Sentence structure",
+    skills: ["Sentence Fragments", "Run-ons & Comma Splices", "Parallel Structure", "Faulty Predication"] },
+  { id: "modifiers-comparisons", name: "Modifiers and comparisons",
+    skills: ["Modifier Placement", "Dangling Modifiers", "Comparative Forms", "Faulty Comparison"] },
+  { id: "commas", name: "Commas",
+    skills: ["Comma Usage", "Commas in Lists", "Commas After Introductory Parts"] },
+  { id: "other-punctuation", name: "Other punctuation",
+    skills: ["Apostrophes", "Semicolons & Colons", "Punctuation"] },
+  { id: "style-clarity", name: "Style and clarity",
+    skills: ["Clarity & Structure", "Concision", "Sentence Variety", "Formal Register"] }
+];
+/* Grammar skills left out of the menu on purpose. Their questions are still
+   drawn by whole-Grammar and mixed lessons. */
+const GRAMMAR_SKILLS_NOT_LISTED = ["Word Usage"];
+
 /* Bands for the 1-10 per-category ceiling produced by the scoring engine.
    Named distinctly from LEVEL_NAMES above so the two scales can never be
    mistaken for each other on screen. */
@@ -48,27 +71,27 @@ const CATEGORY_INSIGHTS = {
     "Questions at this level usually have one plain error in a short sentence, such as a verb in the wrong tense, a pronoun that does not match its noun, or two sentences run together.",
     "These questions tend to use everyday sentences with one error to find, often in agreement, pronouns, fragments, run-ons, or word order. Some sentences are already correct as written.",
     "Sentences here are usually longer, with phrases between the subject and the verb. Questions often turn on punctuation, agreement, parallel lists, or where a describing phrase belongs.",
-    "These questions tend to hide the error in a long sentence: \"who\" versus \"whom,\" a verb after \"if,\" an opening phrase tied to the wrong word, or a comma between subject and verb.",
+    "These questions tend to hide the error in a long sentence: which pronoun form fits, a verb describing something imagined, an opening phrase tied to the wrong word, or a comma between subject and verb.",
     "Few questions sit at this level. They tend to use formal, unusual sentence patterns where the usual rules are harder to apply."
   ],
   blank: [
-    "Questions at this level usually ask for the plainest word that fits a clear sentence, such as \"its\" or \"eliminate,\" or the small word that goes with a phrase like \"prone to.\"",
-    "These questions often weigh words with close meanings but a different feel, such as \"glared\" and \"glanced,\" plus well-known mix-ups such as \"flaunt\" and \"flout.\"",
-    "Words here tend to be less common, such as \"obviate\" or \"protracted,\" and the options often differ by a fine shade of meaning or by the small word a phrase usually takes.",
-    "These questions usually turn on rare words and look-alikes, such as \"proscribe\" and \"prescribe\" or \"tortuous\" and \"torturous,\" where the sentence points to only one.",
+    "Questions at this level usually ask for the plainest word that fits a clear sentence, or the small word that goes with a phrase.",
+    "These questions often weigh words with close meanings but a different feel, plus well-known mix-ups.",
+    "Words here tend to be less common, and the options often differ by a fine shade of meaning or by the small word a phrase usually takes.",
+    "These questions usually turn on rare words and look-alikes, where the sentence points to only one.",
     "Few questions sit at this level. They tend to test a rare word together with the small word that usually goes with it."
   ],
   vocab: [
-    "Questions at this level usually ask about common words, such as \"generous\" or \"enormous,\" in short, plain sentences.",
-    "These questions often use words built from familiar parts, such as \"omniscient\" or \"bibliophile,\" and ask for a meaning, a close match, or an opposite.",
-    "Words here tend to come from news and office writing, such as \"nascent,\" \"succinct,\" or \"circumvent.\" The options often include a near miss that is close but not exact.",
-    "These questions usually use less common words, such as \"intransigent\" or \"mercurial,\" where the wrong options often borrow a related idea or a nearby meaning.",
-    "Questions at this level tend to use rare words, such as \"perspicacious\" or \"tendentious,\" that seldom appear outside formal or academic writing."
+    "Questions at this level usually ask about common words in short, plain sentences.",
+    "These questions often use words built from familiar parts and ask for a meaning, a close match, or an opposite.",
+    "Words here tend to come from news and office writing. The options often include a near miss that is close but not exact.",
+    "These questions usually use less common words, where the wrong options often borrow a related idea or a nearby meaning.",
+    "Questions at this level tend to use rare words that seldom appear outside formal or academic writing."
   ],
   spelling: [
-    "Questions at this level usually ask for short, common words, such as \"waist\" or \"stopped,\" often with a word pronounced the same way or an added ending among the options.",
-    "These questions often use everyday words with a silent letter, a doubled letter, or a same-sounding twin, such as \"yacht,\" \"embarrassed,\" or \"stationery.\"",
-    "Words here tend to be longer, such as \"questionnaire\" or \"silhouette,\" and the options often differ by one doubled or dropped letter.",
+    "Questions at this level usually ask for short, common words, often with a word pronounced the same way or an added ending among the options.",
+    "These questions often use everyday words with a silent letter, a doubled letter, or a same-sounding twin.",
+    "Words here tend to be longer, and the options often differ by one doubled or dropped letter.",
     "Few questions sit at this level. They tend to use uncommon words whose spelling does not match how they are spoken.",
     "Few questions sit at this level. They tend to use rare words with unusual letter groups or a near twin with a different meaning."
   ]
