@@ -294,7 +294,7 @@ The 4 questions with no `skillId` are not in this table.
 | g3-14 | Parallel Structure | GRM-020 | Verb tense consistency |  |
 | g3-15 | Pronoun Case | GRM-024 | Who and whom |  |
 | g4-1 | Ambiguous Pronouns | GRM-026 | Pronoun reference, including ambiguous pronouns |  |
-| g4-4 | Concision | GRM-050 | Concision |  |
+| g4-4 | Concision | GRM-050 | Concision | retired |
 | g4-6 | Comma Usage | GRM-039 | Commas for extra information, including appositives |  |
 | g4-7 | Subjunctive Mood | GRM-054 | Subjunctive mood |  |
 | g4-9 | Clarity & Structure | GRM-031 | Misplaced modifiers | retired |
@@ -326,7 +326,7 @@ These 12 Grammar questions replace older ones, which are now retired. Each keeps
 | g3-17 | Semicolons & Colons | GRM-044 | Colons, including before lists | g3-3 |
 | g3-19 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | g3-11 |
 | g5-16 | Semicolons & Colons | GRM-056 | Comma splices | g5-1 |
-| g5-19 | Formal Register | GRM-052 | Formal register | g5-9 |
+| g5-19 (retired) | Formal Register | GRM-052 | Formal register | g5-9 |
 | g5-20 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | g5-11 |
 
 Three more were replaced later the same day, on the same terms. Full details are in docs/question-additions.md.
@@ -336,6 +336,13 @@ Three more were replaced later the same day, on the same terms. Full details are
 | gx36 | Sentence Fragments | GRM-030 | Sentence fragments | ge36 |
 | gx37 | Parallel Structure | GRM-033 | Parallel structure | ge22 |
 | g4-21 | Clarity & Structure | GRM-031 | Misplaced modifiers | g4-9 |
+
+Two more were replaced after that because the old ones did not say what they test. Each keeps the old tag, skill and level.
+
+| New question | Tag | skillId | Skill | Replaces |
+| --- | --- | --- | --- | --- |
+| g4-22 | Concision | GRM-050 | Concision | g4-4 |
+| g5-25 | Formal Register | GRM-052 | Formal register | g5-19 |
 
 ## Added Dec 24, 2026: new questions
 
