@@ -156,7 +156,7 @@
   // back to the category ceiling for the ones placement doesn't cover.
   const LESSON_POOL = PLACEMENT_POOL
     .filter(function(q){ return CATEGORY_NAMES[q.category] && isPlacementActive(q); })
-    .concat(GRAMMAR_BANK.map(function(q){
+    .concat(GRAMMAR_BANK.filter(isPlacementActive).map(function(q){
       return {
         id: q.id, category: q.type, type: q.type, sub: q.sub,
         difficulty: clamp(q.level * 2, 1, 10),
@@ -790,68 +790,121 @@
     const missed = s.missStreak > 0 ? 1 : 0;                                  // recently missed
     return coverage * 1.4 + overdue * 1.2 + decay + missed * 0.8 + Math.random() * 0.6;
   }
-  function nearestLessonQuestion(cat, sub, target, usedIds){
-    const candidates = LESSON_POOL.filter(function(q){
-      return q.category === cat && q.sub === sub && !usedIds[q.id];
-    });
-    if(!candidates.length) return null;
-    let best = Infinity;
-    candidates.forEach(function(q){
-      const dist = Math.abs(q.difficulty - target);
-      if(dist < best) best = dist;
-    });
-    const tier = candidates.filter(function(q){ return Math.abs(q.difficulty - target) === best; });
-    return tier[Math.floor(Math.random() * tier.length)];
-  }
-  function drawQuestions(count, focus){
-    const usedIds = {};
-    const picked = [];
-    if(focus && focus.kind === "skill"){
-      // Focused lesson: every question from the one sub-skill, drawn at the
-      // same adaptive level a mixed lesson would have served it at. Capped by
-      // how many questions that sub-skill has rather than repeating one
-      // inside a single lesson.
-      const target = servedLevel(focus.cat, focus.sub);
-      while(picked.length < count){
-        const q = nearestLessonQuestion(focus.cat, focus.sub, target, usedIds);
-        if(!q) break;
-        usedIds[q.id] = true;
-        picked.push({ q:q, aim:target });
+  // When each question was last ANSWERED in a lesson, as id -> time, from the
+  // answer log and the lesson history. Placement answers never count, and a
+  // question that was shown but not answered is not here. It only reads: a
+  // missing or damaged list, or entry, is skipped so a lesson always starts.
+  function lastAnsweredTimes(){
+    const times = new Map();
+    const logged = new Set();   // lesson and question pairs the log has the exact time of
+    function note(id, at){
+      const t = typeof at === "number" && isFinite(at) ? at : 0;
+      if(!times.has(id) || t > times.get(id)) times.set(id, t);
+    }
+    try{
+      const log = load(ANSWER_LOG_KEY, null);
+      if(Array.isArray(log)) log.forEach(function(e){
+        if(!e || typeof e.questionId !== "string") return;
+        note(e.questionId, e.at);
+        logged.add(e.lessonId + "|" + e.questionId);
+      });
+    }catch(e){ /* skipped */ }
+    // History entries from before question ids were saved are matched by the
+    // exact prompt plus the same options in any order.
+    let byText = null;
+    function textKey(q){ return JSON.stringify([q.prompt, q.options.slice().sort()]); }
+    function idsByText(q){
+      if(!byText){
+        byText = new Map();
+        LESSON_POOL.forEach(function(p){
+          const k = textKey(p);
+          if(byText.has(k)) byText.get(k).push(p.id); else byText.set(k, [p.id]);
+        });
       }
-    } else {
-      // Mixed, whole-category and group lessons: the same draw, limited to
-      // the sub-skills in scope.
-      const seen = {};
+      return byText.get(textKey(q)) || [];
+    }
+    if(Array.isArray(history)) history.forEach(function(record){
+      if(!record || !Array.isArray(record.questions)) return;
+      record.questions.forEach(function(q){
+        try{
+          if(!q || typeof q.userIndex !== "number") return;
+          if(typeof q.sourceId === "string"){
+            // The record holds only the time the lesson was finished.
+            if(!logged.has(record.id + "|" + q.sourceId)) note(q.sourceId, record.date);
+          } else idsByText(q).forEach(function(id){ note(id, record.date); });
+        }catch(e){ /* skipped */ }
+      });
+    });
+    return times;
+  }
+  // A question is near when it is within this many levels of its skill's
+  // aimed level, on the 1-10 difficulty scale.
+  const NEAR_LEVELS = 2;
+  function drawQuestions(count, focus){
+    // The skills in scope, in the order they take turns.
+    let ranked;
+    if(focus && focus.kind === "skill") ranked = [{ cat:focus.cat, sub:focus.sub }];
+    else {
+      const listed = {};
       const skills = [];
       LESSON_POOL.forEach(function(q){
         const key = skillKey(q.category, q.sub);
-        if(seen[key]) return;
-        seen[key] = true;
+        if(listed[key]) return;
+        listed[key] = true;
         if(inFocus(focus, q.category, q.sub)) skills.push({ cat:q.category, sub:q.sub });
       });
-      const ranked = skills.map(function(s){
+      ranked = skills.map(function(s){
         return { cat:s.cat, sub:s.sub, score: skillPriority(getSkill(s.cat, s.sub)) };
       }).sort(function(a, b){ return b.score - a.score; });
+    }
 
-      // Walk the priority order, wrapping for lessons longer than the
-      // sub-skill list; a sub-skill whose questions are used up is skipped.
-      // A category or group has fewer sub-skills, so it may need more passes:
-      // each pass picks at least one question until its pool is empty, so
-      // count passes always reach the count or use up every question.
-      const passes = focus ? count : 6;
-      for(let i = 0; picked.length < count && i < ranked.length * passes; i++){
-        const s = ranked[i % ranked.length];
-        const target = servedLevel(s.cat, s.sub);
-        const q = nearestLessonQuestion(s.cat, s.sub, target, usedIds);
-        if(!q) continue;
-        usedIds[q.id] = true;
-        picked.push({ q:q, aim:target });
+    const answered = lastAnsweredTimes();
+    const picked = [];
+    // Each skill's questions with their distance from its aimed level, worked
+    // out the first time the skill is reached.
+    function itemsOf(s){
+      if(!s.items){
+        const aim = servedLevel(s.cat, s.sub);
+        s.items = LESSON_POOL.filter(function(q){ return q.category === s.cat && q.sub === s.sub; }).map(function(q){
+          const seen = answered.has(q.id);
+          return { q:q, aim:aim, dist:Math.abs(q.difficulty - aim), seen:seen, at: seen ? answered.get(q.id) : 0, used:false };
+        });
       }
+      return s.items;
+    }
+    function take(item){ item.used = true; picked.push(item); }
+
+    // 1. Unseen near questions, one per skill per turn, closest first, until
+    //    no skill in scope has one left.
+    let found = true;
+    while(picked.length < count && found){
+      found = false;
+      for(let i = 0; i < ranked.length && picked.length < count; i++){
+        const fresh = itemsOf(ranked[i]).filter(function(it){ return !it.used && !it.seen && it.dist <= NEAR_LEVELS; });
+        if(!fresh.length) continue;
+        const best = Math.min.apply(null, fresh.map(function(it){ return it.dist; }));
+        const tier = fresh.filter(function(it){ return it.dist === best; });
+        take(tier[Math.floor(Math.random() * tier.length)]);
+        found = true;
+      }
+    }
+    if(picked.length < count){
+      // Shuffled first, so questions that tie come out in random order.
+      let left = [];
+      ranked.forEach(function(s){ left = left.concat(itemsOf(s).filter(function(it){ return !it.used; })); });
+      left = shuffle(left);
+      // 2. Near questions already seen, the one seen longest ago first.
+      const near = left.filter(function(it){ return it.dist <= NEAR_LEVELS; })
+        .sort(function(a, b){ return a.at - b.at; });
+      // 3. Farther ones: closest level, then unseen, then seen longest ago.
+      const far = left.filter(function(it){ return it.dist > NEAR_LEVELS; })
+        .sort(function(a, b){ return a.dist - b.dist || (a.seen ? 1 : 0) - (b.seen ? 1 : 0) || a.at - b.at; });
+      near.concat(far).slice(0, count - picked.length).forEach(take);
     }
     save("skillState", skillState);
     save("categoryState", categoryState);
 
-    return picked.map(function(pick){
+    const questions = picked.map(function(pick){
       const orig = pick.q;
       const pairs = orig.options.map(function(text, i){ return { text:text, correct: i === orig.correctIndex, from:i }; });
       // "NO CHANGE" style items keep option A as the base sentence; others shuffle for variety
@@ -867,14 +920,16 @@
         order: shuffled.map(function(p){ return p.from; }), aim: pick.aim
       };
     });
+    return { questions:questions, hasRepeats: picked.some(function(it){ return it.seen; }) };
   }
 
   /* One entry per answered lesson question, appended to the list saved as
      "answerLog" at the moment of the tap, so a lesson that is quit partway
-     still leaves its answers behind. Nothing reads it yet. picked is the
-     original option position, not the position on screen. Anything the lesson
-     does not hold (one started before this log existed) is null, never worked
-     out afterwards. recordVersion changes only if this shape changes. */
+     still leaves its answers behind. The picker reads it to put fresh
+     questions first (see lastAnsweredTimes). picked is the original option
+     position, not the position on screen. Anything the lesson does not hold
+     (one started before this log existed) is null, never worked out
+     afterwards. recordVersion changes only if this shape changes. */
   const ANSWER_LOG_KEY = "answerLog";
   const ANSWER_LOG_DAMAGED_KEY = "answerLogDamaged";
   const ANSWER_LOG_VERSION = 1;
@@ -950,11 +1005,12 @@
   }
   function beginLesson(minutes, focusKey){
     const focus = parseFocus(focusKey);
-    const questions = drawQuestions(computeQuestionCount(minutes), focus);
+    const drawn = drawQuestions(computeQuestionCount(minutes), focus);
+    const questions = drawn.questions;
     activeLesson = {
       id: uid(), level: moduleLevel, durationMinutes: minutes,
       focus: focus ? focus.key : "",
-      questions: questions, index: 0,
+      questions: questions, index: 0, hasRepeats: drawn.hasRepeats,
       answers: new Array(questions.length).fill(null),
       startedAt: Date.now()
     };
@@ -2088,7 +2144,7 @@
     }
     let focusFields = "";
     if(focus){
-      const allOfCategory = option(categoryFocusKey(focus.cat), "All of " + CATEGORY_NAMES[focus.cat], focus.kind === "category");
+      const allOfCategory = option(categoryFocusKey(focus.cat), "All of " + (focus.cat === "error" ? "Grammar" : CATEGORY_NAMES[focus.cat]), focus.kind === "category");
       if(focus.cat === "error"){
         const groups = grammarGroups();
         const group = groups.find(function(g){
@@ -2131,6 +2187,7 @@
       "</main>";
   }
 
+  const REPEATS_NOTE = "Some questions in this lesson are repeats until more are added.";
   function renderLesson(){
     const idx = activeLesson.index;
     const q = activeLesson.questions[idx];
@@ -2149,6 +2206,7 @@
       headerBar({}) +
       '<main id="app-main" class="app-main screen">' +
         progressBar(idx + 1, activeLesson.questions.length) +
+        (idx === 0 && activeLesson.hasRepeats ? '<p class="sub" style="font-size:.82rem;">' + esc(REPEATS_NOTE) + "</p>" : "") +
         '<div class="card stack">' +
           '<div class="row-between" style="flex-wrap:wrap; row-gap:8px;">' +
             '<span class="pill pill-rose">' + esc(q.sub) + "</span>" +
