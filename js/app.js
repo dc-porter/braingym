@@ -907,8 +907,10 @@
     const questions = picked.map(function(pick){
       const orig = pick.q;
       const pairs = orig.options.map(function(text, i){ return { text:text, correct: i === orig.correctIndex, from:i }; });
-      // "NO CHANGE" style items keep option A as the base sentence; others shuffle for variety
-      const shuffled = orig.type === "error" ? pairs : shuffle(pairs);
+      // Choices shuffle for variety. An "error" item whose first choice is "NO CHANGE"
+      // keeps it first and shuffles only the rest.
+      const fixed = orig.type === "error" && pairs[0].text === "NO CHANGE" ? 1 : 0;
+      const shuffled = pairs.slice(0, fixed).concat(shuffle(pairs.slice(fixed)));
       const correctIndex = shuffled.findIndex(function(p){ return p.correct; });
       return {
         sourceId: orig.id, category: orig.category, difficulty: orig.difficulty,

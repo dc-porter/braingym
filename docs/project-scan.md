@@ -64,6 +64,8 @@ Date: Dec 24, 2026. Based on main at `fc397ca`, plus the new `skillId` field. Th
 - **Why it matters:** a learner can score well by habit, and the app then raises their level for skills they may not have. In 12 tags, D is the only right answer.
 - **Fix:** shuffle on screen, keeping "NO CHANGE" first. Fifteen explanations point to a choice by position, such as "the last option," and need rewording first: ge27, ge28, ge32, ge33, ge34, ge46, ge47, ge49, ge50, gx13, gx22, gx23, gx24, gx29 and g4-1.
 
+**Status, Dec 24, 2026:** the on-screen shuffle is done in this pull request.
+
 ### 7. Four questions have no correct answer. CONFIRMED
 
 Reproduced by placing the marked answer in the sentence and reading the whole sentence.
