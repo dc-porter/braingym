@@ -1,0 +1,23 @@
+name: Check questions
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check questions against the base commit
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node tools/check-questions.js "$BASE_SHA"
+      - name: Check lesson records
+        run: node tools/check-history.js

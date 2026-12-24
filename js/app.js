@@ -234,6 +234,16 @@
     PLACEMENT_BY_ID[q.id] = q;
     if(q.passage) PASSAGES[q.passageId] = q.passage;
   });
+  // A saved lesson entry with its question's text, or null if the text can't
+  // be found (see js/records.js). Without that file, only entries that hold
+  // their own text can be read.
+  const RECORDS = window.BloomRecords || null;
+  function readEntry(q){
+    if(RECORDS){
+      try{ return RECORDS.read(q); }catch(e){ return null; }
+    }
+    return q && typeof q.prompt === "string" && Array.isArray(q.options) ? q : null;
+  }
   function getPassageFor(q){ return q.passage || (q.passageId ? PASSAGES[q.passageId] : null); }
 
   /* ---------------- unified lesson pool ---------------- */
@@ -277,6 +287,15 @@
     placementProgress = null;
     save("placementProgress", null);
   }
+
+  // A half-done lesson that can't be shown is left out, so it can't stop the
+  // app opening. The saved copy is not touched here; a new lesson replaces it.
+  function canResume(lesson){
+    return !!lesson && Array.isArray(lesson.questions) && Array.isArray(lesson.answers) &&
+      Number.isInteger(lesson.index) && lesson.index >= 0 && lesson.index < lesson.questions.length &&
+      lesson.questions.every(function(q){ return q && typeof q.prompt === "string" && Array.isArray(q.options); });
+  }
+  if(!canResume(activeLesson)) activeLesson = null;
 
   let view = "home";
   let viewParams = {};
@@ -1190,9 +1209,14 @@
   function resumeActiveLesson(){ navigate("lesson"); }
 
   /* ---------------- history ---------------- */
+  // The saved lessons that can be listed. A missing or damaged one is skipped
+  // here and stays in storage as it is.
+  function savedLessons(){
+    return history.filter(function(h){ return h && typeof h === "object" && !Array.isArray(h); });
+  }
   function openHistory(){ navigate("history"); }
   function openHistoryDetail(id){
-    const record = history.find(function(h){ return h.id === id; });
+    const record = savedLessons().find(function(h){ return h.id === id; });
     if(!record) return navigate("history");
     navigate("history-detail", { record: record });
   }
@@ -1201,6 +1225,9 @@
   // Bumped only if the shape of the backup file itself changes, so a future
   // version can tell how to read a file this one wrote.
   const BACKUP_VERSION = 1;
+  // Version 2 is for files that may hold short lesson entries. This build
+  // reads them but does not write them yet.
+  const BACKUP_VERSION_SHORT = 2;
   let backupStatus = null;   // { ok: bool, text: string } shown inside the settings sheet
 
   function setBackupStatus(ok, text){
@@ -1289,7 +1316,7 @@
       if(typeof parsed.backupVersion !== "number" || !isFinite(parsed.backupVersion)) throw new Error("invalid");
       // A file from a later Bloom may hold a shape this build doesn't
       // understand, so refuse it rather than restore it wrongly.
-      if(parsed.backupVersion > BACKUP_VERSION) throw new Error("newer");
+      if(parsed.backupVersion > BACKUP_VERSION && parsed.backupVersion !== BACKUP_VERSION_SHORT) throw new Error("newer");
       return parsed;
     }, function(){ throw new Error("invalid"); });
   }
@@ -1709,8 +1736,9 @@
 
   /* ---------------- derived stats ---------------- */
   function computeStreak(){
-    if(!history.length) return 0;
-    const days = new Set(history.map(function(h){ return new Date(h.date).toDateString(); }));
+    const lessons = savedLessons();
+    if(!lessons.length) return 0;
+    const days = new Set(lessons.map(function(h){ return new Date(h.date).toDateString(); }));
     let cursor = new Date();
     if(!days.has(cursor.toDateString())) cursor.setDate(cursor.getDate() - 1);
     let streak = 0;
@@ -1721,8 +1749,9 @@
     return streak;
   }
   function computeAvgScore(){
-    if(!history.length) return 0;
-    return Math.round(history.reduce(function(s,h){ return s + h.scorePercent; }, 0) / history.length);
+    const lessons = savedLessons();
+    if(!lessons.length) return 0;
+    return Math.round(lessons.reduce(function(s,h){ return s + h.scorePercent; }, 0) / lessons.length);
   }
 
   /* ================= RENDER: shared bits ================= */
@@ -1812,6 +1841,7 @@
   /* ================= RENDER: screens ================= */
   function renderHome(){
     const avg = computeAvgScore();
+    const lessonCount = savedLessons().length;
 
     let greetTitle, greetBody;
     if(placementResult){
@@ -1867,8 +1897,8 @@
 
     const historyCard = navCard({
       title: "3 · Lesson history",
-      subtitle: history.length
-        ? (history.length + " lesson" + (history.length === 1 ? "" : "s") + " completed · " + avg + "% average score")
+      subtitle: lessonCount
+        ? (lessonCount + " lesson" + (lessonCount === 1 ? "" : "s") + " completed · " + avg + "% average score")
         : "No lessons yet — your history will show up here.",
       buttonLabel: "View history", action: "open-history"
     });
@@ -1885,8 +1915,8 @@
         '<div class="stack">' + placementCard + lessonsCard + historyCard + "</div>" +
         (placementResult ? (
           '<div class="stat-grid" style="grid-template-columns:repeat(2, 1fr);">' +
-            '<div class="stat-tile"><div class="num">' + history.length + '</div><div class="lbl">LESSONS DONE</div></div>' +
-            '<div class="stat-tile"><div class="num">' + (history.length ? avg + "%" : "—") + '</div><div class="lbl">AVG SCORE</div></div>' +
+            '<div class="stat-tile"><div class="num">' + lessonCount + '</div><div class="lbl">LESSONS DONE</div></div>' +
+            '<div class="stat-tile"><div class="num">' + (lessonCount ? avg + "%" : "—") + '</div><div class="lbl">AVG SCORE</div></div>' +
           "</div>"
         ) : "") +
       "</main>" +
@@ -2340,7 +2370,8 @@
   }
 
   function renderHistory(){
-    if(!history.length){
+    const lessons = savedLessons();
+    if(!lessons.length){
       return atmosphere() + headerBar({}) +
         '<main id="app-main" class="app-main screen">' +
           '<div class="empty-state"><div class="emoji">📔</div><h3 class="title-md">No lessons yet</h3><p class="sub">Finish your first lesson and it’ll show up here.</p></div>' +
@@ -2349,7 +2380,7 @@
     return atmosphere() + headerBar({}) +
       '<main id="app-main" class="app-main screen">' +
         '<h1 class="title-lg">Lesson history</h1>' +
-        '<div class="list">' + history.map(function(h){
+        '<div class="list">' + lessons.map(function(h){
           return '<button type="button" class="list-item" data-action="open-history-detail" data-id="' + h.id + '">' +
             '<div class="avatar">' + h.scorePercent + "%</div>" +
             '<div class="meta"><div class="top">' + h.durationMinutes + " min lesson</div>" +
@@ -2360,6 +2391,28 @@
       "</main>";
   }
 
+  // One question on the history detail screen. An entry whose text can't be
+  // found keeps its number, and its skill and result where they were saved.
+  function reviewItemHTML(entry, i){
+    const q = readEntry(entry);
+    if(!q){
+      const kept = entry && typeof entry === "object" ? entry : {};
+      const skill = typeof kept.sub === "string" && kept.sub ? " · " + esc(kept.sub) : "";
+      return '<div class="review-item stack-sm">' +
+        '<div class="row-between"><span class="q-num">Question ' + (i + 1) + skill + "</span>" +
+        (typeof kept.isCorrect === "boolean" ? '<span class="pill ' + (kept.isCorrect ? "pill-lime" : "pill-rose") + '">' + (kept.isCorrect ? "Correct" : "Missed") + "</span>" : "") + "</div>" +
+        '<p class="sub">This question\'s text is no longer available.</p>' +
+      "</div>";
+    }
+    return '<div class="review-item stack-sm">' +
+      '<div class="row-between"><span class="q-num">Question ' + (i + 1) + " · " + esc(q.sub || "") + '</span><span class="pill ' + (q.isCorrect ? "pill-lime" : "pill-rose") + '">' + (q.isCorrect ? "Correct" : "Missed") + "</span></div>" +
+      (getPassageFor(q) ? passageHTML(q) : "") +
+      '<div class="prompt-box">' + renderPrompt(q.prompt) + "</div>" +
+      choiceListHTML({ options:q.options, correctIndex:q.correctIndex, selectedIndex:q.userIndex, locked:true, action:"noop" }) +
+      '<div class="feedback ' + (q.isCorrect ? "correct" : "incorrect") + '"><div class="feedback-icon">' + svgIcon(q.isCorrect ? "check" : "x") + '</div><div class="feedback-body" style="margin-top:0;">' + esc(q.explanation) + "</div></div>" +
+    "</div>";
+  }
+
   function renderHistoryDetail(){
     const r = viewParams.record;
     return atmosphere() + headerBar({}) +
@@ -2368,15 +2421,9 @@
           '<span class="eyebrow">' + formatDate(r.date) + "</span>" +
           '<h1 class="title-lg">' + r.scorePercent + "% · " + r.correct + "/" + r.total + " correct</h1>" +
         "</div>" +
-        '<div>' + r.questions.map(function(q, i){
-          return '<div class="review-item stack-sm">' +
-            '<div class="row-between"><span class="q-num">Question ' + (i + 1) + " · " + esc(q.sub || "") + '</span><span class="pill ' + (q.isCorrect ? "pill-lime" : "pill-rose") + '">' + (q.isCorrect ? "Correct" : "Missed") + "</span></div>" +
-            (getPassageFor(q) ? passageHTML(q) : "") +
-            '<div class="prompt-box">' + renderPrompt(q.prompt) + "</div>" +
-            choiceListHTML({ options:q.options, correctIndex:q.correctIndex, selectedIndex:q.userIndex, locked:true, action:"noop" }) +
-            '<div class="feedback ' + (q.isCorrect ? "correct" : "incorrect") + '"><div class="feedback-icon">' + svgIcon(q.isCorrect ? "check" : "x") + '</div><div class="feedback-body" style="margin-top:0;">' + esc(q.explanation) + "</div></div>" +
-          "</div>";
-        }).join("") + "</div>" +
+        (Array.isArray(r.questions)
+          ? '<div>' + r.questions.map(reviewItemHTML).join("") + "</div>"
+          : '<p class="sub">This lesson\'s questions are no longer available.</p>') +
       "</main>";
   }
 

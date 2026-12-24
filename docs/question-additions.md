@@ -173,6 +173,7 @@ Nothing here was changed.
 
 - **g1-10** was answered as expected, but a reviewer said another choice could be accepted.
 - **g5-19 and g4-4** have no instruction, so reviewers said "a stretch" and "conducted an investigation into" could be defended.
+- **Dec 24, 2026:** g4-4 and g5-19 are resolved. They were retired and replaced by g4-22 and g5-25.
 - **ge34** has a wrong choice that is awkward more than plainly ungrammatical.
 
 ## The new questions
