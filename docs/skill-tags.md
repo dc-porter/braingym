@@ -63,8 +63,8 @@ Nothing was changed in the skill map or in the old tags.
 | --- | --- | --- | --- |
 | g1-9 | no | GRM-031 · Misplaced modifiers | Although the manager waited a week to request it, [the report she had asked to be finished quickly contained] several typos, evidence of how rushed the writing really was. |
 | g2-7 | yes | GRM-031 · Misplaced modifiers | To encourage faster reporting, the company revised its policy so that [employees who report safety violations promptly receive] a confidential review of their complaint. |
-| g3-1 | yes | GRM-029 · Faulty comparisons | Some board members trust the CFO [more than the COO], a distinction that became clear only after the COO publicly questioned the CFO's numbers. |
-| g4-9 | yes | GRM-031 · Misplaced modifiers | Applicants who [only submit their materials by the posted deadline] will be considered for the fellowship. |
+| g3-1 | no | GRM-029 · Faulty comparisons | Some board members trust the CFO [more than the COO], a distinction that became clear only after the COO publicly questioned the CFO's numbers. |
+| g4-9 | no | GRM-031 · Misplaced modifiers | Applicants who [only submit their materials by the posted deadline] will be considered for the fellowship. |
 
 ## Ten random questions for Dee to check
 
@@ -175,7 +175,7 @@ The 4 questions with no `skillId` are not in this table.
 | ge19 | Parallel Structure | GRM-033 | Parallel structure |  |
 | ge20 | Parallel Structure | GRM-033 | Parallel structure |  |
 | ge21 | Parallel Structure | GRM-033 | Parallel structure |  |
-| ge22 | Parallel Structure | GRM-033 | Parallel structure |  |
+| ge22 | Parallel Structure | GRM-033 | Parallel structure | retired |
 | ge23 | Parallel Structure | GRM-033 | Parallel structure |  |
 | ge24 | Parallel Structure | GRM-033 | Parallel structure |  |
 | ge25 | Modifier Placement | GRM-032 | Dangling modifiers |  |
@@ -189,7 +189,7 @@ The 4 questions with no `skillId` are not in this table.
 | ge33 | Run-ons & Comma Splices | GRM-035 | Run-ons |  |
 | ge34 | Run-ons & Comma Splices | GRM-043 | Semicolons, including in lists |  |
 | ge35 | Run-ons & Comma Splices | GRM-056 | Comma splices |  |
-| ge36 | Sentence Fragments | GRM-030 | Sentence fragments |  |
+| ge36 | Sentence Fragments | GRM-030 | Sentence fragments | retired |
 | ge37 | Sentence Fragments | GRM-030 | Sentence fragments |  |
 | ge38 | Sentence Fragments | GRM-030 | Sentence fragments |  |
 | ge39 | Sentence Fragments | GRM-030 | Sentence fragments |  |
@@ -216,7 +216,7 @@ The 4 questions with no `skillId` are not in this table.
 | gx10 | Parallel Structure | GRM-033 | Parallel structure |  |
 | gx11 | Parallel Structure | GRM-033 | Parallel structure |  |
 | gx12 | Parallel Structure | GRM-033 | Parallel structure |  |
-| gx13 | Modifier Placement | GRM-032 | Dangling modifiers |  |
+| gx13 | Modifier Placement | GRM-032 | Dangling modifiers | retired |
 | gx14 | Modifier Placement | GRM-032 | Dangling modifiers |  |
 | gx15 | Modifier Placement | GRM-032 | Dangling modifiers |  |
 | gx16 | Run-ons & Comma Splices | GRM-056 | Comma splices |  |
@@ -224,7 +224,7 @@ The 4 questions with no `skillId` are not in this table.
 | gx18 | Sentence Fragments | GRM-030 | Sentence fragments |  |
 | gx19 | Sentence Fragments | GRM-030 | Sentence fragments |  |
 | gx20 | Punctuation | GRM-044 | Colons, including before lists |  |
-| gx21 | Punctuation | GRM-044 | Colons, including before lists |  |
+| gx21 | Punctuation | GRM-044 | Colons, including before lists | retired |
 | gx22 | Punctuation | GRM-057 | Quotation marks: where other punctuation goes |  |
 | gx23 | Sentence Variety | GRM-053 | Sentence variety |  |
 | gx24 | Sentence Variety | GRM-053 | Sentence variety |  |
@@ -260,7 +260,7 @@ The 4 questions with no `skillId` are not in this table.
 | g1-5 | That vs. Which | GRM-027 | That versus which |  |
 | g1-6 | Parallel Structure | GRM-033 | Parallel structure |  |
 | g1-7 | Word Usage | none | see above |  |
-| g1-8 | Faulty Predication | GRM-022 | Faulty predication |  |
+| g1-8 | Faulty Predication | GRM-022 | Faulty predication | retired |
 | g1-9 | Clarity & Structure | GRM-031 | Misplaced modifiers | retired |
 | g1-10 | Pronoun Case | GRM-023 | Pronoun case: I or me (subject and object pronouns) |  |
 | g1-11 | Parallel Structure | none | see above |  |
@@ -272,24 +272,24 @@ The 4 questions with no `skillId` are not in this table.
 | g2-2 | Dangling Modifiers | GRM-032 | Dangling modifiers |  |
 | g2-3 | Subject-Verb Agreement | GRM-021 | Subject-verb agreement |  |
 | g2-4 | Subjunctive Mood | GRM-054 | Subjunctive mood |  |
-| g2-6 | Faulty Predication | GRM-022 | Faulty predication |  |
+| g2-6 | Faulty Predication | GRM-022 | Faulty predication | retired |
 | g2-7 | Clarity & Structure | GRM-031 | Misplaced modifiers |  |
-| g2-8 | Comma Usage | GRM-039 | Commas for extra information, including appositives |  |
+| g2-8 | Comma Usage | GRM-039 | Commas for extra information, including appositives | retired |
 | g2-9 | Word Usage | none | see above |  |
 | g2-10 | Sequence of Tense | GRM-020 | Verb tense consistency |  |
 | g2-11 | Word Usage | none | see above |  |
 | g2-12 | Subject-Verb Agreement | GRM-021 | Subject-verb agreement |  |
 | g2-13 | Dangling Modifiers | GRM-032 | Dangling modifiers |  |
 | g2-14 | That vs. Which | GRM-027 | That versus which |  |
-| g2-15 | Faulty Comparison | GRM-029 | Faulty comparisons |  |
-| g3-1 | Clarity & Structure | GRM-029 | Faulty comparisons |  |
-| g3-3 | Semicolons & Colons | GRM-044 | Colons, including before lists |  |
+| g2-15 | Faulty Comparison | GRM-029 | Faulty comparisons | retired |
+| g3-1 | Clarity & Structure | GRM-029 | Faulty comparisons | retired |
+| g3-3 | Semicolons & Colons | GRM-044 | Colons, including before lists | retired |
 | g3-4 | Dangling Modifiers | GRM-032 | Dangling modifiers |  |
 | g3-6 | Apostrophes | GRM-009 | Possessives |  |
 | g3-7 | Parallel Structure | GRM-033 | Parallel structure |  |
 | g3-8 | That vs. Which | GRM-027 | That versus which |  |
 | g3-10 | Subjunctive Mood | GRM-054 | Subjunctive mood |  |
-| g3-11 | Semicolons & Colons | GRM-043 | Semicolons, including in lists |  |
+| g3-11 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | retired |
 | g3-12 | Comparative Forms | GRM-028 | Comparative and superlative forms |  |
 | g3-14 | Parallel Structure | GRM-020 | Verb tense consistency |  |
 | g3-15 | Pronoun Case | GRM-024 | Who and whom |  |
@@ -297,16 +297,16 @@ The 4 questions with no `skillId` are not in this table.
 | g4-4 | Concision | GRM-050 | Concision |  |
 | g4-6 | Comma Usage | GRM-039 | Commas for extra information, including appositives |  |
 | g4-7 | Subjunctive Mood | GRM-054 | Subjunctive mood |  |
-| g4-9 | Clarity & Structure | GRM-031 | Misplaced modifiers |  |
+| g4-9 | Clarity & Structure | GRM-031 | Misplaced modifiers | retired |
 | g4-11 | Parallel Structure | GRM-033 | Parallel structure |  |
 | g4-14 | Comma Usage | GRM-039 | Commas for extra information, including appositives |  |
-| g5-1 | Semicolons & Colons | GRM-056 | Comma splices |  |
+| g5-1 | Semicolons & Colons | GRM-056 | Comma splices | retired |
 | g5-5 | Subjunctive Mood | GRM-054 | Subjunctive mood |  |
 | g5-6 | Parallel Structure | GRM-033 | Parallel structure |  |
 | g5-7 | Pronoun Case | GRM-024 | Who and whom |  |
-| g5-9 | Formal Register | GRM-052 | Formal register |  |
+| g5-9 | Formal Register | GRM-052 | Formal register | retired |
 | g5-10 | Comma Usage | GRM-039 | Commas for extra information, including appositives |  |
-| g5-11 | Semicolons & Colons | GRM-043 | Semicolons, including in lists |  |
+| g5-11 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | retired |
 | g5-12 | Pronoun Case | GRM-023 | Pronoun case: I or me (subject and object pronouns) |  |
 | g5-14 | Dangling Modifiers | GRM-032 | Dangling modifiers |  |
 
@@ -328,6 +328,14 @@ These 12 Grammar questions replace older ones, which are now retired. Each keeps
 | g5-16 | Semicolons & Colons | GRM-056 | Comma splices | g5-1 |
 | g5-19 | Formal Register | GRM-052 | Formal register | g5-9 |
 | g5-20 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | g5-11 |
+
+Three more were replaced later the same day, on the same terms. Full details are in docs/question-additions.md.
+
+| New question | Tag | skillId | Skill | Replaces |
+| --- | --- | --- | --- | --- |
+| gx36 | Sentence Fragments | GRM-030 | Sentence fragments | ge36 |
+| gx37 | Parallel Structure | GRM-033 | Parallel structure | ge22 |
+| g4-21 | Clarity & Structure | GRM-031 | Misplaced modifiers | g4-9 |
 
 ## Added Dec 24, 2026: new questions
 

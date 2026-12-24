@@ -1159,7 +1159,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
   - Moves to the later Word Choice map, including its 3 Grammar questions (g1-7, g2-9, g2-11). It does not get a grammar skill and gets no crosswalk mapping (decided Dec 3, 2026). Nothing is re-tagged.
 - GB: Faulty Predication → GRM-022
 - GB: Clarity & Structure → GRM-029, GRM-031 (was GRM-051)
-  - Reviewed question by question on Dec 24, 2026 and confirmed; see docs/skill-tags.md. By question: g2-7, g4-9 misplaced modifiers (GRM-031); g3-16 ambiguous comparison (GRM-029). Retired: g1-9 (GRM-031) and g3-1 (GRM-029, replaced by g3-16). None tests vague words (GRM-051) or confusing structure in general (GRM-058).
+  - Reviewed question by question on Dec 24, 2026 and confirmed; see docs/skill-tags.md. By question: g2-7, g3-24, g4-21 misplaced modifiers (GRM-031); g3-16 ambiguous comparison (GRM-029). Retired: g1-9 (GRM-031), g4-9 (GRM-031, replaced by g4-21) and g3-1 (GRM-029, replaced by g3-16). None tests vague words (GRM-051) or confusing structure in general (GRM-058).
 - GB: Sequence of Tense → GRM-020
 - GB: Faulty Comparison → GRM-029
 - GB: Comma Usage → GRM-039 (was GRM-036, GRM-037, GRM-038, GRM-039, GRM-042)
