@@ -118,6 +118,7 @@ Reproduced by placing the marked answer in the sentence and reading the whole se
 - **Joining ideas with the right word**, such as "because" or "although," has no skill. Seven questions sit under Sentence variety (GRM-053) only because nothing fits better.
 - **GRM-060, Improper punctuation,** overlaps every other punctuation skill. The map gives no rule for choosing between them.
 - **Out-of-date lines:** the map says "Nothing in the app uses this file yet," lists gx6 and g1-9 as if active and still calls the Clarity & Structure mapping provisional.
+- **Status, Dec 24, 2026:** the out-of-date lines in the skill map are fixed. The gaps in the first five points above are still open.
 - **Reproduced:** by tagging every grammar question. The unsure cases are in docs/skill-tags.md.
 - **Fix:** add one line to each of these skills saying what belongs in it, before writing new questions.
 
