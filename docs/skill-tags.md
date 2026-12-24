@@ -309,3 +309,21 @@ The 4 questions with no `skillId` are not in this table.
 | g5-11 | Semicolons & Colons | GRM-043 | Semicolons, including in lists |  |
 | g5-12 | Pronoun Case | GRM-023 | Pronoun case: I or me (subject and object pronouns) |  |
 | g5-14 | Dangling Modifiers | GRM-032 | Dangling modifiers |  |
+
+## Added Dec 24, 2026: replacement questions
+
+These 11 Grammar questions replace older ones, which are now retired. Each keeps the old tag, skill and level, so the counts above still hold. The sections above describe the older questions. Full details are in docs/question-repairs.md.
+
+| New question | Old tag | skillId | Skill | Replaces |
+| --- | --- | --- | --- | --- |
+| gx34 | Modifier Placement | GRM-032 | Dangling modifiers | gx13 |
+| g1-16 | Faulty Predication | GRM-022 | Faulty predication | g1-8 |
+| g2-16 | Faulty Predication | GRM-022 | Faulty predication | g2-6 |
+| g2-17 | Comma Usage | GRM-039 | Commas for extra information, including appositives | g2-8 |
+| g2-18 | Faulty Comparison | GRM-029 | Faulty comparisons | g2-15 |
+| g3-16 | Clarity & Structure | GRM-029 | Faulty comparisons | g3-1 |
+| g3-17 | Semicolons & Colons | GRM-044 | Colons, including before lists | g3-3 |
+| g3-19 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | g3-11 |
+| g5-16 | Semicolons & Colons | GRM-056 | Comma splices | g5-1 |
+| g5-19 | Formal Register | GRM-052 | Formal register | g5-9 |
+| g5-20 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | g5-11 |
