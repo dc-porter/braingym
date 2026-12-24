@@ -1,10 +1,9 @@
 /* ---------------------------------------------------------------
    Bloom — content bank
-   Placement test (401-question pool: 347 active questions in the four drawn
-   categories, 50 held-back Reading Comprehension questions and 4 retired
-   questions; 42 drawn at random per attempt)
-   + leveled Grammar & Punctuation lessons (75-question bank: 74 active
-   questions and 1 retired question)
+   Placement test (358-question pool: 347 active questions in the four drawn
+   categories and 11 retired questions; 42 drawn at random per attempt)
+   + leveled Grammar & Punctuation lessons (118-question bank: 97 active
+   questions and 21 retired questions)
 ----------------------------------------------------------------*/
 
 const LEVEL_NAMES = {
@@ -97,9 +96,9 @@ const CATEGORY_INSIGHTS = {
     "Few questions sit at this level. They tend to use rare words with unusual letter groups or a near twin with a different meaning."
   ]
 };
-// Reading Comprehension is temporarily excluded from the active placement
-// categories above (may be added back later) — its 50 pool questions stay
-// in PLACEMENT_POOL below, just unused, so nothing is lost.
+// Reading Comprehension is not one of the categories above. Its 50 unused
+// questions were removed; docs/reading-removal.md says how to restore them.
+// Never reuse their IDs (rc1 to rc50) or their passage IDs (RP1 to RP10).
 
 /* =================== PLACEMENT TEST POOL =================== */
 const PLACEMENT_POOL = [
@@ -1472,267 +1471,6 @@ const PLACEMENT_POOL = [
     options:["deeply corrupt","secretive and closed","rigid and slow to change","swollen and costly to run"], correctIndex:2,
     explanation:"\"Sclerotic\" comes from \"sclerosis,\" the hardening of body tissue, and here means grown rigid and unable to adapt. Corruption, secrecy and bloat are other common complaints about bureaucracies, but none is what the word means." },
 
-  /* ---- Reading comprehension (50, across 10 shared passages) ---- */
-  { id:"rc1", type:"reading", category:"reading", sub:"Main Idea", difficulty:5, passageId:"RP1",
-    passage:"When a major city imposes a fee on vehicles entering its busiest districts during peak hours, planners call it congestion pricing, and its logic is straightforward: charge for use of a scarce resource — road space — and drivers will use less of it. Early adopters have seen measurable results. Average travel speeds within the priced zone typically rise, and transit ridership climbs as some drivers switch to buses and trains. Critics counter that the fee functions as a regressive tax, since it falls proportionally harder on lower-income commuters who cannot easily absorb an added daily cost, while wealthier drivers barely notice it. Defenders of the policy respond that revenue collected from the fee can be redirected toward improving the very transit systems that make driving unnecessary in the first place, softening the burden on those who switch. Still unresolved is whether such reinvestment happens reliably enough, and quickly enough, to offset the fee's uneven initial impact. In cities where transit was already unreliable before pricing began, commuters without cars have little recourse but to wait, making the fairness of congestion pricing depend heavily on conditions that have nothing to do with traffic at all.",
-    prompt:"Which of the following best states the main idea of the passage?",
-    options:["Congestion pricing reduces traffic but raises fairness questions that depend on how revenue is used and how good transit already is.","Congestion pricing is a regressive tax that unfairly burdens low-income commuters in every city that has adopted it.","Cities should abandon congestion pricing until they can guarantee reliable transit for all commuters.","Average travel speeds always increase when a city introduces a fee on vehicles entering congested districts."], correctIndex:0,
-    explanation:"The passage presents both a genuine benefit (faster travel, higher transit ridership) and an unresolved fairness concern, so the accurate summary must hold both together. Saying the fee is regressive 'in every city' overstates a claim the passage limits to certain conditions, and claiming speeds 'always' rise ignores the passage's conditional framing." },
-
-  { id:"rc2", type:"reading", category:"reading", sub:"Supporting Details", difficulty:1, passageId:"RP1",
-    prompt:"According to the passage, defenders of congestion pricing argue that its regressive impact can be offset by:",
-    options:["exempting low-income drivers from the fee entirely","directing the fee's revenue toward improving transit systems","lowering the fee during hours when low-income commuters travel","requiring wealthier drivers to pay a higher fee than others"], correctIndex:1,
-    explanation:"The passage states directly that revenue can be redirected toward improving transit. The other options describe measures the passage never mentions, such as exemptions or fee reductions targeted at income level." },
-
-  { id:"rc3", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP1",
-    prompt:"The passage implies that in a city where public transit was poor before congestion pricing began, low-income commuters without cars would most likely:",
-    options:["benefit immediately from lower traffic congestion regardless of transit quality","receive priority access to newly funded transit improvements","face reduced options for adapting to the fee, since alternatives such as transit remain unreliable","be exempted automatically once reinvestment funds are collected"], correctIndex:2,
-    explanation:"The passage notes that commuters without cars 'have little recourse but to wait' when transit was already unreliable, implying their options for adapting to the fee are limited. The passage never suggests immediate benefit regardless of transit quality or automatic exemption." },
-
-  { id:"rc4", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:3, passageId:"RP1",
-    prompt:"As used in the passage, the word 'regressive' most nearly means:",
-    options:["tending to revert to an earlier, less efficient state","applied unpredictably and without a consistent standard","intentionally designed to punish wealthy drivers","disproportionately burdensome on those with lower incomes"], correctIndex:3,
-    explanation:"In context, 'regressive' describes a cost that falls proportionally harder on lower-income commuters, exactly as the passage states. The other definitions describe unrelated senses of the word or attribute an intent the passage never claims." },
-
-  { id:"rc5", type:"reading", category:"reading", sub:"Argument Structure", difficulty:9, passageId:"RP1",
-    prompt:"The passage's discussion of transit reinvestment functions primarily to:",
-    options:["introduce a rebuttal to the regressive-tax critique, while leaving open whether that rebuttal reliably succeeds","prove that congestion pricing is a fair policy in all circumstances","dismiss the concerns of critics as economically uninformed","show that congestion pricing has no effect on transit ridership"], correctIndex:0,
-    explanation:"The passage raises transit reinvestment as a response to the fairness critique, then immediately notes it remains 'unresolved' whether that response is adequate, so it functions as an introduced rebuttal, not a proof of fairness. The passage never dismisses critics or denies that ridership increased." },
-
-  { id:"rc6", type:"reading", category:"reading", sub:"Main Idea", difficulty:5, passageId:"RP2",
-    passage:"When employers switch retirement savings plans from opt-in to opt-out — automatically enrolling new hires unless they actively decline — participation rates often jump from under half to well above ninety percent. Behavioral economists attribute this to inertia: most people intend to save but never get around to filling out the paperwork, so simply changing the default choice changes their behavior without changing their options. Advocates of these defaults call them a low-cost way to improve outcomes, since no one is forced to save who truly prefers not to. Skeptics raise a subtler objection: if a default can so easily override deliberate preference, it suggests that many enrollees are not exercising a real choice at all, merely drifting along whichever path requires the least effort. That possibility complicates the claim that opt-out enrollment simply respects autonomy while nudging people toward their own stated goals. It raises the further question of who decides what the default should be, and on what grounds. A default that steers workers toward saving seems benign, but the same mechanism could just as easily steer them toward a choice that serves the employer's interests rather than their own, with far less scrutiny than an explicit policy would invite.",
-    prompt:"Which of the following best captures the main idea of the passage?",
-    options:["Opt-out retirement enrollment dramatically increases savings participation, a benefit that comes without any real drawbacks.","Opt-out defaults boost savings participation, but the very inertia that makes them effective raises questions about whether they truly reflect free choice.","Employers should be prohibited from setting default enrollment options because doing so manipulates employees.","Behavioral economists agree that opt-out enrollment is the most autonomy-respecting policy available."], correctIndex:1,
-    explanation:"The passage documents the participation gains from opt-out defaults but spends its second half questioning whether inertia-driven enrollment reflects genuine choice, so the accurate summary captures both. Claiming there are no drawbacks ignores that discussion, and claiming economists agree defaults are the most autonomy-respecting policy overstates a consensus the passage never asserts." },
-
-  { id:"rc7", type:"reading", category:"reading", sub:"Supporting Details", difficulty:2, passageId:"RP2",
-    prompt:"As used in the passage, the word 'inertia' most nearly means:",
-    options:["a strong emotional attachment to financial security","a deliberate strategy to avoid making decisions in public","a tendency to continue in an existing state or pattern without active effort to change it","a measurable decline in overall retirement savings rates"], correctIndex:2,
-    explanation:"The passage uses 'inertia' to describe people continuing along an existing path rather than acting on stated intentions to save. The other choices import unrelated ideas, such as emotional attachment or a decline in savings, that the passage doesn't use the word to mean." },
-
-  { id:"rc8", type:"reading", category:"reading", sub:"Inference", difficulty:10, passageId:"RP2",
-    prompt:"The passage suggests that the ease with which a default can override a person's stated intentions implies:",
-    options:["that people who fail to opt out never actually intended to save in the first place","that opt-out systems should be replaced entirely by mandatory savings programs","that behavioral economists have proven defaults are inherently manipulative","that stated preferences may not always translate into deliberate action, complicating what counts as a free choice"], correctIndex:3,
-    explanation:"The passage says the ease of overriding intentions 'suggests that many enrollees are not exercising a real choice... merely drifting,' which is a claim about the gap between stated preference and action, not that people never intended to save at all. The passage also never proposes replacing opt-out systems." },
-
-  { id:"rc9", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:5, passageId:"RP2",
-    prompt:"The tone of the passage's final two sentences is best described as:",
-    options:["cautionary, raising a hypothetical risk of the same mechanism being used against employees' interests","alarmed, warning readers that employers are currently exploiting default enrollment for profit","dismissive, treating concerns about default-setting as exaggerated","celebratory, praising employers for prioritizing worker savings over convenience"], correctIndex:0,
-    explanation:"The final sentences use conditional language ('could just as easily') to raise a hypothetical risk, which is cautionary rather than an accusation that this is already happening. The passage neither treats the concern as exaggerated nor praises employers." },
-
-  { id:"rc10", type:"reading", category:"reading", sub:"Argument Structure", difficulty:8, passageId:"RP2",
-    prompt:"In relation to the paragraph as a whole, the sentence beginning 'It raises the further question...' functions to:",
-    options:["summarize the entire argument made in the preceding sentences","extend the skeptics' objection from a concern about individual autonomy to a broader concern about who controls the default and why","refute the skeptics' objection by showing that defaults are always chosen neutrally","introduce a completely new topic unrelated to the discussion of defaults"], correctIndex:1,
-    explanation:"This sentence broadens the objection from individual autonomy to who controls the default and why, extending rather than summarizing or refuting the prior point. It also introduces no unrelated topic, staying within the discussion of defaults." },
-
-  { id:"rc11", type:"reading", category:"reading", sub:"Main Idea", difficulty:9, passageId:"RP3",
-    passage:"For nearly a century, a small oil portrait attributed to a minor Dutch master hung in a provincial museum, admired but rarely studied closely. Recent technical analysis has complicated its story. Infrared imaging revealed an underdrawing inconsistent with the artist's documented working habits, while pigment analysis found a trace of a synthetic blue not manufactured until decades after the painting's supposed date. Such evidence would seem to settle the question of authenticity, yet paintings are rarely retouched only once. A conservator restoring damage in the nineteenth century might well have introduced later materials into an otherwise genuine work, and the underdrawing, too, could reflect a later hand correcting an original composition rather than a forger inventing one from nothing. Museum curators now face a decision that chemistry alone cannot make for them: whether to reclassify the piece as a later imitation, a genuine work altered by later restoration, or something in between that resists tidy labeling. The case illustrates a broader tension in authentication work, where physical evidence can rule out simple explanations without necessarily confirming any single alternative, leaving connoisseurship — with all its interpretive uncertainty — still indispensable to a field increasingly reliant on laboratory tools.",
-    prompt:"Which of the following best expresses the main idea of the passage?",
-    options:["Technical analysis has proven that the portrait is a forgery created decades after its supposed date.","Nineteenth-century restorers routinely introduced synthetic pigments into genuine Dutch paintings without documentation.","Scientific evidence complicates but does not resolve the question of the portrait's authenticity, showing that laboratory tools alone cannot replace expert judgment.","Museums should stop relying on connoisseurship now that chemical analysis is available."], correctIndex:2,
-    explanation:"The passage's own conclusion is that physical evidence rules out simple explanations 'without necessarily confirming any single alternative,' leaving connoisseurship indispensable, a claim about persistent uncertainty rather than proof of forgery. The passage also never generalizes to all nineteenth-century restorers." },
-
-  { id:"rc12", type:"reading", category:"reading", sub:"Supporting Details", difficulty:2, passageId:"RP3",
-    prompt:"According to the passage, which piece of evidence was found through pigment analysis specifically?",
-    options:["An underdrawing inconsistent with the artist's habits","Documentation of a nineteenth-century restoration","A signature added by a later hand","A trace of a synthetic blue not manufactured until after the painting's supposed date"], correctIndex:3,
-    explanation:"The passage attributes the synthetic blue finding specifically to pigment analysis. The underdrawing came from infrared imaging, and no signature or restoration documentation is mentioned as evidence found." },
-
-  { id:"rc13", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP3",
-    prompt:"The passage suggests that the presence of anachronistic materials in a painting:",
-    options:["can be explained by later restoration and therefore does not by itself settle the question of authenticity","is always sufficient to prove the work is a modern forgery","is impossible to detect using current scientific methods","indicates that the original artist was already aware of experimental new pigments"], correctIndex:0,
-    explanation:"The passage's central point is that later restoration could introduce anachronistic materials into an otherwise genuine work, so such materials alone don't settle authenticity, the opposite of treating them as sufficient proof of forgery. The passage never claims such materials are undetectable." },
-
-  { id:"rc14", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:3, passageId:"RP3",
-    prompt:"As used in the passage, the phrase 'resists tidy labeling' most nearly means:",
-    options:["is deliberately mislabeled by museum staff to avoid controversy","does not fit neatly into a simple, single category","cannot be physically displayed without proper documentation","has been rejected by all art historians as inauthentic"], correctIndex:1,
-    explanation:"In context, a painting that 'resists tidy labeling' is one that doesn't fit neatly into a single category, whether forgery, genuine, or altered original. The other choices introduce ideas the passage never raises, such as deliberate mislabeling or a consensus rejection." },
-
-  { id:"rc15", type:"reading", category:"reading", sub:"Argument Structure", difficulty:9, passageId:"RP3",
-    prompt:"The passage's reference to the possibility that 'a conservator...might well have introduced later materials into an otherwise genuine work' functions primarily to:",
-    options:["prove that the painting is authentic despite the chemical findings","criticize the museum for allowing improper restoration work","offer an alternative explanation for the scientific evidence, complicating a straightforward inference of forgery","demonstrate that infrared imaging is a more reliable method than pigment analysis"], correctIndex:2,
-    explanation:"The restoration possibility is offered as an alternative explanation for the chemical findings, which is why authentication remains unresolved, rather than proving authenticity outright or comparing the reliability of the two scientific methods, neither of which the passage does." },
-
-  { id:"rc16", type:"reading", category:"reading", sub:"Main Idea", difficulty:6, passageId:"RP4",
-    passage:"Manufacturers of everything from tractors to smartphones have long restricted access to repair manuals, diagnostic software, and replacement parts, often requiring customers to use authorized service centers for even minor fixes. Right-to-repair laws, now advancing in several states, would require companies to make these repair resources available to independent shops and owners themselves. Proponents argue that repair restrictions needlessly shorten the lifespan of expensive equipment, forcing consumers to replace rather than fix devices, and that competition among repair providers would lower costs. Manufacturers counter that opening proprietary diagnostic systems to outside parties invites unsafe or substandard repairs, particularly in complex machinery where a faulty fix could pose real safety risks, and that it exposes trade secrets to competitors. Independent repair advocates dispute the safety claim, noting that professional mechanics have serviced complicated machinery without manufacturer cooperation for generations, from automobiles to farm equipment built before software-locked components became standard. This dispute is not primarily about whether devices can be repaired outside authorized channels — clearly, sometimes they already are — but about who should be permitted to profit from doing so, and under what conditions manufacturers can be compelled to relinquish control over systems they designed and built.",
-    prompt:"Which of the following best states the main idea of the passage?",
-    options:["Right-to-repair laws would eliminate all safety risks associated with equipment repair.","Manufacturers have proven that independent repair shops cannot safely service complex machinery.","Consumers overwhelmingly prefer to replace broken devices rather than repair them.","The right-to-repair debate centers less on whether outside repair is technically possible than on who may profit from it and how much control manufacturers must give up."], correctIndex:3,
-    explanation:"The passage's final sentence reframes the dispute as being about who profits and how much control manufacturers must cede, not primarily about technical feasibility. The passage never claims all safety risks would vanish or that independent shops have been proven unsafe." },
-
-  { id:"rc17", type:"reading", category:"reading", sub:"Supporting Details", difficulty:1, passageId:"RP4",
-    prompt:"According to the passage, independent repair advocates respond to manufacturers' safety concerns by pointing out that:",
-    options:["independent mechanics have long serviced complex machinery without manufacturer cooperation","safety regulations already require manufacturers to share diagnostic tools","no repair-related safety incidents have ever been documented","manufacturers themselves have admitted the safety concern is exaggerated"], correctIndex:0,
-    explanation:"The passage states this rebuttal directly: mechanics have long serviced complex machinery, including older equipment, without manufacturer cooperation. No claim about existing regulations, an absence of incidents, or manufacturer admissions appears in the passage." },
-
-  { id:"rc18", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP4",
-    prompt:"The passage implies that the manufacturers' concern about 'trade secrets' is best understood as:",
-    options:["a purely safety-driven objection with no economic motivation","a separate, additional consideration from the safety argument, suggesting competitive interests are also at stake","the primary and only justification manufacturers offer for restricting repair access","a concern that independent advocates have never addressed"], correctIndex:1,
-    explanation:"The passage lists trade secret exposure as an additional point beyond the safety argument, implying manufacturers also have a competitive motive, not that safety is irrelevant or their only justification." },
-
-  { id:"rc19", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:3, passageId:"RP4",
-    prompt:"The overall tone of the passage toward the right-to-repair debate is best described as:",
-    options:["strongly advocating for immediate passage of right-to-repair laws nationwide","dismissive of manufacturers' concerns as insincere","even-handed, presenting both sides' arguments before reframing the core disagreement","alarmed about the safety risks posed by independent repair"], correctIndex:2,
-    explanation:"The passage lays out proponents' and manufacturers' arguments in turn before reframing the disagreement, which is an even-handed structure rather than advocacy for one outcome or dismissal of manufacturers." },
-
-  { id:"rc20", type:"reading", category:"reading", sub:"Argument Structure", difficulty:1, passageId:"RP4",
-    prompt:"As used in the passage, the word 'relinquish' most nearly means:",
-    options:["to secretly transfer ownership without consent","to legally challenge in court","to permanently destroy or discard","to give up or surrender control over something"], correctIndex:3,
-    explanation:"In context, to 'relinquish' control means to give it up, matching the passage's description of manufacturers being compelled to cede authority over systems they built. The other definitions attach meanings the sentence doesn't support." },
-
-  { id:"rc21", type:"reading", category:"reading", sub:"Main Idea", difficulty:3, passageId:"RP5",
-    passage:"My father built furniture in our garage on weekends, and for years I thought of it as simply what he did after work, the way some men mow lawns on Saturdays. It was not until I was nineteen, home from my first semester of college and restless, that he handed me a chisel and told me to fix the drawer I had broken as a child, the one whose front panel never quite closed. I expected him to guide my hand the way he had when I was small. Instead he watched me botch the joint twice, wood splitting along the grain both times, before he said anything at all. When he finally spoke, it was not to correct my technique but to ask why I was in such a hurry. I did not have a good answer. I had assumed that competence meant speed, that hesitation was itself a kind of failure, and that a craftsman confident in his skill would not need to slow down before every cut. Watching him measure the same board three times before touching a saw to it, I understood, belatedly, that his slowness was not the opposite of confidence but its clearest expression.",
-    prompt:"Which of the following best states the main idea of the passage?",
-    options:["The narrator came to see his father's deliberate slowness at woodworking as an expression of confidence rather than its absence.","The narrator's father was a more skilled craftsman than the narrator would ever become.","The narrator broke a drawer as a child and always regretted not learning to fix it sooner.","The narrator's father refused to teach him woodworking until he had proven himself responsible."], correctIndex:0,
-    explanation:"The passage's closing realization is that the father's slowness was 'not the opposite of confidence but its clearest expression,' which is the passage's central point. No direct comparison of skill is made, and the father does teach the narrator, just not in the expected way." },
-
-  { id:"rc22", type:"reading", category:"reading", sub:"Supporting Details", difficulty:1, passageId:"RP5",
-    prompt:"As used in the passage, the word 'botch' most nearly means:",
-    options:["to complete a task correctly on the first attempt","to carry out a task poorly or clumsily","to deliberately sabotage a project","to finish a task ahead of schedule"], correctIndex:1,
-    explanation:"'Botch' here describes the failed, clumsy attempts at the joint, evidenced by the wood splitting twice. It doesn't imply success, deliberate sabotage, or an early finish." },
-
-  { id:"rc23", type:"reading", category:"reading", sub:"Inference", difficulty:2, passageId:"RP5",
-    prompt:"The passage most strongly implies that, before this episode, the narrator understood competence as:",
-    options:["a skill that could only be learned through formal instruction","something his father valued more than patience","primarily a matter of working quickly and without hesitation","a quality that could not be taught by watching someone else"], correctIndex:2,
-    explanation:"The narrator explicitly says he 'had assumed that competence meant speed' and that hesitation felt like failure, a description of a prior, mistaken assumption, not a claim about formal instruction or whether skills can be learned by observation, which the ending shows they can." },
-
-  { id:"rc24", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:3, passageId:"RP5",
-    prompt:"The tone of the passage's final two sentences is best described as:",
-    options:["resentful, blaming the father for withholding guidance during the lesson","humorous, poking fun at the father's meticulous habits","defensive, justifying the narrator's earlier impatience","reflective, arriving at a quiet reassessment of an earlier assumption"], correctIndex:3,
-    explanation:"The narrator's realization is described quietly and 'belatedly,' which is reflective rather than resentful, humorous, or defensive, none of which fit a passage that ends in a moment of understanding rather than complaint." },
-
-  { id:"rc25", type:"reading", category:"reading", sub:"Argument Structure", difficulty:10, passageId:"RP5",
-    prompt:"The detail that the father 'measure[d] the same board three times before touching a saw to it' functions primarily to:",
-    options:["provide concrete evidence supporting the narrator's final realization about the nature of confidence","illustrate the narrator's earlier assumption that hesitation is a form of failure","suggest that the father lacked confidence in his own measurements","show that the father was slower and less skilled than the narrator expected"], correctIndex:0,
-    explanation:"The measuring detail is the concrete image that leads directly into the narrator's final realization about confidence, functioning as supporting evidence for that claim rather than as an illustration of his earlier, mistaken assumption." },
-
-  { id:"rc26", type:"reading", category:"reading", sub:"Main Idea", difficulty:6, passageId:"RP6",
-    passage:"When wolves were reintroduced to a large North American national park in the 1990s after a decades-long absence, ecologists expected predictable changes in elk populations. What they observed was more surprising: with wolves patrolling river valleys, elk began avoiding those open areas where they were most exposed, and willow and aspen saplings that elk had grazed down to stubs for generations began growing tall again. Beavers, which depend on that willow for building material, returned to streams they had abandoned. Some researchers have framed this as proof that a single species can reorganize an entire ecosystem, a claim popularized under the term trophic cascade. Others urge caution, noting that the park had also seen changes in rainfall and fire management during the same period, any of which could have contributed independently to vegetation recovery. Untangling how much credit belongs to wolves alone, as opposed to these confounding factors, has proven difficult, since no comparable valley without wolves exists for a clean comparison. The popular narrative — that wolves alone transformed rivers — makes for a compelling story, but ecologists increasingly caution that it may overstate a single cause in a system where vegetation, climate, and predation were always changing together.",
-    prompt:"Which of the following best expresses the main idea of the passage?",
-    options:["Wolf reintroduction is the sole proven cause of ecological recovery in the park.","While wolf reintroduction coincided with striking ecological changes, researchers caution that isolating wolves as the single cause oversimplifies a system shaped by multiple concurrent factors.","Beavers returned to the park because rainfall patterns improved independently of wolf activity.","Ecologists unanimously reject the trophic cascade explanation for the park's recovery."], correctIndex:1,
-    explanation:"The passage balances the striking ecological changes against researchers' caution about isolating a single cause. Claiming wolves are the sole proven cause contradicts that caution directly, and the passage never claims ecologists unanimously reject the trophic cascade idea." },
-
-  { id:"rc27", type:"reading", category:"reading", sub:"Supporting Details", difficulty:2, passageId:"RP6",
-    prompt:"According to the passage, which of the following occurred after wolves began patrolling river valleys?",
-    options:["Beavers abandoned streams they had previously used for decades.","Elk populations declined sharply across the entire park.","Willow and aspen saplings that had been heavily grazed began growing taller.","Fire management practices in the park were suspended."], correctIndex:2,
-    explanation:"The passage states this directly. Beavers returned rather than abandoned streams, elk avoided exposed areas rather than declining in population, and fire management is mentioned only as a possible confound, not as suspended." },
-
-  { id:"rc28", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP6",
-    prompt:"As used in the passage, the phrase 'confounding factors' most nearly means:",
-    options:["factors that wolves directly caused through their predatory behavior","errors made by researchers in collecting field data","obstacles that prevented wolves from being reintroduced successfully","variables that could offer an alternative explanation for an observed effect"], correctIndex:3,
-    explanation:"'Confounding factors' here refers to other variables, such as rainfall and fire management, that could independently explain the vegetation recovery, complicating attribution to wolves alone. The other choices misassign causation to wolves or mistake the term for a data error." },
-
-  { id:"rc29", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:6, passageId:"RP6",
-    prompt:"The passage's description of the trophic cascade narrative as making 'for a compelling story' primarily conveys:",
-    options:["a measured skepticism that acknowledges the narrative's appeal while questioning its scientific completeness","enthusiastic endorsement of the narrative as scientifically settled","outright rejection of any connection between wolves and vegetation recovery","indifference to whether the narrative is accurate"], correctIndex:0,
-    explanation:"Calling the narrative 'compelling' while cautioning it 'may overstate a single cause' is a measured skepticism that grants the story's appeal without endorsing it as settled or rejecting it outright." },
-
-  { id:"rc30", type:"reading", category:"reading", sub:"Argument Structure", difficulty:8, passageId:"RP6",
-    prompt:"The passage's observation that 'no comparable valley without wolves exists for a clean comparison' functions primarily to:",
-    options:["prove definitively that wolves were not responsible for the park's ecological changes","explain why isolating the specific contribution of wolves from other concurrent changes is methodologically difficult","argue that ecological research in the park should be discontinued","demonstrate that rainfall was the true cause of vegetation recovery"], correctIndex:1,
-    explanation:"This detail explains a methodological problem: without a matching valley lacking wolves, isolating their specific contribution from concurrent changes is difficult. It doesn't prove wolves were uninvolved or establish rainfall as the true cause, since rainfall is mentioned only as one possible confound." },
-
-  { id:"rc31", type:"reading", category:"reading", sub:"Main Idea", difficulty:7, passageId:"RP7",
-    passage:"For much of the twentieth century, the Dust Bowl of the 1930s was explained primarily as a natural disaster: an unusually severe drought that struck the southern Great Plains and turned topsoil to dust. This account is not wrong, but historians examining agricultural records have argued it is incomplete. In the decades before the drought, farmers had plowed under vast stretches of native prairie grass to plant wheat, encouraged by high wartime prices and new mechanized equipment that made large-scale cultivation newly profitable. That grass had held the soil in place through previous dry spells; without its root systems, the same drought that earlier decades might have weathered with only modest erosion instead stripped topsoil across millions of acres. Revisionist historians do not claim the drought was irrelevant — no amount of plowing would have caused dust storms without genuinely dry conditions — but they argue that treating the disaster as purely meteorological obscures a policy and economic story: government incentives and commodity prices that made destructive farming practices rational for individual farmers even as they collectively devastated the land. Understanding the Dust Bowl this way reframes it less as an act of nature than as a predictable consequence of decisions made under a particular set of economic pressures.",
-    prompt:"Which of the following best states the main idea of the passage?",
-    options:["The Dust Bowl was caused entirely by economic incentives, with drought playing only a minor role.","Native prairie grass could have prevented the Dust Bowl entirely if farmers had not removed it.","Revisionist historians argue that the Dust Bowl resulted from the interaction between severe drought and prior agricultural practices driven by economic incentives, not from drought alone.","Wartime wheat prices are the single most important factor historians now cite in explaining the Dust Bowl."], correctIndex:2,
-    explanation:"The passage explicitly holds both drought and prior agricultural practices as necessary parts of the explanation, not one to the exclusion of the other. Crediting economics alone contradicts the passage's statement that drought was necessary too, and crediting grass alone overclaims prevention." },
-
-  { id:"rc32", type:"reading", category:"reading", sub:"Supporting Details", difficulty:1, passageId:"RP7",
-    prompt:"According to the passage, what made large-scale wheat cultivation newly profitable in the decades before the Dust Bowl?",
-    options:["Government subsidies specifically designed to reduce reliance on prairie grass","A sustained period of unusually wet weather that improved crop yields","The introduction of drought-resistant wheat varieties","High wartime prices and new mechanized equipment"], correctIndex:3,
-    explanation:"The passage states this directly as what made large-scale wheat cultivation newly profitable. No subsidy tied to reducing reliance on grass, unusually wet weather, or drought-resistant varieties is mentioned." },
-
-  { id:"rc33", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP7",
-    prompt:"The passage implies that in earlier dry spells prior to the 1930s, the prairie region experienced:",
-    options:["less severe erosion than during the Dust Bowl, because native grass root systems still held soil in place","no erosion at all, since drought had never previously occurred","dust storms as severe as those of the 1930s","greater agricultural devastation than the Dust Bowl itself"], correctIndex:0,
-    explanation:"The passage states that grass 'had held the soil in place through previous dry spells,' implying earlier dry spells caused less severe erosion than the Dust Bowl because roots were still present, not that there was no erosion at all or that earlier storms matched the 1930s in severity." },
-
-  { id:"rc34", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:2, passageId:"RP7",
-    prompt:"As used in the passage, the word 'obscures' most nearly means:",
-    options:["proves conclusively","makes difficult to see or understand clearly","exaggerates the importance of","financially benefits from"], correctIndex:1,
-    explanation:"'Obscures' here means to make something harder to see clearly, since treating the disaster as purely natural hides the underlying policy and economic story. It doesn't mean to prove something conclusively or to exaggerate its importance." },
-
-  { id:"rc35", type:"reading", category:"reading", sub:"Argument Structure", difficulty:10, passageId:"RP7",
-    prompt:"The sentence noting that 'no amount of plowing would have caused dust storms without genuinely dry conditions' functions primarily to:",
-    options:["undermine the passage's overall argument about the role of agricultural practices","prove that drought was ultimately more important than farming practices","concede a limit to the revisionist argument, clarifying that it supplements rather than replaces the drought explanation","introduce a new counterargument that the passage goes on to refute"], correctIndex:2,
-    explanation:"This sentence concedes that drought was still necessary, which qualifies rather than undermines the revisionist argument by clarifying that agricultural practices supplement, not replace, the drought explanation. The passage never ranks drought as ultimately more important." },
-
-  { id:"rc36", type:"reading", category:"reading", sub:"Main Idea", difficulty:8, passageId:"RP8",
-    passage:"Social media platforms now rely on automated systems to flag and remove content that violates their policies, processing volumes of posts no team of human moderators could review in real time. These systems excel at catching clear-cut violations, such as content matching known illegal material, but struggle with context-dependent cases: satire that mimics the language it mocks, news footage that documents violence in order to condemn it, or medical discussion that uses graphic terms for legitimate educational purposes. When an algorithm cannot distinguish these cases from genuine violations, platforms face a choice between two kinds of error, over-removal that silences legitimate speech or under-removal that allows harmful content to spread, and there is no setting that eliminates both risks simultaneously. Platforms often default toward over-removal, reasoning that public and regulatory backlash from visible harmful content is more immediate and reputationally costly than the more diffuse, harder-to-measure harm of erroneously silenced posts. Critics argue this asymmetry systematically disadvantages precisely the users most likely to be discussing sensitive but legitimate topics, including journalists, medical educators, and marginalized communities describing their own experiences, since their content is statistically more likely to resemble the patterns algorithms are trained to catch.",
-    prompt:"Which of the following best captures the main idea of the passage?",
-    options:["Automated content moderation systems are generally accurate and rarely produce errors of any kind.","Human moderators should completely replace automated systems on social media platforms.","Satire and news footage are the only types of content that automated systems misclassify.","Because automated moderation cannot reliably distinguish context-dependent legitimate content from violations, platforms' tendency to err toward removal creates a systematic disadvantage for certain users."], correctIndex:3,
-    explanation:"The passage's overall argument is that automated systems struggle with context-dependent content and that platforms' resulting tilt toward removal disadvantages certain users. The passage explicitly discusses moderation errors, so accuracy is not asserted, and the listed examples are introduced with 'such as,' not as an exhaustive list." },
-
-  { id:"rc37", type:"reading", category:"reading", sub:"Supporting Details", difficulty:2, passageId:"RP8",
-    prompt:"As used in the passage, the word 'asymmetry' most nearly means:",
-    options:["an imbalance in which one type of error is favored over another","an equal balance between two opposing risks","a technical flaw specific to satire detection","a legal requirement imposed on platforms by regulators"], correctIndex:0,
-    explanation:"'Asymmetry' describes platforms' unequal tilt toward over-removal rather than under-removal, the opposite of an equal balance. It isn't described as a technical flaw limited to satire, and no legal requirement is mentioned." },
-
-  { id:"rc38", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP8",
-    prompt:"The passage implies that the reason platforms tend to favor over-removal rather than under-removal is that:",
-    options:["over-removal causes greater long-term harm to society than under-removal","the costs of visible harmful content are more immediate and apparent than the costs of erroneously removed posts","regulators require platforms to remove any potentially ambiguous content","automated systems are incapable of ever under-removing content"], correctIndex:1,
-    explanation:"The passage states this reasoning directly: visible harmful content brings more immediate backlash than the harder-to-measure harm of erroneous removals. It doesn't claim automated systems can never under-remove, since under-removal is explicitly named as one of the two risks." },
-
-  { id:"rc39", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:7, passageId:"RP8",
-    prompt:"The overall tone of the passage toward automated content moderation is best described as:",
-    options:["uncritically supportive of platforms' current moderation choices","alarmist, suggesting that automated moderation poses an existential threat to free speech","analytically critical, identifying a structural problem without proposing that moderation be abandoned","neutral to the point of offering no assessment of moderation's effects"], correctIndex:2,
-    explanation:"The passage explains the tradeoff and highlights a structural critique without suggesting moderation be abandoned, which is analytically critical rather than uncritically supportive or alarmist about an 'existential threat.'" },
-
-  { id:"rc40", type:"reading", category:"reading", sub:"Argument Structure", difficulty:5, passageId:"RP8",
-    prompt:"The passage's final sentence, which lists journalists, medical educators, and marginalized communities, functions primarily to:",
-    options:["prove that automated moderation systems are intentionally biased against these groups","argue that these groups should be exempt from all content moderation","contradict the passage's earlier point about context-dependent content","provide concrete examples supporting the claim that error asymmetry disadvantages certain users disproportionately"], correctIndex:3,
-    explanation:"These groups are offered as concrete illustrations of who is disproportionately harmed by the error asymmetry, supporting the preceding general claim. The passage doesn't claim intentional bias, and these examples are consistent with, not contradictory to, the earlier discussion of context-dependent content." },
-
-  { id:"rc41", type:"reading", category:"reading", sub:"Main Idea", difficulty:3, passageId:"RP9",
-    passage:"I had spoken English in classrooms for years before I moved to Chicago, confident that grammar drills and vocabulary lists had prepared me for anything a workplace could ask of me. My first meeting disabused me of that confidence within minutes. A colleague asked if I could 'circle back' after 'looping in' another department once we had 'aligned on next steps,' and I nodded as though I understood, too embarrassed to admit that each phrase sounded like a locked door to me. For weeks I kept a private list of these expressions, translating them literally at first, which only made them stranger: what did it mean to loop a person into a conversation that had no visible shape at all? Gradually I stopped translating and started listening for function instead of literal meaning, noticing that 'circle back' simply meant a promise to return to a topic later, regardless of what the words pictured. The literal images faded, and the phrases became transparent the way native idioms do for those who grow up inside a language, absorbed rather than decoded. What surprised me most was not that I eventually learned the vocabulary, but how much of fluency turns out to be this: not knowing more words, but no longer needing to translate the ones you already know.",
-    prompt:"Which of the following best states the main idea of the passage?",
-    options:["The narrator came to understand that achieving fluency involved shifting from literal translation to intuitive understanding of function, not simply learning more vocabulary.","The narrator struggled permanently to understand workplace English despite years of study.","Workplace idioms like 'circle back' are more difficult to learn than academic English.","The narrator's colleagues were unhelpful in explaining unfamiliar workplace expressions."], correctIndex:0,
-    explanation:"The essay's final realization is that fluency comes from no longer needing to translate familiar words, not just learning more of them, which is the accurate summary of the whole piece. The struggle isn't described as permanent, since the narrator adapts, and colleagues are never described as unhelpful." },
-
-  { id:"rc42", type:"reading", category:"reading", sub:"Supporting Details", difficulty:1, passageId:"RP9",
-    prompt:"According to the passage, the narrator's early strategy for understanding unfamiliar phrases was to:",
-    options:["ask colleagues directly what each phrase meant","translate the phrases literally, which made them seem stranger","avoid workplace meetings until her vocabulary improved","look up each phrase in a dictionary during meetings"], correctIndex:1,
-    explanation:"The passage states this directly: literal translation 'only made them stranger.' The narrator admits she was too embarrassed to ask directly, and no dictionary use or avoidance of meetings is mentioned." },
-
-  { id:"rc43", type:"reading", category:"reading", sub:"Inference", difficulty:7, passageId:"RP9",
-    prompt:"The passage most strongly suggests that the narrator's initial classroom preparation in English:",
-    options:["was ultimately useless for her professional life","was more rigorous than the training given to native English speakers","gave her grammatical competence but left her unprepared for the functional, idiomatic language of everyday workplace communication","focused specifically on business vocabulary and workplace idioms"], correctIndex:2,
-    explanation:"The narrator's classroom confidence in grammar and vocabulary was 'disabused' within minutes of her first meeting, implying formal study left her unprepared for idiomatic workplace language, not that it was useless altogether or specifically focused on business idioms, which is contradicted by her surprise at encountering them." },
-
-  { id:"rc44", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:3, passageId:"RP9",
-    prompt:"The tone of the passage is best described as:",
-    options:["bitter, resentful toward colleagues who used confusing jargon","instructional, offering direct advice to other language learners","anxious throughout, never resolving into any sense of understanding","reflective and quietly self-aware, tracing a personal realization about language learning"], correctIndex:3,
-    explanation:"The essay traces a personal, retrospective realization in a quiet, self-aware voice, rather than expressing bitterness toward colleagues or remaining anxious throughout, since it resolves into understanding by the end." },
-
-  { id:"rc45", type:"reading", category:"reading", sub:"Argument Structure", difficulty:5, passageId:"RP9",
-    prompt:"The passage's closing sentence, contrasting 'knowing more words' with 'no longer needing to translate the ones you already know,' functions primarily to:",
-    options:["crystallize the essay's central insight by reframing what fluency actually consists of","introduce a new, unrelated idea about vocabulary acquisition","contradict the earlier claim that the narrator eventually understood the phrases","argue that vocabulary lists are useless for language learners"], correctIndex:0,
-    explanation:"This closing contrast is the essay's culminating insight, tying together the narrative's arc about what fluency actually means. It isn't an unrelated new idea, and it doesn't claim vocabulary lists are useless, only that they weren't sufficient alone." },
-
-  { id:"rc46", type:"reading", category:"reading", sub:"Main Idea", difficulty:6, passageId:"RP10",
-    passage:"Hospitals increasingly operate antibiotic stewardship programs, which review physicians' prescribing decisions and intervene when a drug appears unnecessary, overly broad, or likely to be prescribed for a duration longer than needed. The rationale rests on a simple but consequential fact: every use of an antibiotic, appropriate or not, gives resistant bacteria a survival advantage over their susceptible counterparts, so unnecessary prescriptions accelerate the spread of resistance for the entire patient population, not just the individual receiving the drug. Physicians sometimes resist these interventions, arguing that stewardship reviewers, who typically see a patient's chart rather than the patient, cannot fully weigh the clinical judgment involved in a borderline case where withholding treatment carries its own risk of a worsening infection. Stewardship advocates respond that this is precisely the point: individual physicians, focused on the patient in front of them, have little incentive to weigh a broader population-level cost that a single extra prescription barely registers against, even though the sum of many such decisions does. The dispute over stewardship, then, is less about whether resistance is a genuine problem than about which decision-maker is best positioned to weigh a cost that falls on everyone against a benefit concentrated on one patient.",
-    prompt:"Which of the following best states the main idea of the passage?",
-    options:["Antibiotic stewardship programs prove that most physicians prescribe antibiotics irresponsibly.","The debate over antibiotic stewardship centers on which party is best positioned to balance an individual patient's benefit against a diffuse cost borne by the broader population.","Physicians should always defer to stewardship reviewers when prescribing antibiotics.","Antibiotic resistance is caused primarily by patients failing to complete prescribed courses of medication."], correctIndex:1,
-    explanation:"The passage's final sentence explicitly reframes the dispute this way. The passage doesn't claim most physicians prescribe irresponsibly, and it never attributes resistance primarily to patients not finishing their courses." },
-
-  { id:"rc47", type:"reading", category:"reading", sub:"Supporting Details", difficulty:1, passageId:"RP10",
-    prompt:"According to the passage, physicians who resist stewardship interventions argue that reviewers:",
-    options:["lack medical training necessary to evaluate prescriptions at all","are motivated primarily by hospital cost-cutting rather than patient welfare","typically assess a patient's chart rather than the patient directly, limiting their ability to weigh clinical judgment in borderline cases","have been shown to increase rates of untreated infection"], correctIndex:2,
-    explanation:"The passage states this directly: reviewers 'typically see a patient's chart rather than the patient.' It doesn't claim reviewers lack training altogether or that stewardship has been shown to increase untreated infection." },
-
-  { id:"rc48", type:"reading", category:"reading", sub:"Inference", difficulty:4, passageId:"RP10",
-    prompt:"The passage most strongly implies that an individual physician's incentive structure, when prescribing antibiotics for a single patient, tends to:",
-    options:["fully account for the cumulative population-level costs of resistance","align perfectly with the goals of stewardship programs","be identical to the incentive structure of stewardship reviewers","prioritize the immediate patient's outcome, with little built-in weight given to broader, diffuse costs"], correctIndex:3,
-    explanation:"The passage states that physicians focused on 'the patient in front of them' have 'little incentive to weigh a broader population-level cost,' the opposite of fully accounting for cumulative costs, and inconsistent with claiming physicians' incentives align with reviewers', which the passage's entire tension contradicts." },
-
-  { id:"rc49", type:"reading", category:"reading", sub:"Author's Purpose & Tone", difficulty:3, passageId:"RP10",
-    prompt:"The passage's characterization of both physicians' and stewardship advocates' arguments is best described as:",
-    options:["balanced, presenting each side's reasoning without declaring one clearly correct","one-sided, clearly favoring the stewardship advocates' position","dismissive of physicians' concerns as clinically uninformed","exclusively focused on the financial costs of antibiotic resistance"], correctIndex:0,
-    explanation:"The passage presents both physicians' and advocates' reasoning in turn without declaring either clearly correct, then reframes the dispute, a balanced structure rather than one favoring advocates or focusing only on financial costs, which are never mentioned." },
-
-  { id:"rc50", type:"reading", category:"reading", sub:"Argument Structure", difficulty:6, passageId:"RP10",
-    prompt:"The final sentence of the passage functions primarily to:",
-    options:["resolve the dispute by declaring stewardship programs the correct approach","reframe the entire preceding disagreement as fundamentally a question about who should weigh a concentrated benefit against a diffuse cost","introduce a new argument that neither physicians nor stewardship advocates have raised","summarize the biological mechanism by which antibiotic resistance spreads"], correctIndex:1,
-    explanation:"The final sentence explicitly reframes the entire disagreement in these terms. It doesn't resolve the dispute in favor of either side, and it synthesizes points already made rather than introducing a wholly new argument; the biological mechanism of resistance is explained earlier, not in this final sentence." },
-
   /* ---- Spelling (85) ---- */
   { id:"sp1", type:"spelling", category:"spelling", sub:"Commonly Misspelled Words", difficulty:2,
     prompt:"Choose the correctly spelled word that fits: \"I will ______ come to the party this weekend.\"",
@@ -2470,10 +2208,14 @@ const GRAMMAR_BANK = [
     prompt:"The lab's results are at odds _____ everything previously published on the subject.",
     options:["with","to","from","against"], correctIndex:0,
     explanation:"\"At odds with\" is the fixed idiom in formal English." },
-  { id:"g4-4", level:4, type:"error", sub:"Concision", skillId:"GRM-050",
+  { id:"g4-4", level:4, type:"error", sub:"Concision", skillId:"GRM-050", active:false,
     prompt:"The committee ⟦conducted an investigation into⟧ the allegations before reaching a decision.",
     options:["NO CHANGE","was conducting an investigation of","was investigating into","investigated"], correctIndex:3,
     explanation:"\"Conducted an investigation into\" buries the verb (action or being word) \"investigate\" inside a noun phrase (a group of words that names a thing). Using \"investigated\" directly is more concise (shorter) and equally precise. \"Was conducting an investigation of\" changes the preposition (linking word) but keeps the same wordy, buried-verb problem." },
+  { id:"g4-22", level:4, type:"error", sub:"Concision", skillId:"GRM-050",
+    prompt:"Which choice uses the fewest words without changing the meaning? The hotel ⟦is in the process of conducting an inspection of⟧ all 12 elevators, so guests should use the stairs until Friday.",
+    options:["NO CHANGE","is carrying out an inspection of","inspected","is inspecting"], correctIndex:3,
+    explanation:"\"Is inspecting\" says the same thing in two words, so it is concise (short, with no wasted words). \"Is in the process of conducting an inspection of\" and \"is carrying out an inspection of\" bury the verb (action or being word) \"inspect\" inside the noun (naming word) \"inspection,\" so each needs extra words. \"Inspected\" is shorter, but it changes the meaning. It says the work is finished, while the original says it is still going on." },
   { id:"g4-5", level:4, type:"blank", sub:"Word Usage",
     prompt:"The professor's feedback was _____ rather than constructive, leaving students unsure how to actually improve.",
     options:["carping","trenchant","didactic","candid"], correctIndex:0,
@@ -2588,10 +2330,14 @@ const GRAMMAR_BANK = [
     prompt:"The board's internal memo conceded that the merger's projected synergies were, frankly, ⟦a stretch⟧, given the two companies' incompatible supply chains.",
     options:["NO CHANGE","a long shot","questionable at best","overstated"], correctIndex:3,
     explanation:"\"Overstated\" precisely and formally names the problem. \"A long shot\" is a tempting near-miss, but it's just as colloquial as \"a stretch\" — it doesn't fix the register issue." },
-  { id:"g5-19", level:5, type:"error", sub:"Formal Register", skillId:"GRM-052",
+  { id:"g5-19", level:5, type:"error", sub:"Formal Register", skillId:"GRM-052", active:false,
     prompt:"The board's internal memo conceded that the merger's projected synergies were, frankly, ⟦a stretch⟧, given the two companies' incompatible supply chains.",
     options:["NO CHANGE","materially overstated","considerably hyped up","something of a long shot"], correctIndex:1,
     explanation:"A board memo calls for formal wording. \"Materially overstated\" is formal and exact: the projections were too high by an amount that matters. \"Considerably hyped up\" starts with a formal word, but \"hyped up\" is casual (relaxed, everyday). \"Something of a long shot\" is a polite way to say it, but \"a long shot\" is a casual saying from betting. \"A stretch\" is casual too." },
+  { id:"g5-25", level:5, type:"error", sub:"Formal Register", skillId:"GRM-052",
+    prompt:"Which choice best fits a formal report to a city building department? The contractor ⟦dropped the ball on⟧ three required safety inspections in March.",
+    options:["NO CHANGE","failed to complete","messed up the scheduling of","blew off"], correctIndex:1,
+    explanation:"A formal report needs formal or neutral wording, and \"failed to complete\" says exactly what happened without slang. The other choices are casual (relaxed, everyday). \"Dropped the ball on\" is a common saying at work, but it is still casual. \"Messed up the scheduling of\" sounds official at the end, but \"messed up\" is casual. \"Blew off\" is short and clear, but it is a casual way to say \"chose to skip.\"" },
   { id:"g5-10", level:5, type:"error", sub:"Comma Usage", skillId:"GRM-039",
     prompt:"The plan, endorsed by the committee whose recommendation carries significant weight with the board⟦ has drawn criticism⟧ from several major stakeholders.",
     options:["NO CHANGE","; has drawn criticism","—has drawn criticism",", has drawn criticism"], correctIndex:3,
