@@ -679,6 +679,34 @@ input.text-input::placeholder{ color: var(--ink-soft); font-weight:600; }
 
 ::selection{ background: var(--lilac-deep); color:#fff; }
 
+/* ---------- save warning ---------- */
+#save-warning [hidden]{ display:none; }
+.has-save-warning #save-warning{
+  position:fixed; left:0; right:0; bottom:0;
+  max-height:50%;
+  overflow-y:auto;
+  padding:12px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: var(--danger-bg);
+  border-top:2px solid var(--danger);
+  color: var(--ink);
+  font-size:.9rem;
+  font-weight:700;
+  line-height:1.4;
+}
+.save-warning-inner{ max-width:480px; margin:0 auto; }
+.has-save-warning .save-warning-inner .btn{ margin-top:10px; }
+.save-warning-status:not(:empty){ margin-top:8px; }
+/* The screen takes the space above the warning, so nothing is covered. */
+.has-save-warning #app{
+  position:fixed; top:0; left:0; right:0;
+  bottom: var(--save-warning-height, 0px);
+  overflow-y:auto;
+  padding:0 16px;
+}
+.has-save-warning .app-shell{ min-height:100%; }
+.has-save-warning .overlay{ bottom: var(--save-warning-height, 0px); }
+.has-save-warning .sheet{ max-height:100%; overflow-y:auto; }
+
 @media (max-width:360px){
   .stat-grid{ gap:8px; }
   .card{ padding:18px; }

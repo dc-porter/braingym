@@ -7,24 +7,103 @@
 
   /* ---------------- storage ---------------- */
   const PREFIX = "bloom_v1_";
+  // Progress the phone refused to store, by key: the text that should be in
+  // storage, or null where the key should be gone. Newest value only. Every
+  // read of saved progress looks here first, so nothing works from the older
+  // stored copy. The device ID is not progress and is never kept here.
+  const unsaved = new Map();
+  // The same for the sync notes, which sit outside PREFIX (see below).
+  const unsavedSync = new Map();
+  let storageCheckTimer = null;
+  let updateWaiting = false;   // an app update wants a reload once everything has saved
+  let warningStatus = null;    // text of the last export's result, shown in the warning
+  function tryWrite(fullKey, text){
+    try{
+      if(text === null) localStorage.removeItem(fullKey);
+      else localStorage.setItem(fullKey, text);
+      return true;
+    }catch(e){ return false; }
+  }
+  // The browser's storage, or null where it is blocked and so holds nothing.
+  function storageOrNull(){
+    try{ return window.localStorage || null; }catch(e){ return null; }
+  }
+  function readRaw(key){
+    if(unsaved.has(key)) return unsaved.get(key);
+    const store = storageOrNull();
+    return store ? store.getItem(PREFIX + key) : null;
+  }
   function load(key, fallback){
     try{
-      const raw = localStorage.getItem(PREFIX + key);
+      const raw = readRaw(key);
       if(raw === null || raw === undefined) return fallback;
       return JSON.parse(raw);
     }catch(e){ return fallback; }
   }
   function save(key, val){
-    try{
-      if(val === null || val === undefined) localStorage.removeItem(PREFIX + key);
-      else localStorage.setItem(PREFIX + key, JSON.stringify(val));
-      if(key !== "deviceId") markChanged();
-    }catch(e){ /* storage unavailable — app still works in-memory for this session */ }
+    let text;
+    try{ text = val === null || val === undefined ? null : JSON.stringify(val); }
+    catch(e){ return; }
+    const written = tryWrite(PREFIX + key, text);
+    if(key === "deviceId") return;
+    if(written){
+      unsaved.delete(key);
+      retryUnsaved();
+    }else{
+      unsaved.set(key, text);
+      warningStatus = null;   // an earlier export does not hold this change
+      checkStorageSoon();
+    }
+    markChanged();
+  }
+  // One pass over what is waiting. It writes directly, never through save(),
+  // so a retry can't set off another retry.
+  function retryUnsaved(){
+    if(!unsaved.size && !unsavedSync.size) return;
+    Array.from(unsaved).forEach(function(e){ if(tryWrite(PREFIX + e[0], e[1])) unsaved.delete(e[0]); });
+    Array.from(unsavedSync).forEach(function(e){ if(tryWrite(e[0], e[1])) unsavedSync.delete(e[0]); });
+    checkStorageSoon();
+  }
+  // The warning and a waiting update are dealt with after the current action
+  // has finished, never in the middle of it.
+  function checkStorageSoon(){
+    if(storageCheckTimer) return;
+    storageCheckTimer = setTimeout(function(){
+      storageCheckTimer = null;
+      updateSaveWarning();
+      reloadForUpdate();
+    }, 0);
+  }
+  function reloadForUpdate(){
+    // The restored summary reloads on its own when it is closed.
+    if(!updateWaiting || unsaved.size || unsavedSync.size || restoredSummary) return;
+    updateWaiting = false;
+    window.location.reload();
+  }
+  // Everything under PREFIX as it should be stored, for Export and the upload:
+  // a walk over storage rather than a hand-written list, so progress added
+  // later is carried without touching this code. The device ID is left out: it
+  // identifies this phone, so neither a backup nor an upload may carry it.
+  function progressData(){
+    const data = {};
+    const add = function(key, raw){
+      try{ data[key] = JSON.parse(raw); }
+      catch(e){ data[key] = raw; }  // keep anything unparseable verbatim
+    };
+    const store = storageOrNull();
+    for(let i = 0; store && i < store.length; i++){
+      const fullKey = store.key(i);
+      if(!fullKey || fullKey.indexOf(PREFIX) !== 0) continue;
+      const key = fullKey.slice(PREFIX.length);
+      if(key !== "deviceId" && !unsaved.has(key)) add(key, store.getItem(fullKey));
+    }
+    unsaved.forEach(function(raw, key){ if(raw !== null) add(key, raw); });
+    return data;
   }
 
   /* ---------------- sync bookkeeping ---------------- */
   // Declared straight after save() because save() runs while the app is still
-  // starting up. Both keys sit outside PREFIX, like the device ID, so Export,
+  // starting up. These keys sit outside PREFIX, like the device ID, so Export,
   // Import and Reset never see them.
   const SYNC_VERSION_KEY = "bloom-sync-version";   // last server version this phone saw
   const SYNC_CHANGED_KEY = "bloom-sync-changed";   // "true" while changes await upload
@@ -34,9 +113,20 @@
   const SYNC_DELAY_MS = 3000;                      // upload this long after the last change
   let syncChangeSeq = 0;   // bumps on every change, so an upload can tell if more arrived meanwhile
   let syncTimer = null;
+  // A sync note that can't be stored is kept in memory instead, so a full
+  // phone never makes this phone look out of step with the server.
+  function readSync(key){
+    if(unsavedSync.has(key)) return unsavedSync.get(key);
+    try{ return localStorage.getItem(key); }catch(e){ return null; }
+  }
+  function writeSync(key, text){
+    if(tryWrite(key, text)) unsavedSync.delete(key);
+    else unsavedSync.set(key, text);
+    if(updateWaiting) checkStorageSoon();
+  }
   function markChanged(){
     syncChangeSeq++;
-    try{ localStorage.setItem(SYNC_CHANGED_KEY, "true"); }catch(e){ /* storage unavailable */ }
+    writeSync(SYNC_CHANGED_KEY, "true");
     scheduleUpload();
   }
   function scheduleUpload(){
@@ -202,6 +292,7 @@
     const main = document.getElementById("app-main");
     if(main) main.scrollTop = 0;
     window.scrollTo(0, 0);
+    document.getElementById("app").scrollTop = 0;   // the page scrolls in here while the save warning shows
   }
   function goHome(){ navigate("home"); }
 
@@ -939,7 +1030,7 @@
   // The saved list, or null if a damaged one could not be set aside. load()
   // would hide a value that can't be read, so the raw text is checked here.
   function readAnswerLog(){
-    const raw = localStorage.getItem(PREFIX + ANSWER_LOG_KEY);
+    const raw = readRaw(ANSWER_LOG_KEY);
     if(raw === null) return [];
     try{
       const parsed = JSON.parse(raw);
@@ -947,8 +1038,8 @@
       if(Array.isArray(parsed)) return parsed;
     }catch(e){ /* unreadable: treated as damaged below */ }
     // Only one copy is kept. The first is never overwritten by a later one.
-    if(localStorage.getItem(PREFIX + ANSWER_LOG_DAMAGED_KEY) === null) save(ANSWER_LOG_DAMAGED_KEY, raw);
-    return localStorage.getItem(PREFIX + ANSWER_LOG_DAMAGED_KEY) === null ? null : [];
+    if(readRaw(ANSWER_LOG_DAMAGED_KEY) === null) save(ANSWER_LOG_DAMAGED_KEY, raw);
+    return readRaw(ANSWER_LOG_DAMAGED_KEY) === null ? null : [];
   }
   function logAnswer(lesson, q, idx, isCorrect){
     try{
@@ -1116,19 +1207,16 @@
     backupStatus = text ? { ok:ok, text:text } : null;
     render();
   }
+  // An export can start from the settings sheet or from the save warning. Only
+  // an open sheet needs redrawing; the warning updates by itself.
+  function setExportStatus(ok, text){
+    backupStatus = text ? { ok:ok, text:text } : null;
+    warningStatus = text || null;
+    updateSaveWarning();
+    if(showSettings) render();
+  }
   function buildBackupFile(){
-    // Everything under the app's storage prefix, rather than a hand-written
-    // list, so progress added later is carried without touching this code.
-    const data = {};
-    for(let i = 0; i < localStorage.length; i++){
-      const key = localStorage.key(i);
-      if(!key || key.indexOf(PREFIX) !== 0) continue;
-      // The device ID identifies this phone, so a backup never carries it.
-      if(key === PREFIX + "deviceId") continue;
-      const raw = localStorage.getItem(key);
-      try{ data[key.slice(PREFIX.length)] = JSON.parse(raw); }
-      catch(e){ data[key.slice(PREFIX.length)] = raw; }  // keep anything unparseable verbatim
-    }
+    const data = progressData();
     const now = new Date();
     const pad = function(n){ return (n < 10 ? "0" : "") + n; };
     const stamp = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
@@ -1153,14 +1241,14 @@
     a.click();
     document.body.removeChild(a);
     setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
-    setBackupStatus(true, "Backup saved as " + built.name + ".");
+    setExportStatus(true, "Backup saved as " + built.name + ".");
   }
   function exportProgress(){
     let built;
     try{
       built = buildBackupFile();
     }catch(e){
-      setBackupStatus(false, "Export failed — your progress is untouched. Please try again.");
+      setExportStatus(false, "Export failed — your progress is untouched. Please try again.");
       return;
     }
     try{
@@ -1168,21 +1256,21 @@
       // so the file is built synchronously above rather than awaited.
       if(navigator.share && navigator.canShare && navigator.canShare({ files: [built.file] })){
         navigator.share({ files: [built.file] }).then(function(){
-          setBackupStatus(true, "Backup saved.");
+          setExportStatus(true, "Backup saved.");
         }).catch(function(err){
           // Dismissing the share sheet is a choice, not a failure.
           if(err && (err.name === "AbortError" || err.name === "NotAllowedError")){
-            setBackupStatus(null, "");
+            setExportStatus(null, "");
             return;
           }
           try{ downloadBackup(built); }
-          catch(e2){ setBackupStatus(false, "Export failed — your progress is untouched. Please try again."); }
+          catch(e2){ setExportStatus(false, "Export failed — your progress is untouched. Please try again."); }
         });
         return;
       }
       downloadBackup(built);
     }catch(e){
-      setBackupStatus(false, "Export failed — your progress is untouched. Please try again.");
+      setExportStatus(false, "Export failed — your progress is untouched. Please try again.");
     }
   }
 
@@ -1242,15 +1330,24 @@
       // through the normal version check. Written inside this step so a failed
       // restore rolls back without leaving it set.
       localStorage.setItem(SYNC_IMPORT_KEY, "true");
+      // Whatever was waiting to be saved belongs to the progress just replaced.
+      unsaved.clear();
+      unsavedSync.delete(SYNC_IMPORT_KEY);
+      checkStorageSoon();
       markChanged();
       return true;
     }catch(e){
       // Put back exactly what was there — a half-written restore is worse
-      // than none at all.
-      try{
-        clearOurKeys();
-        snapshot.forEach(function(pair){ localStorage.setItem(pair[0], pair[1]); });
-      }catch(e2){ /* storage is refusing writes entirely; nothing further to try */ }
+      // than none at all. Anything storage refuses to take back is kept in
+      // memory like any other failed save, unless a newer value already waits.
+      try{ clearOurKeys(); }catch(e2){ /* each key is put right below */ }
+      const before = new Map(snapshot);
+      incoming.forEach(function(pair){ if(!before.has(pair[0])) before.set(pair[0], null); });
+      before.forEach(function(text, fullKey){
+        const key = fullKey.slice(PREFIX.length);
+        if(!tryWrite(fullKey, text) && key !== "deviceId" && !unsaved.has(key)) unsaved.set(key, text);
+      });
+      checkStorageSoon();
       return false;
     }
   }
@@ -1359,29 +1456,14 @@
   let syncLastAt = null;          // time of the last successful upload this session
 
   function readSyncVersion(){
-    let n = NaN;
-    try{ n = parseInt(localStorage.getItem(SYNC_VERSION_KEY), 10); }catch(e){ /* storage unavailable */ }
+    const n = parseInt(readSync(SYNC_VERSION_KEY), 10);
     return Number.isInteger(n) && n >= 1 ? n : null;
   }
   function syncChanged(){
-    try{ return localStorage.getItem(SYNC_CHANGED_KEY) === "true"; }catch(e){ return false; }
+    return readSync(SYNC_CHANGED_KEY) === "true";
   }
   function readDeviceId(){
     try{ return localStorage.getItem(DEVICE_ID_KEY) || null; }catch(e){ return null; }
-  }
-  // The same records Export walks. The deviceId record is left out: the
-  // server keys rows by a scrambled ID, so the raw ID must not ride along
-  // inside the progress.
-  function progressBundle(){
-    const data = {};
-    for(let i = 0; i < localStorage.length; i++){
-      const key = localStorage.key(i);
-      if(!key || key.indexOf(PREFIX) !== 0 || key === PREFIX + "deviceId") continue;
-      const raw = localStorage.getItem(key);
-      try{ data[key.slice(PREFIX.length)] = JSON.parse(raw); }
-      catch(e){ data[key.slice(PREFIX.length)] = raw; }
-    }
-    return data;
   }
   function hasProgress(bundle){
     return !!bundle.placementResult || (Array.isArray(bundle.history) && bundle.history.length > 0);
@@ -1411,14 +1493,11 @@
   // usually carries newer changes: the copy the server holds is then the
   // earlier one, not the last one sent.
   function readUnconfirmed(){
-    try{ const raw = localStorage.getItem(SYNC_FINGERPRINT_KEY); return raw ? raw.split(",").filter(Boolean) : []; }
-    catch(e){ return []; }
+    const raw = readSync(SYNC_FINGERPRINT_KEY);
+    return raw ? raw.split(",").filter(Boolean) : [];
   }
   function writeUnconfirmed(list){
-    try{
-      if(list.length) localStorage.setItem(SYNC_FINGERPRINT_KEY, list.slice(-SYNC_MAX_UNCONFIRMED).join(","));
-      else localStorage.removeItem(SYNC_FINGERPRINT_KEY);
-    }catch(e){ /* storage unavailable */ }
+    writeSync(SYNC_FINGERPRINT_KEY, list.length ? list.slice(-SYNC_MAX_UNCONFIRMED).join(",") : null);
   }
   function syncFetch(url, options){
     const abort = typeof AbortController === "function" ? new AbortController() : null;
@@ -1440,14 +1519,14 @@
       if(r.status === 200 && d && d.status === "ok" && Number.isInteger(d.version) && typeof d.fingerprint === "string" &&
          readUnconfirmed().indexOf(d.fingerprint) !== -1){
         // The server holds a copy this phone sent: take its version and carry on.
-        try{ localStorage.setItem(SYNC_VERSION_KEY, String(d.version)); }catch(e){ /* storage unavailable */ }
+        writeSync(SYNC_VERSION_KEY, String(d.version));
         writeUnconfirmed([]);
         syncLastAt = Date.now();
         const seqNow = syncChangeSeq;
-        return fingerprintOf(progressBundle()).then(function(current){
+        return fingerprintOf(progressData()).then(function(current){
           if(current && current === d.fingerprint){
             // Nothing newer than what the server holds.
-            if(syncChangeSeq === seqNow){ try{ localStorage.removeItem(SYNC_CHANGED_KEY); }catch(e){ /* storage unavailable */ } }
+            if(syncChangeSeq === seqNow) writeSync(SYNC_CHANGED_KEY, null);
           }else{
             syncAgain = true;   // newer changes: upload them against the corrected version
           }
@@ -1462,7 +1541,7 @@
   }
 
   function syncImportPending(){
-    try{ return localStorage.getItem(SYNC_IMPORT_KEY) === "true"; }catch(e){ return false; }
+    return readSync(SYNC_IMPORT_KEY) === "true";
   }
 
   // Replaces the saved copy with this phone's (just-imported) progress. Rather
@@ -1491,12 +1570,10 @@
           });
         }).then(function(r){
           if(r.status === 200 && r.data && r.data.status === "saved" && Number.isInteger(r.data.version)){
-            try{
-              localStorage.setItem(SYNC_VERSION_KEY, String(r.data.version));
-              localStorage.removeItem(SYNC_IMPORT_KEY);   // the saved copy is now the imported one
-              // Changes made during the upload are not in it: the flag stays for a normal upload.
-              if(syncChangeSeq === seq) localStorage.removeItem(SYNC_CHANGED_KEY);
-            }catch(e){ /* storage unavailable */ }
+            writeSync(SYNC_VERSION_KEY, String(r.data.version));
+            writeSync(SYNC_IMPORT_KEY, null);   // the saved copy is now the imported one
+            // Changes made during the upload are not in it: the flag stays for a normal upload.
+            if(syncChangeSeq === seq) writeSync(SYNC_CHANGED_KEY, null);
             writeUnconfirmed([]);
             syncLastAt = Date.now();
           }else if(r.status === 409){
@@ -1528,10 +1605,10 @@
     // Upload when something changed, or when this phone has never uploaded.
     if(!syncChanged() && version !== null && !importing) return;
     let bundle;
-    try{ bundle = progressBundle(); }catch(e){ return; }
+    try{ bundle = progressData(); }catch(e){ return; }
     if(!hasProgress(bundle)){
       // An import that has since been reset away leaves nothing to replace the saved copy with.
-      if(importing){ try{ localStorage.removeItem(SYNC_IMPORT_KEY); }catch(e){ /* storage unavailable */ } }
+      if(importing) writeSync(SYNC_IMPORT_KEY, null);
       return;   // never upload an empty bundle
     }
     // An import replaces the saved copy, so a conflict noted earlier no longer applies.
@@ -1570,12 +1647,10 @@
       });
     }).then(function(r){
       if(r.status === 200 && r.data && r.data.status === "saved" && Number.isInteger(r.data.version)){
-        try{
-          localStorage.setItem(SYNC_VERSION_KEY, String(r.data.version));
-          // Changes made while this upload was in flight are not in it, so
-          // the flag stays set for the next one.
-          if(syncChangeSeq === seq) localStorage.removeItem(SYNC_CHANGED_KEY);
-        }catch(e){ /* storage unavailable */ }
+        writeSync(SYNC_VERSION_KEY, String(r.data.version));
+        // Changes made while this upload was in flight are not in it, so
+        // the flag stays set for the next one.
+        if(syncChangeSeq === seq) writeSync(SYNC_CHANGED_KEY, null);
         writeUnconfirmed([]);
         syncLastAt = Date.now();
       }else if(r.status === 409){
@@ -1601,7 +1676,7 @@
     if(syncLastError) return "Sync paused — " + syncLastError + ". Will retry.";
     const v = readSyncVersion();
     if(v === null) return "Not synced yet";
-    if(syncChanged()) return (hasProgress(progressBundle()) ? "Changes waiting to sync" : "Nothing to sync yet") + " · last synced version " + v;
+    if(syncChanged()) return (hasProgress(progressData()) ? "Changes waiting to sync" : "Nothing to sync yet") + " · last synced version " + v;
     return "Synced, version " + v + (syncLastAt ? ", at " + formatTime(syncLastAt) : "");
   }
 
@@ -1616,7 +1691,9 @@
   }
   function confirmResetAll(){
     if(!window.confirm("Reset all progress? This clears your placement result, level, and full lesson history. This can't be undone.")) return;
-    ["placementResult","placementProgress","moduleLevel","activeLesson","history","lastLessonResult","skillState","categoryState",ANSWER_LOG_KEY,ANSWER_LOG_DAMAGED_KEY].forEach(function(k){ save(k, null); });
+    const keys = ["placementResult","placementProgress","moduleLevel","activeLesson","history","lastLessonResult","skillState","categoryState",ANSWER_LOG_KEY,ANSWER_LOG_DAMAGED_KEY];
+    keys.forEach(function(k){ unsaved.delete(k); });   // first, so no retry can write one back
+    keys.forEach(function(k){ save(k, null); });
     skillState = {};
     categoryState = {};
     placementResult = null; placementProgress = null; moduleLevel = null;
@@ -2303,6 +2380,46 @@
       "</main>";
   }
 
+  /* ================= save warning ================= */
+  // It lives outside #app, so showing it, hiding it or updating it never
+  // redraws a screen. While it shows, #app takes the space above it and
+  // scrolls by itself, so the warning is always in view and covers nothing.
+  const SAVE_WARNING_TEXT = "Bloom couldn't save your latest progress. Storage may be full. Don't close Bloom yet. Tap Export backup and keep the file.";
+  let saveWarning = null;
+  function addSaveWarning(){
+    // The two live regions exist, empty, from the start: screen readers
+    // announce text put into a region they already know about.
+    saveWarning = document.createElement("div");
+    saveWarning.id = "save-warning";
+    saveWarning.innerHTML = '<div class="save-warning-inner">' +
+      '<p role="alert"></p>' +
+      '<button type="button" class="btn btn-primary btn-sm" data-action="export-progress" hidden>Export backup</button>' +
+      '<p class="save-warning-status" role="status"></p>' +
+    "</div>";
+    document.body.appendChild(saveWarning);
+    if(typeof ResizeObserver === "function") new ResizeObserver(sizeSaveWarning).observe(saveWarning);
+    else window.addEventListener("resize", sizeSaveWarning);
+  }
+  function sizeSaveWarning(){
+    document.body.style.setProperty("--save-warning-height", saveWarning.offsetHeight + "px");
+  }
+  function updateSaveWarning(){
+    if(!saveWarning) return;
+    const show = unsaved.size > 0;
+    const setText = function(el, text){ if(el.textContent !== text) el.textContent = text; };
+    setText(saveWarning.querySelector('[role="alert"]'), show ? SAVE_WARNING_TEXT : "");
+    setText(saveWarning.querySelector('[role="status"]'), show && warningStatus ? warningStatus : "");
+    saveWarning.querySelector("button").hidden = !show;
+    const app = document.getElementById("app");
+    if(show !== document.body.classList.contains("has-save-warning")){
+      // Keep the same content in view as the scrolling moves in or out of #app.
+      const y = show ? window.scrollY : app.scrollTop;
+      document.body.classList.toggle("has-save-warning", show);
+      sizeSaveWarning();
+      if(show) app.scrollTop = y; else window.scrollTo(0, y);
+    }else if(show) sizeSaveWarning();
+  }
+
   /* ================= main render dispatch ================= */
   function render(){
     const root = document.getElementById("app");
@@ -2380,10 +2497,11 @@
     // Home is always the landing screen, regardless of saved progress or
     // how the app was launched (Safari tab vs. home-screen icon), so the
     // app opens the same way every time.
+    addSaveWarning();
     navigate("home");
     // Background upload when the app opens, comes back to the front, or gets
     // its connection back. Nothing is sent when the app closes.
-    document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible") uploadNow(); });
+    document.addEventListener("visibilitychange", function(){ if(document.visibilityState === "visible"){ retryUnsaved(); uploadNow(); } });
     window.addEventListener("online", function(){ uploadNow(); });
     uploadNow();
     if("serviceWorker" in navigator){
@@ -2397,7 +2515,9 @@
       sw.addEventListener("controllerchange", function(){
         if(!hadController || reloadedForUpdate) return;
         reloadedForUpdate = true;
-        window.location.reload();
+        // Held back while anything is unsaved, since a reload would lose it.
+        updateWaiting = true;
+        reloadForUpdate();
       });
       window.addEventListener("load", function(){
         sw.register("sw.js").then(function(reg){

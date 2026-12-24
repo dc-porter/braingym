@@ -50,6 +50,8 @@ Date: Dec 24, 2026. Based on main at `fc397ca`, plus the new `skillId` field. Th
 - **How soon:** saved data grew by about 917 characters per answer. The server backup stops at 4 MB, near 4,600 answers, and says so only in Settings. The phone's own limit was not measured.
 - **Fix:** show a clear message when a save fails, and ask the learner to export. Later, stop saving the full question text in every lesson.
 
+**Status, Dec 24, 2026:** Bloom now warns when a save fails, keeps the unsaved progress in memory and includes it in Export. Trimming is not done; see docs/storage-report.md.
+
 ### 6. The last choice is nearly always right in the older Grammar questions. CONFIRMED
 
 - **Proof:** among the 55 active Grammar questions in the lesson bank, the right answer is A 6 times, B 0, C 0 and D 49. Lessons do not shuffle Grammar choices: `const shuffled = orig.type === "error" ? pairs : shuffle(pairs);`
@@ -65,6 +67,8 @@ Date: Dec 24, 2026. Based on main at `fc397ca`, plus the new `skillId` field. Th
 - **Fix:** shuffle on screen, keeping "NO CHANGE" first. Fifteen explanations point to a choice by position, such as "the last option," and need rewording first: ge27, ge28, ge32, ge33, ge34, ge46, ge47, ge49, ge50, gx13, gx22, gx23, gx24, gx29 and g4-1.
 
 **Status, Dec 24, 2026:** the on-screen shuffle is done in this pull request.
+
+**Note, Dec 24, 2026:** the explanations that pointed to a choice by position were already reworded in PR #64.
 
 ### 7. Four questions have no correct answer. CONFIRMED
 
