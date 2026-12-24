@@ -816,7 +816,7 @@
         const q = nearestLessonQuestion(focus.cat, focus.sub, target, usedIds);
         if(!q) break;
         usedIds[q.id] = true;
-        picked.push(q);
+        picked.push({ q:q, aim:target });
       }
     } else {
       // Mixed, whole-category and group lessons: the same draw, limited to
@@ -841,17 +841,19 @@
       const passes = focus ? count : 6;
       for(let i = 0; picked.length < count && i < ranked.length * passes; i++){
         const s = ranked[i % ranked.length];
-        const q = nearestLessonQuestion(s.cat, s.sub, servedLevel(s.cat, s.sub), usedIds);
+        const target = servedLevel(s.cat, s.sub);
+        const q = nearestLessonQuestion(s.cat, s.sub, target, usedIds);
         if(!q) continue;
         usedIds[q.id] = true;
-        picked.push(q);
+        picked.push({ q:q, aim:target });
       }
     }
     save("skillState", skillState);
     save("categoryState", categoryState);
 
-    return picked.map(function(orig){
-      const pairs = orig.options.map(function(text, i){ return { text:text, correct: i === orig.correctIndex }; });
+    return picked.map(function(pick){
+      const orig = pick.q;
+      const pairs = orig.options.map(function(text, i){ return { text:text, correct: i === orig.correctIndex, from:i }; });
       // "NO CHANGE" style items keep option A as the base sentence; others shuffle for variety
       const shuffled = orig.type === "error" ? pairs : shuffle(pairs);
       const correctIndex = shuffled.findIndex(function(p){ return p.correct; });
@@ -859,9 +861,52 @@
         sourceId: orig.id, category: orig.category, difficulty: orig.difficulty,
         type: orig.type, sub: orig.sub,
         prompt: orig.prompt, options: shuffled.map(function(p){ return p.text; }),
-        correctIndex: correctIndex, explanation: orig.explanation
+        correctIndex: correctIndex, explanation: orig.explanation,
+        // order: the original option positions, in the order shown.
+        // aim: the served level the picker was aiming for.
+        order: shuffled.map(function(p){ return p.from; }), aim: pick.aim
       };
     });
+  }
+
+  /* One entry per answered lesson question, appended to the list saved as
+     "answerLog" at the moment of the tap, so a lesson that is quit partway
+     still leaves its answers behind. Nothing reads it yet. picked is the
+     original option position, not the position on screen. Anything the lesson
+     does not hold (one started before this log existed) is null, never worked
+     out afterwards. recordVersion changes only if this shape changes. */
+  const ANSWER_LOG_KEY = "answerLog";
+  const ANSWER_LOG_DAMAGED_KEY = "answerLogDamaged";
+  const ANSWER_LOG_VERSION = 1;
+  function orNull(v){ return v === undefined ? null : v; }
+  // The saved list, or null if a damaged one could not be set aside. load()
+  // would hide a value that can't be read, so the raw text is checked here.
+  function readAnswerLog(){
+    const raw = localStorage.getItem(PREFIX + ANSWER_LOG_KEY);
+    if(raw === null) return [];
+    try{
+      const parsed = JSON.parse(raw);
+      if(parsed === null) return [];
+      if(Array.isArray(parsed)) return parsed;
+    }catch(e){ /* unreadable: treated as damaged below */ }
+    // Only one copy is kept. The first is never overwritten by a later one.
+    if(localStorage.getItem(PREFIX + ANSWER_LOG_DAMAGED_KEY) === null) save(ANSWER_LOG_DAMAGED_KEY, raw);
+    return localStorage.getItem(PREFIX + ANSWER_LOG_DAMAGED_KEY) === null ? null : [];
+  }
+  function logAnswer(lesson, q, idx, isCorrect){
+    try{
+      const log = readAnswerLog();
+      if(!log) return;
+      const lessonId = orNull(lesson.id), questionId = orNull(q.sourceId);
+      if(questionId !== null && log.some(function(e){ return e && e.lessonId === lessonId && e.questionId === questionId; })) return;
+      const order = Array.isArray(q.order) ? q.order : null;
+      log.push({
+        recordVersion: ANSWER_LOG_VERSION, lessonId: lessonId, at: Date.now(),
+        questionId: questionId, difficulty: orNull(q.difficulty), aim: orNull(q.aim),
+        order: order, picked: order ? orNull(order[idx]) : null, correct: isCorrect
+      });
+      save(ANSWER_LOG_KEY, log);
+    }catch(e){ /* the log must never get in the way of a lesson */ }
   }
   function recordSkillAnswer(q, isCorrect){
     if(!q.category) return; // lesson started before per-sub-skill tracking existed
@@ -922,6 +967,7 @@
     const isCorrect = idx === q.correctIndex;
     activeLesson.answers[activeLesson.index] = { selectedIndex: idx, isCorrect: isCorrect };
     save("activeLesson", activeLesson);
+    logAnswer(activeLesson, q, idx, isCorrect);
     recordSkillAnswer(q, isCorrect);
     render();
   }
@@ -947,7 +993,8 @@
       return {
         type:q.type, sub:q.sub, prompt:q.prompt, options:q.options,
         correctIndex:q.correctIndex, explanation:q.explanation,
-        userIndex: a ? a.selectedIndex : null, isCorrect: a ? a.isCorrect : false
+        userIndex: a ? a.selectedIndex : null, isCorrect: a ? a.isCorrect : false,
+        sourceId: orNull(q.sourceId), order: orNull(q.order)
       };
     });
     const scorePercent = Math.round((correct / qs.length) * 100);
@@ -1511,7 +1558,7 @@
   }
   function confirmResetAll(){
     if(!window.confirm("Reset all progress? This clears your placement result, level, and full lesson history. This can't be undone.")) return;
-    ["placementResult","placementProgress","moduleLevel","activeLesson","history","lastLessonResult","skillState","categoryState"].forEach(function(k){ save(k, null); });
+    ["placementResult","placementProgress","moduleLevel","activeLesson","history","lastLessonResult","skillState","categoryState",ANSWER_LOG_KEY,ANSWER_LOG_DAMAGED_KEY].forEach(function(k){ save(k, null); });
     skillState = {};
     categoryState = {};
     placementResult = null; placementProgress = null; moduleLevel = null;
