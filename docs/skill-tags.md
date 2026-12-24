@@ -328,3 +328,33 @@ These 12 Grammar questions replace older ones, which are now retired. Each keeps
 | g5-16 | Semicolons & Colons | GRM-056 | Comma splices | g5-1 |
 | g5-19 | Formal Register | GRM-052 | Formal register | g5-9 |
 | g5-20 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | g5-11 |
+
+## Added Dec 24, 2026: new questions
+
+These 23 Grammar questions are new and replace nothing. The counts and tables above do not include them. Full details are in docs/question-additions.md.
+
+| New question | Tag | skillId | Skill | Level |
+| --- | --- | --- | --- | --- |
+| g1-17 | Subject-Verb Agreement | GRM-021 | Subject-verb agreement | 1 |
+| g1-18 | Verb Tense Consistency | GRM-020 | Verb tense consistency | 1 |
+| g1-19 | Sentence Fragments | GRM-030 | Sentence fragments | 1 |
+| g1-20 | Comparative Forms | GRM-028 | Comparative and superlative forms | 1 |
+| g2-19 | Verb Tense Consistency | GRM-020 | Verb tense consistency | 2 |
+| g2-20 | Parallel Structure | GRM-033 | Parallel structure | 2 |
+| g2-21 | Run-ons & Comma Splices | GRM-056 | Comma splices | 2 |
+| g2-22 | Pronoun Agreement & Reference | GRM-025 | Pronoun agreement | 2 |
+| g2-23 | Formal Register | GRM-052 | Formal register | 2 |
+| g2-24 | Faulty Predication | GRM-022 | Faulty predication | 2 |
+| g2-25 | Concision | GRM-050 | Concision | 2 |
+| g2-26 | Sentence Variety | GRM-053 | Sentence variety | 2 |
+| g3-21 | Parallel Structure | GRM-033 | Parallel structure | 3 |
+| g3-22 | Apostrophes | GRM-009 | Possessives | 3 |
+| g3-23 | Semicolons & Colons | GRM-043 | Semicolons, including in lists | 3 |
+| g3-24 | Clarity & Structure | GRM-031 | Misplaced modifiers | 3 |
+| g3-25 | Sentence Variety | GRM-053 | Sentence variety | 3 |
+| g4-18 | Sequence of Tense | GRM-020 | Verb tense consistency | 4 |
+| g4-19 | Faulty Comparison | GRM-029 | Faulty comparisons | 4 |
+| g4-20 | Ambiguous Pronouns | GRM-026 | Pronoun reference, including ambiguous pronouns | 4 |
+| g5-22 | Pronoun Case | GRM-024 | Who and whom | 5 |
+| g5-23 | Subject-Verb Agreement | GRM-021 | Subject-verb agreement | 5 |
+| g5-24 | Parallel Structure | GRM-033 | Parallel structure | 5 |

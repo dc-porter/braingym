@@ -1,6 +1,6 @@
 # Skill map: grammar and punctuation (draft)
 
-Status: draft for Dee's review, revised with the decisions of Dec 2, 2026. Nothing in the app uses this file yet.
+Status: draft for Dee's review, revised with the decisions of Dec 2, 2026. The app does not read this file. Since Dec 24, 2026, grammar questions in js/data.js carry these IDs in a `skillId` field, which the app does not use yet.
 
 Category: **Grammar and Punctuation**. The seven groups below are Sections inside it. Hierarchy: Category > Section > Module > Part. Word Choice, Vocabulary and Spelling will be separate categories with a separate, lighter map later; they are not mapped here.
 
@@ -1137,7 +1137,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
 
 - Placement: Subject-Verb Agreement → GRM-021
 - Placement: Pronoun Agreement & Reference → GRM-023, GRM-024, GRM-025, GRM-026, GRM-027 (was GRM-023, GRM-024, GRM-025, GRM-026)
-  - By question: ge8, ge10, gx4 agreement (GRM-025); ge7 reference (GRM-026); ge9 I or me (GRM-023); ge12, gx6, gx27 who or whom (GRM-024); ge11 which (GRM-027).
+  - By question: ge8, ge10, gx4 agreement (GRM-025); ge7 reference (GRM-026); ge9 I or me (GRM-023); ge12, gx27 who or whom (GRM-024; gx6 is retired); ge11 which (GRM-027).
 - Placement: Verb Tense Consistency → GRM-019, GRM-020
 - Placement: Parallel Structure → GRM-033
 - Placement: Modifier Placement → GRM-031, GRM-032
@@ -1145,7 +1145,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
   - By question: ge33 run-on (GRM-035, with GRM-038 as its fix); ge31, ge32, ge35, ge46, gx5, gx16, gx17 comma splices (GRM-056); ge31, ge32, ge34, gx16 semicolon fixes (GRM-043).
 - Placement: Sentence Fragments → GRM-030
 - Placement: Punctuation → GRM-009, GRM-011, GRM-056, GRM-039, GRM-043, GRM-044, GRM-057, GRM-060 (was GRM-009, GRM-011, GRM-036, GRM-037, GRM-039, GRM-043, GRM-044, GRM-048, GRM-049)
-  - By question: ge41 its/possessive (GRM-011, GRM-009); gx30 joint possession (GRM-009); ge42 restrictive clause with no commas (GRM-039); ge43, gx20 colon that does not belong (GRM-044, GRM-060); gx21 correct colon (GRM-044); ge44 comma splice fixed by a semicolon (GRM-056, GRM-043); ge45, gx22 where marks go with quotation marks (GRM-057).
+  - By question: ge41 its/possessive (GRM-011, GRM-009); gx30 joint possession (GRM-009); ge42 restrictive clause with no commas (GRM-039); ge43, gx20 colon that does not belong (GRM-044, GRM-060); gx35 correct colon (GRM-044; it replaced gx21, now retired); ge44 comma splice fixed by a semicolon (GRM-056, GRM-043); ge45, gx22 where marks go with quotation marks (GRM-057).
 - Placement: Sentence Variety → GRM-053
 - Placement: Commas in Lists → GRM-036
 - Placement: Commas After Introductory Parts → GRM-037
@@ -1159,13 +1159,13 @@ This revision re-derived the crosswalk by reading each question under the tags t
   - Moves to the later Word Choice map, including its 3 Grammar questions (g1-7, g2-9, g2-11). It does not get a grammar skill and gets no crosswalk mapping (decided Dec 3, 2026). Nothing is re-tagged.
 - GB: Faulty Predication → GRM-022
 - GB: Clarity & Structure → GRM-029, GRM-031 (was GRM-051)
-  - PROVISIONAL mapping, to be reviewed question by question in the later skill-ID run (decided Dec 3, 2026). By question: g1-9, g2-7, g4-9 misplaced modifiers (GRM-031); g3-1 ambiguous comparison (GRM-029). None tests vague words (GRM-051) or confusing structure in general (GRM-058).
+  - Reviewed question by question on Dec 24, 2026 and confirmed; see docs/skill-tags.md. By question: g2-7, g4-9 misplaced modifiers (GRM-031); g3-16 ambiguous comparison (GRM-029). Retired: g1-9 (GRM-031) and g3-1 (GRM-029, replaced by g3-16). None tests vague words (GRM-051) or confusing structure in general (GRM-058).
 - GB: Sequence of Tense → GRM-020
 - GB: Faulty Comparison → GRM-029
 - GB: Comma Usage → GRM-039 (was GRM-036, GRM-037, GRM-038, GRM-039, GRM-042)
-  - By question: g2-8, g4-6, g4-14, g5-10 are all extra-information commas (GRM-039).
+  - By question: g2-17, g4-6, g4-14, g5-10 are all extra-information commas (GRM-039). g2-17 replaced g2-8, now retired.
 - GB: Semicolons & Colons → GRM-056, GRM-043, GRM-044 (was GRM-043, GRM-044)
-  - By question: g3-3 colon (GRM-044); g3-11, g5-11 semicolons in lists (GRM-043); g5-1 comma splice with "consequently" (GRM-056, GRM-043).
+  - By question: g3-17 colon (GRM-044); g3-19, g5-20 semicolons in lists (GRM-043); g5-16 comma splice with "consequently" (GRM-056, GRM-043). They replaced g3-3, g3-11, g5-11 and g5-1, now retired.
 - GB: Apostrophes → GRM-009 (was GRM-009, GRM-010, GRM-011)
   - By question: g3-6 "months' notice" (GRM-009).
 - GB: Comparative Forms → GRM-028
@@ -1220,7 +1220,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
 - Everyday formatting such as italics, bold and underlining (near GRM-055 Capitalization part 2). No skill exists yet.
 - Verbals are needed by GRM-032 Dangling modifiers.
 - The 2026 AP spelling and usage changes (healthcare as one word, all right, compose versus comprise) belong to the later Word Choice map, not this one.
-- Style conformity sweep (Dec 3, 2026): 12 existing questions write numbers of 10 or more as words, where AP uses figures: ge26, wb44, wx26 and sx25 on the placement test, and g1-3 (also "sixty percent"), g1-4, g2-10, g2-12, g3-14, g4-2, g5-11 and g5-15 in the lesson bank. Many explanations also use spaced dashes, while the lead standard has no spaces. Do this in the later skill-ID run, together with the numbers decision.
+- Style conformity sweep (Dec 3, 2026): 12 existing questions write numbers of 10 or more as words, where AP uses figures: ge26, wb44, wx26 and sx25 on the placement test, and g1-3 (also "sixty percent"), g1-4, g2-10, g2-12, g3-14, g4-2 and g5-11 (both now retired) and g5-15 in the lesson bank. Many explanations also use spaced dashes, while the lead standard has no spaces. Do this in the later skill-ID run, together with the numbers decision.
 
 ## Needs Dee's decision
 
@@ -1232,7 +1232,7 @@ This revision re-derived the crosswalk by reading each question under the tags t
 6. Clarity boundary (GRM-051, GRM-058): where clarity stops and concision (GRM-050) and sentence variety (GRM-053) begin. To check against a textbook. **Still open (Dec 3, 2026):** the handbook comparison has not been done. Low risk, because adding a skill later uses a new ID.
 7. Renames: GRM-025 becomes "Pronoun agreement" and GRM-026 becomes "Pronoun reference, including ambiguous pronouns", to remove the overlap. Confirm the wording. **Resolved Dec 2, 2026:** the renames are in the file.
 8. Word Usage: its 3 Grammar questions (g1-7, g2-9, g2-11) are pending skill assignment. **Resolved Dec 3, 2026:** Word Usage, including these 3 questions, moves to the later Word Choice map.
-9. Crosswalk by question content: GRAMMAR_BANK "Clarity & Structure" questions test misplaced modifiers and a faulty comparison, so the old tag maps to GRM-031 and GRM-029, not to clarity. As a result GRM-051 and GRM-058 have no old tag. Confirm. **Resolved Dec 3, 2026:** the mapping is marked PROVISIONAL, to be reviewed question by question in the later skill-ID run.
+9. Crosswalk by question content: GRAMMAR_BANK "Clarity & Structure" questions test misplaced modifiers and a faulty comparison, so the old tag maps to GRM-031 and GRM-029, not to clarity. As a result GRM-051 and GRM-058 have no old tag. Confirm. **Resolved Dec 3, 2026:** the mapping is marked PROVISIONAL, to be reviewed question by question in the later skill-ID run. **Done Dec 24, 2026:** the review confirmed it.
 10. Placement "Pronoun Agreement & Reference" includes ge11 (which), so it now also maps to GRM-027. Confirm. **Resolved Dec 3, 2026:** keep ge11 mapped to GRM-027.
 11. Starting levels: plan I.1 seeds a skill's starting level through the crosswalk from its old tag's placement reading. The skills with no old tag (listed in the crosswalk) have nothing to seed from. How should they start? **Resolved Dec 3, 2026:** see "Starting levels".
 
