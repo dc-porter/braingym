@@ -1,11 +1,11 @@
 # Question repairs
 
-Date: Dec 24, 2026. Based on main at `e866eb0`.
+Date: Dec 24, 2026. Compared with main at `e866eb0`. This is the final wording after a second round of changes.
 
 ## Summary
 
-- 21 questions were replaced under new IDs: 11 from part A and 10 from part C. The old entries stay in the file with `active:false`.
-- 19 questions got a new explanation only and kept their IDs.
+- 22 questions were replaced under new IDs: 12 from part A and 10 from part C. The old entries stay in the file with `active:false`.
+- 18 questions got a new explanation only and kept their IDs.
 - 10 questions had numbers changed to figures, and 41 explanations lost the spaces around their dashes.
 
 Square brackets show the underlined words. Choices are listed in file order.
@@ -15,6 +15,7 @@ Square brackets show the underlined words. Choices are listed in file order.
 | Old ID | New ID | Part | Right answer position, old to new | Difficulty compared with its rating |
 | --- | --- | --- | --- | --- |
 | gx13 | gx34 | A | 2 to 2 | Same level. |
+| gx21 | gx35 | A | 1 to 1 | Same level. Only one wrong choice changed. |
 | wb4 | wb51 | C | 1 to 1 | Slightly easier, because the sentence now has a clue. |
 | wb6 | wb52 | A | 2 to 2 | Slightly easier, because the sentence now has a clue. |
 | wx5 | wx33 | C | 4 to 4 | Same level. |
@@ -24,17 +25,17 @@ Square brackets show the underlined words. Choices are listed in file order.
 | g2-15 | g2-18 | A | 4 to 3 | Slightly harder, because two wrong choices now mention the new CEO. |
 | g3-1 | g3-16 | A | 4 to 4 | Slightly easier, because the intended meaning is now stated. Without that, the original wording could not be called wrong. |
 | g3-3 | g3-17 | A | 4 to 2 | Slightly easier, because the original is now a clear error. |
-| g3-9 | g3-18 | C | 1 to 1 | Same level. |
+| g3-9 | g3-18 | C | 1 to 1 | About the same level. All three wrong choices now need a known meaning, not a guess. |
 | g3-11 | g3-19 | A | 4 to 3 | Slightly harder, because the learner must place two semicolons. |
-| g3-13 | g3-20 | C | 1 to 1 | Slightly harder, because every choice is now an action word. |
-| g4-2 | g4-16 | A | 1 to 1 | Easier than its rating, because the close legal words had to go: each one could be defended. |
-| g4-15 | g4-17 | C | 1 to 1 | About the same level, but it now tests meaning instead of word form. |
+| g3-13 | g3-20 | C | 1 to 1 | About the same level. |
+| g4-2 | g4-16 | A | 1 to 1 | About the same level. The word tested is now "abrogated," because every close partner of "overturned" could be defended. |
+| g4-15 | g4-17 | C | 1 to 1 | Somewhat easier than its rating, but harder than the version it replaces on this branch. |
 | g5-1 | g5-16 | C | 4 to 4 | Same level. |
-| g5-3 | g5-17 | C | 1 to 1 | Slightly easier, because the closest wrong choice was also right and had to go. |
-| g5-4 | g5-18 | C | 1 to 1 | Slightly easier, because the sentence now gives a clearer clue. |
-| g5-9 | g5-19 | C | 4 to 2 | Slightly easier, because the formal second answer had to go. |
+| g5-3 | g5-17 | C | 1 to 1 | Same level. The word tested is now "polysemous," because "elastic" was the one everyday word among the choices and easy to spot. |
+| g5-4 | g5-18 | C | 1 to 1 | Easier than its rating of 10, closer to an 8. A finer choice, such as "detached" or "impassive," could also be defended. |
+| g5-9 | g5-19 | C | 4 to 2 | Easier than its rating of 10, closer to an 8. Formal choices with the same meaning would also be right, so the wrong ones have to be casual. |
 | g5-11 | g5-20 | A | 4 to 3 | Same level. |
-| g5-13 | g5-21 | C | 1 to 1 | Slightly easier, because the sentence now gives a clearer clue. |
+| g5-13 | g5-21 | C | 1 to 1 | Same level. The clue that gave away the meaning is gone. |
 
 No rating was changed. Lesson-bank Grammar questions now have the right answer in position 1, 2, 3 and 4 this many times: 6, 3, 4, 42. Before, it was 6, 0, 0 and 49.
 
@@ -60,18 +61,63 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 - Prompt: [Barking loudly all night, the neighbors finally called the police about the dog.]
 - Choices:
   1. NO CHANGE
-  2. Because the dog was barking loudly all night, the neighbors finally called the police.
+  2. Because the dog barked loudly all night, the neighbors finally called the police about it.
   3. Barking loudly all night, the police were finally called by the neighbors about the dog.
   4. The neighbors finally called the police, barking loudly all night, about the dog.
-- Marked answer: choice 2, "Because the dog was barking loudly all night, the neighbors finally called the police."
-- Explanation: "Barking loudly all night" seems to describe whatever is named right next to it. In the original, that is "the neighbors," so the neighbors seem to be barking. "Because the dog was barking" says plainly who barked. "The police were finally called" makes the police the ones barking, and "called the police, barking loudly all night" does the same.
+- Marked answer: choice 2, "Because the dog barked loudly all night, the neighbors finally called the police about it."
+- Explanation: "Barking loudly all night" seems to describe whatever is named right next to it. In the original, that is "the neighbors," so the neighbors seem to be barking. "Because the dog barked" says plainly who barked. "The police were finally called" makes the police the ones barking, and "called the police, barking loudly all night" does the same.
 
 **Each new choice in the sentence**
 
 1. **Wrong.** "Barking loudly all night, the neighbors finally called the police about the dog." The neighbors seem to be barking.
-2. **Right.** "Because the dog was barking loudly all night, the neighbors finally called the police." It names the dog as the one barking.
+2. **Right.** "Because the dog barked loudly all night, the neighbors finally called the police about it." It names the dog as the one barking.
 3. **Wrong.** "Barking loudly all night, the police were finally called by the neighbors about the dog." The police seem to be barking.
 4. **Wrong.** "The neighbors finally called the police, barking loudly all night, about the dog." "Barking" sits next to "the police," so the police seem to be barking.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **NO CHANGE:** Everyone knows a dog barks and the neighbors do not, so the sentence is easy to misread as correct. But the opening words attach to the neighbors.
+- **Barking loudly all night, the police were finally called by the neighbors about the dog.:** It moves "the neighbors" away from the opening words, which looks like a repair. But "the police" now sits there.
+- **The neighbors finally called the police, barking loudly all night, about the dog.:** It moves the barking closer to "the dog." But "the police" is closer still, and the commas do not change that.
+
+### gx21 is now gx35
+
+**Problem:** The choice with "having fallen" after a comma could be read as a correct sentence, so there was a second answer.
+
+**Old**
+
+- Prompt: The board's decision made sense in hindsight[: The company's cash reserves had fallen dangerously low, and further delay risked insolvency].
+- Choices:
+  1. NO CHANGE
+  2. , the company's cash reserves had fallen dangerously low, and further delay risked insolvency
+  3. ; because the company's cash reserves had fallen dangerously low, and further delay risked insolvency
+  4. , the company's cash reserves having fallen dangerously low, and further delay risked insolvency
+- Marked answer: choice 1, "NO CHANGE"
+- Explanation: The colon introduces the explanation of why the decision made sense. A comma alone creates a comma splice; a semicolon cannot introduce a dependent "because" clause; and "having fallen" leaves the absolute phrase dangling against the independent clause that follows.
+
+**New**
+
+- Prompt: The board's decision made sense in hindsight[: The company's cash reserves had fallen dangerously low, and further delay risked insolvency].
+- Choices:
+  1. NO CHANGE
+  2. , the company's cash reserves had fallen dangerously low, and further delay risked insolvency
+  3. ; because the company's cash reserves had fallen dangerously low, and further delay risked insolvency
+  4. ; the company's cash reserves having fallen dangerously low, and further delay risked insolvency
+- Marked answer: choice 1, "NO CHANGE"
+- Explanation: The colon is correct because the words before it are a full sentence and the words after it explain that sentence. Starting with ", the company's cash reserves had fallen" joins full sentences with only a comma. A semicolon needs a full sentence right after it. "Because the company's cash reserves had fallen" cannot stand alone, and neither can "the company's cash reserves having fallen," since "having fallen" is not a complete verb.
+
+**Each new choice in the sentence**
+
+1. **Right.** "The board's decision made sense in hindsight: The company's cash reserves had fallen dangerously low, and further delay risked insolvency." The words before the colon are a full sentence, and the words after it explain why.
+2. **Wrong.** "The board's decision made sense in hindsight, the company's cash reserves had fallen dangerously low, and further delay risked insolvency." Only a comma joins two full sentences.
+3. **Wrong.** "The board's decision made sense in hindsight; because the company's cash reserves had fallen dangerously low, and further delay risked insolvency." A "because" part cannot stand alone after a semicolon.
+4. **Wrong.** "The board's decision made sense in hindsight; the company's cash reserves having fallen dangerously low, and further delay risked insolvency." "Having fallen" is not a complete verb, so "and" has no full sentence before it to join.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **, the company's cash reserves had fallen dangerously low, and further delay risked insolvency:** The ideas are closely linked, so a light pause feels right. But a comma alone cannot join full sentences.
+- **; because the company's cash reserves had fallen dangerously low, and further delay risked insolvency:** "Because" states the link exactly. But it turns the words after the semicolon into only part of a sentence.
+- **; the company's cash reserves having fallen dangerously low, and further delay risked insolvency:** A semicolon looks like the strong mark needed, and "further delay risked insolvency" is a full sentence. But "and" ties that sentence to a part with no complete verb.
 
 ### wb6 is now wb52
 
@@ -354,21 +400,27 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 
 **New**
 
-- Prompt: The court's ruling \_\_\_\_\_ a precedent that had stood for nearly 40 years, so lower courts are no longer bound by it.
+- Prompt: The court's ruling \_\_\_\_\_ a precedent that had stood for nearly 40 years.
 - Choices:
-  1. overturned
-  2. overlooked
-  3. overstepped
-  4. overtook
-- Marked answer: choice 1, "overturned"
-- Explanation: "Overturned" means canceled an earlier decision, which is why lower courts no longer have to follow it. "Overlooked" means failed to notice, which would leave the precedent in place. "Overstepped" means went beyond a limit. "Overtook" means caught up with and passed.
+  1. abrogated
+  2. arrogated
+  3. abdicated
+  4. adjudicated
+- Marked answer: choice 1, "abrogated"
+- Explanation: "Abrogated" means officially canceled, which is what a court can do to a precedent, or earlier ruling. "Arrogated" looks almost the same but means claimed something without the right to it. "Abdicated" means gave up a throne or a duty. "Adjudicated" means judged a dispute, but a precedent is a past ruling, not a dispute.
 
 **Each new choice in the sentence**
 
-1. **Right.** "The court's ruling overturned a precedent that had stood for nearly 40 years, so lower courts are no longer bound by it." It means canceled an earlier decision.
-2. **Wrong.** "The court's ruling overlooked a precedent that had stood for nearly 40 years, so lower courts are no longer bound by it." It means failed to notice. The precedent would still apply.
-3. **Wrong.** "The court's ruling overstepped a precedent that had stood for nearly 40 years, so lower courts are no longer bound by it." It means went beyond a limit. That would not end the precedent.
-4. **Wrong.** "The court's ruling overtook a precedent that had stood for nearly 40 years, so lower courts are no longer bound by it." It means caught up with and passed.
+1. **Right.** "The court's ruling abrogated a precedent that had stood for nearly 40 years." It means officially canceled.
+2. **Wrong.** "The court's ruling arrogated a precedent that had stood for nearly 40 years." It means claimed without the right to. A ruling does not claim ownership of a precedent.
+3. **Wrong.** "The court's ruling abdicated a precedent that had stood for nearly 40 years." It means gave up a throne or duty. A precedent is neither.
+4. **Wrong.** "The court's ruling adjudicated a precedent that had stood for nearly 40 years." It means judged a dispute. A precedent is a past ruling, not a dispute.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **arrogated:** It differs from the right word by a few letters, and it is also used about power. But it means to seize, not to cancel.
+- **abdicated:** It carries the idea of ending something formally. But a person abdicates a role, and a ruling holds none.
+- **adjudicated:** It is the most legal-sounding choice, and courts do adjudicate. But they adjudicate cases, not precedents.
 
 ### g5-11 is now g5-20
 
@@ -488,21 +540,27 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 
 **New**
 
-- Prompt: The CEO's resignation letter was notably \_\_\_\_\_, reading in full, "I quit, effective today."
+- Prompt: The CEO's resignation letter was notably \_\_\_\_\_, reading in full, "I am leaving June 1 because the board and I disagree about the merger."
 - Choices:
   1. laconic
-  2. plaintive
+  2. lugubrious
   3. circumspect
   4. equivocal
 - Marked answer: choice 1, "laconic"
-- Explanation: "Laconic" means using very few words, and the whole letter is four words long. "Plaintive" means sounding sad. "Circumspect" means careful to avoid risk, but this letter is blunt. "Equivocal" means open to more than one meaning, but "I quit" has only one.
+- Explanation: "Laconic" means using very few words, and this whole letter is one plain sentence. "Lugubrious" means gloomy and mournful, but the letter shows no sadness. "Circumspect" means careful to avoid risk, but the letter openly names a disagreement with the board. "Equivocal" means open to more than one meaning, but the date and the reason are both clear.
 
 **Each new choice in the sentence**
 
-1. **Right.** "The CEO's resignation letter was notably laconic, reading in full, "I quit, effective today."" It means using very few words. The letter has four.
-2. **Wrong.** "The CEO's resignation letter was notably plaintive, reading in full, "I quit, effective today."" It means sounding sad. Nothing in the letter is sad.
-3. **Wrong.** "The CEO's resignation letter was notably circumspect, reading in full, "I quit, effective today."" It means careful to avoid risk. The letter is blunt.
-4. **Wrong.** "The CEO's resignation letter was notably equivocal, reading in full, "I quit, effective today."" It means unclear on purpose. The letter is plain.
+1. **Right.** "The CEO's resignation letter was notably laconic, reading in full, "I am leaving June 1 because the board and I disagree about the merger."" It means using very few words. The whole letter is one sentence.
+2. **Wrong.** "The CEO's resignation letter was notably lugubrious, reading in full, "I am leaving June 1 because the board and I disagree about the merger."" It means gloomy and mournful. The letter states facts and shows no sadness.
+3. **Wrong.** "The CEO's resignation letter was notably circumspect, reading in full, "I am leaving June 1 because the board and I disagree about the merger."" It means careful to avoid risk. The letter openly names a dispute.
+4. **Wrong.** "The CEO's resignation letter was notably equivocal, reading in full, "I am leaving June 1 because the board and I disagree about the merger."" It means open to more than one meaning. The date and reason are clear.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **lugubrious:** A resignation after a dispute is a sad event. But the word would describe the letter, and the letter has no sad words.
+- **circumspect:** The tone is calm and formal, as a careful writer's would be. But a careful writer would not put a dispute with the board in writing.
+- **equivocal:** It never says what the disagreement was. But leaving out a detail is not the same as having two meanings.
 
 ### g3-13 is now g3-20
 
@@ -525,17 +583,23 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 - Choices:
   1. effect
   2. affect
-  3. infer
-  4. efface
+  3. ensue
+  4. adduce
 - Marked answer: choice 1, "effect"
-- Explanation: Here "effect" is an action word that means to bring about, and the rules bring about greater transparency. "Affect" means to influence something, not to create it. "Infer" means to work something out from evidence. "Efface" means to wipe out.
+- Explanation: Here "effect" is an action word that means to bring about, and the new rules bring about greater transparency. "Affect" means to influence something that is already there. "Ensue" means to happen as a result, so transparency can ensue, but rules cannot ensue it. "Adduce" means to offer something as proof.
 
 **Each new choice in the sentence**
 
 1. **Right.** "The new regulations will effect greater transparency because companies must now publish how they calculate executive bonuses." It means to bring about.
-2. **Wrong.** "The new regulations will affect greater transparency because companies must now publish how they calculate executive bonuses." It means to influence. The rules create the transparency.
-3. **Wrong.** "The new regulations will infer greater transparency because companies must now publish how they calculate executive bonuses." It means to work out from evidence. Rules cannot do that.
-4. **Wrong.** "The new regulations will efface greater transparency because companies must now publish how they calculate executive bonuses." It means to wipe out, the opposite of what publishing does.
+2. **Wrong.** "The new regulations will affect greater transparency because companies must now publish how they calculate executive bonuses." It means to influence something already there. The rules create the greater transparency.
+3. **Wrong.** "The new regulations will ensue greater transparency because companies must now publish how they calculate executive bonuses." It means to happen as a result. The transparency would ensue, not the rules.
+4. **Wrong.** "The new regulations will adduce greater transparency because companies must now publish how they calculate executive bonuses." It means to offer as proof. The rules do not use transparency as proof.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **affect:** "Affect" is usually the action word and "effect" the thing, so the common rule points here. But "affect greater transparency" would mean changing it, not creating it.
+- **ensue:** It looks like "ensure," and the transparency does follow from the rules. But the word cannot take "transparency" after it.
+- **adduce:** It looks like "produce" and "induce," which would fit. But its own meaning is to cite as proof.
 
 ### g4-15 is now g4-17
 
@@ -554,21 +618,27 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 
 **New**
 
-- Prompt: The two proposals are similar in scope but differ \_\_\_\_\_ in how they are funded: One relies entirely on taxes, the other entirely on private donors.
+- Prompt: The two proposals are similar in scope but differ \_\_\_\_\_ in how they are funded: One relies on a sales tax, the other on private donors.
 - Choices:
   1. markedly
-  2. marginally
+  2. respectively
   3. nominally
   4. ostensibly
 - Marked answer: choice 1, "markedly"
-- Explanation: "Markedly" means in a clear and noticeable way, which matches two completely different sources of money. "Marginally" means only slightly. "Nominally" means in name only. "Ostensibly" means seeming to be true but perhaps not.
+- Explanation: "Markedly" means in a clear and noticeable way, which fits a sales tax compared with private donors. "Respectively" means in the order already named, but nothing is being matched in order. "Nominally" means in name only, but this difference is real. "Ostensibly" means apparently but perhaps not really, and nothing suggests the difference is false.
 
 **Each new choice in the sentence**
 
-1. **Right.** "The two proposals are similar in scope but differ markedly in how they are funded: One relies entirely on taxes, the other entirely on private donors." It means clearly. The two sources are completely different.
-2. **Wrong.** "The two proposals are similar in scope but differ marginally in how they are funded: One relies entirely on taxes, the other entirely on private donors." It means slightly. The difference is total.
-3. **Wrong.** "The two proposals are similar in scope but differ nominally in how they are funded: One relies entirely on taxes, the other entirely on private donors." It means in name only. The difference is real.
-4. **Wrong.** "The two proposals are similar in scope but differ ostensibly in how they are funded: One relies entirely on taxes, the other entirely on private donors." It means only seemingly. The difference is real.
+1. **Right.** "The two proposals are similar in scope but differ markedly in how they are funded: One relies on a sales tax, the other on private donors." It means clearly. A sales tax and private donors are very different.
+2. **Wrong.** "The two proposals are similar in scope but differ respectively in how they are funded: One relies on a sales tax, the other on private donors." It means in the order already named. "Differ" does not match items in order.
+3. **Wrong.** "The two proposals are similar in scope but differ nominally in how they are funded: One relies on a sales tax, the other on private donors." It means in name only. The difference is real.
+4. **Wrong.** "The two proposals are similar in scope but differ ostensibly in how they are funded: One relies on a sales tax, the other on private donors." It means apparently but perhaps not really. The difference is real.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **respectively:** The sentence goes on to say "One … the other," which sounds like matching in order. But "respectively" belongs with two matched lists, not with "differ."
+- **nominally:** "Similar in scope but" could lead to a small difference. But the money comes from different sources, not just under different names.
+- **ostensibly:** It sounds careful and formal, as a report would. But the second half states the difference as a fact.
 
 ### g5-1 is now g5-16
 
@@ -622,19 +692,25 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 
 - Prompt: The treaty's language was intentionally \_\_\_\_\_, allowing each signatory nation to claim victory in its own domestic press.
 - Choices:
-  1. elastic
-  2. emphatic
-  3. archaic
-  4. caustic
-- Marked answer: choice 1, "elastic"
-- Explanation: "Elastic" here means flexible enough to be read in more than one way, so each nation could claim victory. "Emphatic" means strong and definite, which leaves less room for different readings. "Archaic" means very old-fashioned. "Caustic" means harsh and biting.
+  1. polysemous
+  2. perspicuous
+  3. punctilious
+  4. peremptory
+- Marked answer: choice 1, "polysemous"
+- Explanation: "Polysemous" means having more than one meaning, so each nation could read the treaty as a win. "Perspicuous" means clear and easy to understand, which would leave little to interpret. "Punctilious" means very careful about details and correct behavior. "Peremptory" means commanding and not open to argument.
 
 **Each new choice in the sentence**
 
-1. **Right.** "The treaty's language was intentionally elastic, allowing each signatory nation to claim victory in its own domestic press." It means flexible, so each side can read it its own way.
-2. **Wrong.** "The treaty's language was intentionally emphatic, allowing each signatory nation to claim victory in its own domestic press." It means strong and definite, which leaves less room.
-3. **Wrong.** "The treaty's language was intentionally archaic, allowing each signatory nation to claim victory in its own domestic press." It means very old-fashioned. That would not help each side claim victory.
-4. **Wrong.** "The treaty's language was intentionally caustic, allowing each signatory nation to claim victory in its own domestic press." It means harsh and biting. That would not help each side claim victory.
+1. **Right.** "The treaty's language was intentionally polysemous, allowing each signatory nation to claim victory in its own domestic press." It means having more than one meaning, so each nation can read a win into it.
+2. **Wrong.** "The treaty's language was intentionally perspicuous, allowing each signatory nation to claim victory in its own domestic press." It means clear and easy to understand. Clear wording would show who won.
+3. **Wrong.** "The treaty's language was intentionally punctilious, allowing each signatory nation to claim victory in its own domestic press." It means very careful about details. Exact wording would leave less room.
+4. **Wrong.** "The treaty's language was intentionally peremptory, allowing each signatory nation to claim victory in its own domestic press." It means commanding and not open to argument, so it leaves no room.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **perspicuous:** It looks like "perspective," as if the wording allowed many viewpoints. It means the reverse of that.
+- **punctilious:** Treaties are drafted with great care, so it describes many of them. But care about details does not give each side its own reading.
+- **peremptory:** Forceful wording could sound like a win. But a command has one meaning, so both sides could not claim it.
 
 ### g5-4 is now g5-18
 
@@ -653,21 +729,27 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 
 **New**
 
-- Prompt: A truly \_\_\_\_\_ historian sets aside all personal feeling when judging figures from the past.
+- Prompt: Though the famine still moved the historian to tears, her account of who caused it was \_\_\_\_\_: It followed the evidence even where that cleared officials she despised.
 - Choices:
   1. dispassionate
-  2. impassioned
-  3. compassionate
-  4. dispirited
+  2. apathetic
+  3. indulgent
+  4. perfunctory
 - Marked answer: choice 1, "dispassionate"
-- Explanation: "Dispassionate" means not influenced by feeling. "Impassioned" means full of strong feeling. "Compassionate" means feeling sympathy for others, which is still a personal feeling. "Dispirited" means discouraged.
+- Explanation: "Dispassionate" means not swayed by feeling. The historian had strong feelings but did not let them shape the account. "Apathetic" means not caring, but tears show that she cared. "Indulgent" means too lenient, but she cleared people only where the evidence did. "Perfunctory" means done with little effort, but she followed the evidence closely.
 
 **Each new choice in the sentence**
 
-1. **Right.** "A truly dispassionate historian sets aside all personal feeling when judging figures from the past." It means not influenced by feeling.
-2. **Wrong.** "A truly impassioned historian sets aside all personal feeling when judging figures from the past." It means full of strong feeling.
-3. **Wrong.** "A truly compassionate historian sets aside all personal feeling when judging figures from the past." It means feeling sympathy, which is a personal feeling.
-4. **Wrong.** "A truly dispirited historian sets aside all personal feeling when judging figures from the past." It means discouraged, which is also a feeling.
+1. **Right.** "Though the famine still moved the historian to tears, her account of who caused it was dispassionate: It followed the evidence even where that cleared officials she despised." It means not swayed by feeling. Her dislike did not change her findings.
+2. **Wrong.** "Though the famine still moved the historian to tears, her account of who caused it was apathetic: It followed the evidence even where that cleared officials she despised." It means not caring. Someone moved to tears cares.
+3. **Wrong.** "Though the famine still moved the historian to tears, her account of who caused it was indulgent: It followed the evidence even where that cleared officials she despised." It means too lenient. The evidence cleared the officials, not kindness.
+4. **Wrong.** "Though the famine still moved the historian to tears, her account of who caused it was perfunctory: It followed the evidence even where that cleared officials she despised." It means done with little effort. Following evidence against her own wishes takes effort.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **apathetic:** It also has to do with a lack of feeling, and "though" sets it against the tears. But an account written without caring would not test its findings against evidence.
+- **indulgent:** She cleared officials, which can look soft. But she despised them and followed the evidence.
+- **perfunctory:** "Though" could lead to a surprise, such as a careless account. But the second half shows careful work.
 
 ### g5-9 is now g5-19
 
@@ -689,18 +771,24 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 - Prompt: The board's internal memo conceded that the merger's projected synergies were, frankly, [a stretch], given the two companies' incompatible supply chains.
 - Choices:
   1. NO CHANGE
-  2. overstated
-  3. a bit rosy
-  4. a long shot
-- Marked answer: choice 2, "overstated"
-- Explanation: A board memo calls for formal wording. "Overstated" is formal and says exactly what is wrong: the projections were too high. "A stretch," "a bit rosy" and "a long shot" are all casual expressions.
+  2. materially overstated
+  3. considerably hyped up
+  4. something of a long shot
+- Marked answer: choice 2, "materially overstated"
+- Explanation: A board memo calls for formal wording. "Materially overstated" is formal and exact: the projections were too high by an amount that matters. "Considerably hyped up" starts with a formal word, but "hyped up" is casual. "Something of a long shot" is a polite way to say it, but "a long shot" is a casual phrase from betting. "A stretch" is casual too.
 
 **Each new choice in the sentence**
 
-1. **Wrong.** "The board's internal memo conceded that the merger's projected synergies were, frankly, a stretch, given the two companies' incompatible supply chains." It is a casual expression.
-2. **Right.** "The board's internal memo conceded that the merger's projected synergies were, frankly, overstated, given the two companies' incompatible supply chains." It is formal and exact.
-3. **Wrong.** "The board's internal memo conceded that the merger's projected synergies were, frankly, a bit rosy, given the two companies' incompatible supply chains." It is a casual expression.
-4. **Wrong.** "The board's internal memo conceded that the merger's projected synergies were, frankly, a long shot, given the two companies' incompatible supply chains." It is a casual expression.
+1. **Wrong.** "The board's internal memo conceded that the merger's projected synergies were, frankly, a stretch, given the two companies' incompatible supply chains." "A stretch" is a casual expression.
+2. **Right.** "The board's internal memo conceded that the merger's projected synergies were, frankly, materially overstated, given the two companies' incompatible supply chains." Both words are formal, and the meaning is exact.
+3. **Wrong.** "The board's internal memo conceded that the merger's projected synergies were, frankly, considerably hyped up, given the two companies' incompatible supply chains." "Hyped up" is casual, even after "considerably."
+4. **Wrong.** "The board's internal memo conceded that the merger's projected synergies were, frankly, something of a long shot, given the two companies' incompatible supply chains." "A long shot" is casual, even after "something of."
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **NO CHANGE:** "Frankly" makes the sentence sound relaxed, so "a stretch" seems to match. But it is still a formal memo from the board.
+- **considerably hyped up:** "Considerably" is a formal word, and the meaning is right. But "hyped up" is still casual.
+- **something of a long shot:** It is modest and polite, which can pass for formal. But the phrase comes from betting and is still casual.
 
 ### g5-13 is now g5-21
 
@@ -719,21 +807,27 @@ No rating was changed. Lesson-bank Grammar questions now have the right answer i
 
 **New**
 
-- Prompt: The treaty's language sounds \_\_\_\_\_ today, too mild to offend anyone, but it set off protests when it was first proposed.
+- Prompt: Though the treaty's language sounds \_\_\_\_\_ today, it was genuinely controversial when first proposed.
 - Choices:
   1. anodyne
-  2. abstruse
+  2. invidious
   3. tendentious
-  4. acerbic
+  4. inimical
 - Marked answer: choice 1, "anodyne"
-- Explanation: "Anodyne" means mild and unlikely to offend anyone. "Abstruse" means hard to understand. "Tendentious" means pushing one side of an argument. "Acerbic" means sharp and biting.
+- Explanation: "Though" sets today's impression against the old controversy, so the word must mean something harmless. "Anodyne" means mild and unlikely to offend. "Invidious" means likely to cause anger or resentment. "Tendentious" means pushing one side of an argument. "Inimical" means hostile or harmful. Those three would fit a treaty that is still controversial.
 
 **Each new choice in the sentence**
 
-1. **Right.** "The treaty's language sounds anodyne today, too mild to offend anyone, but it set off protests when it was first proposed." It means mild and unlikely to offend.
-2. **Wrong.** "The treaty's language sounds abstruse today, too mild to offend anyone, but it set off protests when it was first proposed." It means hard to understand, not mild.
-3. **Wrong.** "The treaty's language sounds tendentious today, too mild to offend anyone, but it set off protests when it was first proposed." It means pushing one side, which could offend.
-4. **Wrong.** "The treaty's language sounds acerbic today, too mild to offend anyone, but it set off protests when it was first proposed." It means sharp and biting, the opposite of mild.
+1. **Right.** "Though the treaty's language sounds anodyne today, it was genuinely controversial when first proposed." It means mild and unlikely to offend, which contrasts with "controversial."
+2. **Wrong.** "Though the treaty's language sounds invidious today, it was genuinely controversial when first proposed." It means likely to cause resentment, so there is no contrast.
+3. **Wrong.** "Though the treaty's language sounds tendentious today, it was genuinely controversial when first proposed." It means pushing one side of an argument, so there is no contrast.
+4. **Wrong.** "Though the treaty's language sounds inimical today, it was genuinely controversial when first proposed." It means hostile or harmful, so there is no contrast.
+
+**Why a capable reader might pick a wrong choice, and why it still fails**
+
+- **invidious:** It resembles "insipid," which would fit. But its own meaning is close to "controversial."
+- **tendentious:** It resembles "tentative" or "tedious," which could suit an old treaty. But a one-sided text is one people still argue over.
+- **inimical:** It resembles "minimal," as if the wording were slight. But a hostile text would still be controversial.
 
 ## Part C: judged one by one
 
@@ -759,18 +853,6 @@ The prompt, choices and marked answer did not change.
 - Marked answer: choice 1, "resuscitate"
 - Old explanation: 'Resuscitate' has a tricky single-s / double-s / double-c pattern (re-SUS-ci-tate) that trips up even careful spellers; most people misplace the doubled letter entirely.
 - New explanation: 'Resuscitate' has one 's' after 're,' then 'sc' after the 'u': re-sus-ci-tate. No letter is doubled. 'Resucitate' leaves out the second 's,' 'ressuscitate' doubles the first 's,' and 'resussitate' uses 'ss' where 'sc' belongs.
-
-### gx21 (part A)
-
-- Prompt: The board's decision made sense in hindsight[: The company's cash reserves had fallen dangerously low, and further delay risked insolvency].
-- Choices:
-  1. NO CHANGE
-  2. , the company's cash reserves had fallen dangerously low, and further delay risked insolvency
-  3. ; because the company's cash reserves had fallen dangerously low, and further delay risked insolvency
-  4. , the company's cash reserves having fallen dangerously low, and further delay risked insolvency
-- Marked answer: choice 1, "NO CHANGE"
-- Old explanation: The colon introduces the explanation of why the decision made sense. A comma alone creates a comma splice; a semicolon cannot introduce a dependent "because" clause; and "having fallen" leaves the absolute phrase dangling against the independent clause that follows.
-- New explanation: The first part is a full sentence and the rest explains it, so the colon is correct. Starting with ", the company's cash reserves had fallen" joins full sentences with only a comma. "; because" does not work, since a semicolon needs a full sentence after it and a "because" part cannot stand alone. "Having fallen" is not a complete verb, so the low reserves become a side remark and "further delay risked insolvency" is cut off from the explanation it belongs to.
 
 ### ge27 (part B)
 
@@ -987,13 +1069,13 @@ Many explanations say "the original." That stays true as long as "NO CHANGE" is 
 
 ## Part D: numbers
 
-Only the number changed.
+Only the number changed, except in wx26. There, "Chapter" is now capitalized before a number, as AP does.
 
 | ID | Change |
 | --- | --- |
 | ge26 | "two hundred" to "200" |
 | wb44 | "eighteen-month" to "18-month" |
-| wx26 | "twenty-chapter" to "20-chapter", "nineteen" to "19", "twenty" to "20", "eighteen" to "18" |
+| wx26 | "twenty-chapter" to "20-chapter", "chapter nineteen" to "Chapter 19", "chapter twenty" to "Chapter 20", "of twenty" to "of 20", "chapter eighteen" to "Chapter 18" |
 | sx25 | "fifteen" to "15" |
 | g1-3 | "sixty percent" to "60%" |
 | g1-4 | "thirty" to "30" |
@@ -1011,11 +1093,20 @@ Only the number changed.
 
 Only the spaces around the dash changed: ge42, sx3, sx4, sx8, sx9, sx10, sx11, sx12, sx13, sx14, sx15, sx17, sx18, sx19, sx20, sx21, sx22, sx23, sx24, sx25, g1-2, g1-3, g1-5, g1-7, g1-11, g2-2, g2-4, g2-9, g2-13, g2-14, g3-2, g3-4, g3-5, g3-6, g3-8, g3-12, g4-5, g4-10, g5-2, g5-8, g5-15.
 
-Two more, gx25 and g5-14, had spaced dashes that went away when their explanations were rewritten in part B. Retired questions were not touched.
+Two more, gx25 and g5-14, had spaced dashes that went away when their explanations were rewritten in part B.
+
+In **g5-10**, one choice also lost the space after its dash: "— has drawn criticism" is now "—has drawn criticism." Retired questions were not touched.
+
+## Did any marked answer lose meaning?
+
+Every replaced Grammar question was compared with its old sentence.
+
+- **gx34** had lost "about the dog." It now ends "called the police about it."
+- **g2-18** no longer says "strategy." The sentence compares two CEOs, so the new CEO has to be what "emphasizes" goes with. The point about long-term sustainability is still there.
+- The others keep their meaning: gx35, g1-16, g2-16, g2-17, g3-16, g3-17, g3-19, g5-16, g5-19 and g5-20. In g3-19 and g5-20, some wording outside the marked answer was shortened.
 
 ## Left for Dee to decide
 
-- **gx21:** the choice with "having fallen" could be read as a complete sentence, with "further delay risked insolvency" as a separate point. It is weaker than the marked answer because it no longer explains the decision. This run was told to change only the explanation, so the choice is still there.
-- **g5-10:** one wrong choice, "— has drawn criticism," has a space after its dash. Part E covered explanations only.
-- **wx26:** AP capitalizes "Chapter 19." Part D allowed only the number to change.
+- **Ratings:** g5-18 and g5-19 are closer to level 8 than 10, and g4-17 is somewhat below its 8. Harder choices would also have been right. No rating was changed.
+- **g4-16 and wx32** both use "abrogate" and "arrogate." One tests the first word and the other tests the second, so seeing one may help with the other.
 - **A placement test already in progress** when the app updates may still show a retired question, because the test keeps the questions it has already picked.

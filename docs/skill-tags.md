@@ -312,11 +312,12 @@ The 4 questions with no `skillId` are not in this table.
 
 ## Added Dec 24, 2026: replacement questions
 
-These 11 Grammar questions replace older ones, which are now retired. Each keeps the old tag, skill and level, so the counts above still hold. The sections above describe the older questions. Full details are in docs/question-repairs.md.
+These 12 Grammar questions replace older ones, which are now retired. Each keeps the old tag, skill and level, so the counts above still hold. The sections above describe the older questions. Full details are in docs/question-repairs.md.
 
 | New question | Old tag | skillId | Skill | Replaces |
 | --- | --- | --- | --- | --- |
 | gx34 | Modifier Placement | GRM-032 | Dangling modifiers | gx13 |
+| gx35 | Punctuation | GRM-044 | Colons, including before lists | gx21 |
 | g1-16 | Faulty Predication | GRM-022 | Faulty predication | g1-8 |
 | g2-16 | Faulty Predication | GRM-022 | Faulty predication | g2-6 |
 | g2-17 | Comma Usage | GRM-039 | Commas for extra information, including appositives | g2-8 |
