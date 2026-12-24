@@ -1,7 +1,7 @@
 /* ---------------------------------------------------------------
    Bloom — content bank
-   Placement test (401-question pool: 348 active questions in the four drawn
-   categories, 50 held-back Reading Comprehension questions and 3 retired
+   Placement test (401-question pool: 347 active questions in the four drawn
+   categories, 50 held-back Reading Comprehension questions and 4 retired
    questions; 42 drawn at random per attempt)
    + leveled Grammar & Punctuation lessons
 ----------------------------------------------------------------*/
@@ -378,7 +378,7 @@ const PLACEMENT_POOL = [
     options:["NO CHANGE","a delay that","this","a delay, that"], correctIndex:1,
     explanation:"As written, \"it\" starts a second independent clause joined to the first with only a comma, a comma splice, and it has no clear noun to refer to. Replacing it with \"a delay that\" renames the delay and ties it to what alarmed the investors, which fixes both problems. \"this\" creates the same comma splice with a vague pronoun, and \"a delay, that\" puts a comma before \"that,\" which introduces an essential clause and should not be set off." },
 
-  { id:"gx6", type:"error", category:"error", sub:"Pronoun Agreement & Reference", difficulty:10,
+  { id:"gx6", type:"error", category:"error", sub:"Pronoun Agreement & Reference", difficulty:10, active:false,
     prompt:"The prize ultimately went to Dr. Alvarez, ⟦than whom⟧ no other researcher on the panel had published more extensively on coral bleaching.",
     options:["NO CHANGE","than which","than who","than her"], correctIndex:0,
     explanation:"\"than whom\" is the correct, if formal, construction here, since the pronoun functions as the object within the implied comparison \"no researcher had published more than whom [she had]\" — an established idiom for comparisons involving people — so the sentence is already correct. \"than who\" is tempting because \"who\" feels like the natural subject-sounding choice, but the pronoun is functioning as an object here, which calls for the objective \"whom.\"" },
@@ -2161,9 +2161,9 @@ const GRAMMAR_BANK = [
     options:["NO CHANGE","is because of","stemmed because of","was that"], correctIndex:3,
     explanation:"\"The reason...was because of\" is a redundant mixed construction. \"Stemmed because of\" is a tempting near-miss that half-fixes the wording but is still not idiomatic (\"stemmed from\" would work, not \"stemmed because of\")." },
   { id:"g1-9", level:1, type:"error", sub:"Clarity & Structure",
-    prompt:"Under pressure to hit the deadline, ⟦the report she had asked to be finished quickly contained⟧ several typos, evidence of how rushed the final draft really was.",
+    prompt:"Although the manager waited a week to request it, ⟦the report she had asked to be finished quickly contained⟧ several typos, evidence of how rushed the writing really was.",
     options:["NO CHANGE","the report she had quickly asked to be finished contained","the report she had asked to be finished, quickly, contained","the report she had asked to be quickly finished contained"], correctIndex:3,
-    explanation:"As written, \"quickly\" sits ambiguously between \"asked\" and \"finished.\" Given the context of deadline pressure, it should describe how the report was finished, so it belongs directly next to \"finished.\"" },
+    explanation:"\"Quickly\" could attach to \"finished\" or to \"contained.\" The rushed writing shows it describes the finishing, so it belongs right before \"finished.\" The manager waited a week to ask, so the asking was not quick." },
   { id:"g1-10", level:1, type:"error", sub:"Pronoun Case",
     prompt:"When the votes were finally counted, it turned out to be ⟦him⟧ who had won the closest race in the district's history.",
     options:["NO CHANGE","his","himself","he"], correctIndex:3,
@@ -2227,9 +2227,9 @@ const GRAMMAR_BANK = [
     options:["NO CHANGE","will comprise of","will be composed by","will comprise"], correctIndex:3,
     explanation:"\"Comprise\" already means \"to consist of\" — no preposition follows it. \"Will comprise of\" is a common hypercorrection that half-fixes the original error." },
   { id:"g2-10", level:2, type:"error", sub:"Sequence of Tense",
-    prompt:"The witness testified that the defendant ⟦was⟧ at the scene twenty minutes before the fire started, contradicting the alibi given at trial.",
+    prompt:"The witness testified that by the time the fire started, the defendant ⟦was⟧ at the scene for 20 minutes, contradicting the alibi given at trial.",
     options:["NO CHANGE","is","has been","had been"], correctIndex:3,
-    explanation:"Being at the scene happened before the fire started, which itself is already in the past — this earlier-than-earlier relationship requires the past perfect \"had been.\"" },
+    explanation:"The 20 minutes built up before another past event, the start of the fire, so the sentence needs the past perfect \"had been.\"" },
   { id:"g2-11", level:2, type:"error", sub:"Word Usage",
     prompt:"The proposal was met with skepticism by investors who were wary of the startup's inexperienced leadership and ⟦suspicious about⟧ its unproven technology.",
     options:["NO CHANGE","suspiciously about","suspicious for","suspicious of"], correctIndex:3,
@@ -2395,7 +2395,7 @@ const GRAMMAR_BANK = [
   { id:"g5-5", level:5, type:"error", sub:"Subjunctive Mood",
     prompt:"If the committee ⟦would have reviewed⟧ the application more carefully last spring, the funding gap wouldn't still be a problem today.",
     options:["NO CHANGE","would review","has reviewed","had reviewed"], correctIndex:3,
-    explanation:"This is a mixed conditional: a past hypothetical condition (\"had reviewed\") producing a present-tense result (\"wouldn't still be a problem today\"), which the sentence already states correctly." },
+    explanation:"The condition is about last spring and did not happen, so it needs the past perfect \"had reviewed.\" The result, \"wouldn't still be,\" describes today, which makes this a mixed conditional. Formal writing does not use \"would have\" in the \"if\" clause." },
   { id:"g5-6", level:5, type:"error", sub:"Parallel Structure",
     prompt:"The reform would not merely adjust tax brackets but ⟦fundamentally it would restructure⟧ the entire system of deductions.",
     options:["NO CHANGE","it would fundamentally restructure","will fundamentally restructure","fundamentally restructure"], correctIndex:3,
