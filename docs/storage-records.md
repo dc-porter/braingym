@@ -52,6 +52,17 @@ A short entry has no text of its own. If its question changes, every saved lesso
 
 `tools/check-questions.js` checks the first two rules, and `tools/check-history.js` checks the reading and shortening rules. Both run on every pull request.
 
+## When the saved history is damaged
+
+The list of finished lessons is saved under `history`. If that value is missing or null, there are no lessons. If it is not a list, or can't be read at all, the app treats it as empty and leaves it alone.
+
+When the next lesson is finished, the damaged value is first saved as text under `historyDamaged`, and only then written over.
+
+- Only the first damaged value is kept. A later one is not.
+- If the copy can't be stored, the damaged value is not written over. The new lesson is held in memory, and Bloom shows its warning to export a backup. The file holds both.
+- Export, Import and the upload carry `historyDamaged`. Reset all progress removes it.
+- The app never reads it back. It is there so the lessons can be recovered by hand.
+
 ## Backup files
 
 Export writes `backupVersion` 1. Import accepts 1 and 2 and refuses anything higher. Version 2 is reserved for files that may hold short entries. Import, Export and the upload to the server copy lesson entries without looking inside them.

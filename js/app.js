@@ -24,6 +24,34 @@
       return true;
     }catch(e){ return false; }
   }
+  // The first saved lesson history that turned out not to be a list, kept as
+  // its raw text the way the answer log keeps a damaged one.
+  const HISTORY_DAMAGED_KEY = "historyDamaged";
+  // Every write of progress goes through here, retries included. History is
+  // the one value that is checked first: a damaged one is never written over
+  // until its copy is really in storage. false means the write must wait.
+  function writeProgress(key, text){
+    if(key === "history" && text !== null && !setAsideDamagedHistory()) return false;
+    return tryWrite(PREFIX + key, text);
+  }
+  function setAsideDamagedHistory(){
+    const store = storageOrNull();
+    const raw = store ? store.getItem(PREFIX + "history") : null;
+    if(raw === null) return true;
+    try{
+      const parsed = JSON.parse(raw);
+      if(parsed === null || Array.isArray(parsed)) return true;
+    }catch(e){ /* unreadable: set aside below */ }
+    // Only one copy is kept. The first is never overwritten by a later one.
+    if(store.getItem(PREFIX + HISTORY_DAMAGED_KEY) !== null) return true;
+    const text = JSON.stringify(raw);
+    if(tryWrite(PREFIX + HISTORY_DAMAGED_KEY, text)){
+      unsaved.delete(HISTORY_DAMAGED_KEY);
+      return true;
+    }
+    unsaved.set(HISTORY_DAMAGED_KEY, text);   // so an export still carries it
+    return false;
+  }
   // The browser's storage, or null where it is blocked and so holds nothing.
   function storageOrNull(){
     try{ return window.localStorage || null; }catch(e){ return null; }
@@ -44,7 +72,7 @@
     let text;
     try{ text = val === null || val === undefined ? null : JSON.stringify(val); }
     catch(e){ return; }
-    const written = tryWrite(PREFIX + key, text);
+    const written = writeProgress(key, text);
     if(key === "deviceId") return;
     if(written){
       unsaved.delete(key);
@@ -60,7 +88,7 @@
   // so a retry can't set off another retry.
   function retryUnsaved(){
     if(!unsaved.size && !unsavedSync.size) return;
-    Array.from(unsaved).forEach(function(e){ if(tryWrite(PREFIX + e[0], e[1])) unsaved.delete(e[0]); });
+    Array.from(unsaved).forEach(function(e){ if(writeProgress(e[0], e[1])) unsaved.delete(e[0]); });
     Array.from(unsavedSync).forEach(function(e){ if(tryWrite(e[0], e[1])) unsavedSync.delete(e[0]); });
     checkStorageSoon();
   }
@@ -271,6 +299,9 @@
   let moduleLevel = load("moduleLevel", null);
   let activeLesson = load("activeLesson", null);
   let history = load("history", []);
+  // Anything that is not a list is treated as empty. The stored value stays as
+  // it is until a finished lesson is saved (see writeProgress).
+  if(!Array.isArray(history)) history = [];
   let lastLessonResult = load("lastLessonResult", null);
   let dismissedStandaloneNotice = load("dismissedStandaloneNotice", false);
   let profile = load("profile", null);
@@ -1718,7 +1749,7 @@
   }
   function confirmResetAll(){
     if(!window.confirm("Reset all progress? This clears your placement result, level, and full lesson history. This can't be undone.")) return;
-    const keys = ["placementResult","placementProgress","moduleLevel","activeLesson","history","lastLessonResult","skillState","categoryState",ANSWER_LOG_KEY,ANSWER_LOG_DAMAGED_KEY];
+    const keys = ["placementResult","placementProgress","moduleLevel","activeLesson","history","lastLessonResult","skillState","categoryState",ANSWER_LOG_KEY,ANSWER_LOG_DAMAGED_KEY,HISTORY_DAMAGED_KEY];
     keys.forEach(function(k){ unsaved.delete(k); });   // first, so no retry can write one back
     keys.forEach(function(k){ save(k, null); });
     skillState = {};
@@ -1748,10 +1779,11 @@
     }
     return streak;
   }
+  // null when no saved lesson has a score to average.
   function computeAvgScore(){
-    const lessons = savedLessons();
-    if(!lessons.length) return 0;
-    return Math.round(lessons.reduce(function(s,h){ return s + h.scorePercent; }, 0) / lessons.length);
+    const scores = savedLessons().map(function(h){ return h.scorePercent; }).filter(Number.isFinite);
+    if(!scores.length) return null;
+    return Math.round(scores.reduce(function(s, n){ return s + n; }, 0) / scores.length);
   }
 
   /* ================= RENDER: shared bits ================= */
@@ -1898,7 +1930,7 @@
     const historyCard = navCard({
       title: "3 · Lesson history",
       subtitle: lessonCount
-        ? (lessonCount + " lesson" + (lessonCount === 1 ? "" : "s") + " completed · " + avg + "% average score")
+        ? (lessonCount + " lesson" + (lessonCount === 1 ? "" : "s") + " completed" + (avg === null ? "" : " · " + avg + "% average score"))
         : "No lessons yet — your history will show up here.",
       buttonLabel: "View history", action: "open-history"
     });
@@ -1916,7 +1948,7 @@
         (placementResult ? (
           '<div class="stat-grid" style="grid-template-columns:repeat(2, 1fr);">' +
             '<div class="stat-tile"><div class="num">' + lessonCount + '</div><div class="lbl">LESSONS DONE</div></div>' +
-            '<div class="stat-tile"><div class="num">' + (lessonCount ? avg + "%" : "—") + '</div><div class="lbl">AVG SCORE</div></div>' +
+            '<div class="stat-tile"><div class="num">' + (avg === null ? "—" : avg + "%") + '</div><div class="lbl">AVG SCORE</div></div>' +
           "</div>"
         ) : "") +
       "</main>" +
