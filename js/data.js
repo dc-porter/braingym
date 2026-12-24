@@ -3,7 +3,8 @@
    Placement test (401-question pool: 347 active questions in the four drawn
    categories, 50 held-back Reading Comprehension questions and 4 retired
    questions; 42 drawn at random per attempt)
-   + leveled Grammar & Punctuation lessons
+   + leveled Grammar & Punctuation lessons (75-question bank: 74 active
+   questions and 1 retired question)
 ----------------------------------------------------------------*/
 
 const LEVEL_NAMES = {
@@ -2160,7 +2161,7 @@ const GRAMMAR_BANK = [
     prompt:"The reason the flight was cancelled ⟦was because of⟧ a mechanical issue discovered during the pre-flight inspection.",
     options:["NO CHANGE","is because of","stemmed because of","was that"], correctIndex:3,
     explanation:"\"The reason...was because of\" is a redundant mixed construction. \"Stemmed because of\" is a tempting near-miss that half-fixes the wording but is still not idiomatic (\"stemmed from\" would work, not \"stemmed because of\")." },
-  { id:"g1-9", level:1, type:"error", sub:"Clarity & Structure",
+  { id:"g1-9", level:1, type:"error", sub:"Clarity & Structure", active:false,
     prompt:"Although the manager waited a week to request it, ⟦the report she had asked to be finished quickly contained⟧ several typos, evidence of how rushed the writing really was.",
     options:["NO CHANGE","the report she had quickly asked to be finished contained","the report she had asked to be finished, quickly, contained","the report she had asked to be quickly finished contained"], correctIndex:3,
     explanation:"\"Quickly\" could attach to \"finished\" or to \"contained.\" The rushed writing shows it describes the finishing, so it belongs right before \"finished.\" The manager waited a week to ask, so the asking was not quick." },
